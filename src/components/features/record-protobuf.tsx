@@ -99,6 +99,7 @@ export function RecordProtobuf() {
           </CardHeader>
           <CardContent>
             <Textarea
+              aria-label="Java record input"
               placeholder="Enter Java 17 record class..."
               value={javaCode}
               className="code-pane-editable min-h-[500px]"
@@ -115,6 +116,7 @@ export function RecordProtobuf() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <Textarea
+                  aria-label="Cleaned Java output"
                   className="code-pane min-h-[200px]"
                   value={cleanedJava}
                   readOnly
@@ -133,6 +135,7 @@ export function RecordProtobuf() {
               </CardHeader>
               <CardContent className="space-y-4">
                 <Textarea
+                  aria-label="Protocol Buffer definition output"
                   className="code-pane min-h-[200px]"
                   value={protoCode}
                   readOnly

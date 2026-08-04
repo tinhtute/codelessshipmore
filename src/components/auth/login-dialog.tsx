@@ -120,14 +120,15 @@ export function LoginDialog({ open, onOpenChange }: LoginDialogProps) {
             ))}
           </div>
           {error && (
-            <p className="text-destructive text-center text-xs">{error}</p>
+            <p role="alert" className="text-destructive text-center text-xs">{error}</p>
           )}
           <Button
             onClick={handleSubmit}
             disabled={!isComplete || isLoading}
             className="w-full"
+            aria-live="polite"
           >
-            {isLoading && <IconLoader2 className="animate-spin" />}
+            {isLoading && <IconLoader2 data-icon="inline-start" className="animate-spin" />}
             {isLoading ? "Verifying..." : "Login"}
           </Button>
         </div>

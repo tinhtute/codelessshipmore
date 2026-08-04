@@ -27,18 +27,20 @@ export function Navigation() {
           {navigation.map((item) => {
             const isActive = pathname === item.href
             return (
-              <Link key={item.name} href={item.href}>
-                <Button
-                  variant={isActive ? "default" : "ghost"}
-                  className={cn(
-                    "flex items-center space-x-2",
-                    isActive && "bg-primary text-primary-foreground"
-                  )}
-                >
+              <Button
+                key={item.name}
+                asChild
+                variant={isActive ? "default" : "ghost"}
+                className={cn(
+                  "flex items-center space-x-2",
+                  isActive && "bg-primary text-primary-foreground"
+                )}
+              >
+                <Link href={item.href}>
                   <item.icon className="h-4 w-4" />
                   <span>{item.name}</span>
-                </Button>
-              </Link>
+                </Link>
+              </Button>
             )
           })}
         </div>

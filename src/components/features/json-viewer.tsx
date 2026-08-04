@@ -211,6 +211,7 @@ export function JsonViewer() {
             </FieldGroup>
 
             <Textarea
+              aria-label="JSON input"
               value={input}
               onChange={(event) => setInput(event.target.value)}
               onKeyDown={handleKeyPress}
@@ -250,7 +251,7 @@ export function JsonViewer() {
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {error && (
-              <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+              <div role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
                 {error}
               </div>
             )}
@@ -268,6 +269,7 @@ export function JsonViewer() {
                 <TabsContent value="pretty-print" className="mt-0">
                   <div className="relative">
                     <Textarea
+                      aria-label="JSON output"
                       value={output === "Tree view generated successfully" ? "" : output}
                       readOnly
                       className="code-pane min-h-[400px]"

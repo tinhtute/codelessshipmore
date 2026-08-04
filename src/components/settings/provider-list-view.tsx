@@ -278,6 +278,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                       }
                       return newSet
                     })}
+                    aria-label={`Configure ${name}`}
                   >
                     <IconSettings className="h-4 w-4" />
                   </Button>
@@ -290,6 +291,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                         variant="ghost"
                         size="sm"
                         className="text-red-600 hover:text-red-700"
+                        aria-label={`Delete ${name}`}
                       >
                         <IconTrash className="h-4 w-4" />
                       </Button>
@@ -314,7 +316,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                           disabled={isDeleting[providerId]}
                         >
                           {isDeleting[providerId] ? (
-                            <IconLoader2 className="h-4 w-4 animate-spin mr-2" />
+                            <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
                           ) : null}
                           Delete Provider
                         </Button>
@@ -332,6 +334,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                     <Label htmlFor={`api-key-${providerId}`}>API Key</Label>
                     <div className="mt-1">
                       <ApiKeyInput
+                        id={`api-key-${providerId}`}
                         value={config?.apiKey || ''}
                         onChange={(apiKey) => updateProvider(providerId, { apiKey })}
                         placeholder={provider?.placeholder || 'Enter API key'}
@@ -372,7 +375,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                         value={config?.model || provider?.defaultModel || ''}
                         onValueChange={(model) => updateProvider(providerId, { model })}
                       >
-                        <SelectTrigger className="flex-1">
+                        <SelectTrigger id={`model-${providerId}`} className="flex-1">
                           <SelectValue placeholder="Select model" />
                         </SelectTrigger>
                         <SelectContent>
@@ -392,9 +395,9 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                           className="whitespace-nowrap"
                         >
                           {isFetchingModels ? (
-                            <IconLoader2 className="h-4 w-4 animate-spin" />
+                            <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
                           ) : (
-                            <IconRefresh className="h-4 w-4" />
+                            <IconRefresh data-icon="inline-start" className="h-4 w-4" />
                           )}
                           Fetch
                         </Button>
@@ -411,9 +414,9 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                       size="sm"
                     >
                       {isTesting ? (
-                        <IconLoader2 className="h-4 w-4 animate-spin mr-2" />
+                        <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
                       ) : (
-                        <IconPlugConnected className="h-4 w-4 mr-2" />
+                        <IconPlugConnected data-icon="inline-start" className="h-4 w-4 mr-2" />
                       )}
                       Test Connection
                     </Button>

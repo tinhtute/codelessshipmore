@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useTheme } from "next-themes";
 import {
   IconBraces,
   IconDatabase,
@@ -63,6 +64,32 @@ export function AppSidebar({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const { isAuthenticated, logout, isLoading } = useAuth();
   const [loginOpen, setLoginOpen] = useState(false);
+  const { theme, setTheme } = useTheme();
+
+  useEffect(() => {
+    const handleThemeHotkey = (event: KeyboardEvent) => {
+      const isShortcut =
+        (event.metaKey || event.ctrlKey) &&
+        event.shiftKey &&
+        event.key.toLowerCase() === "d";
+      if (!isShortcut) return;
+
+      const target = event.target as HTMLElement | null;
+      if (
+        target &&
+        (["INPUT", "TEXTAREA", "SELECT"].includes(target.tagName) ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+
+      event.preventDefault();
+      setTheme(theme === "dark" ? "light" : "dark");
+    };
+
+    window.addEventListener("keydown", handleThemeHotkey);
+    return () => window.removeEventListener("keydown", handleThemeHotkey);
+  }, [theme, setTheme]);
 
   return (
     <PageHeaderProvider>
@@ -136,7 +163,7 @@ function SidebarContentInner({
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === item.href}
-                      className="data-active:bg-primary data-active:text-primary-foreground data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground font-normal"
+                      className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground font-normal"
                     >
                       <Link href={item.href}>
                         <item.icon className="h-4 w-4" />
@@ -160,7 +187,7 @@ function SidebarContentInner({
                       <SidebarMenuButton
                         asChild
                         isActive={pathname === item.href}
-                        className="data-active:bg-primary data-active:text-primary-foreground data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                        className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                       >
                         <Link href={item.href}>
                           <item.icon className="h-4 w-4" />
@@ -182,7 +209,7 @@ function SidebarContentInner({
               (isAuthenticated ? (
                 <button
                   onClick={logout}
-                  className="flex items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
+                  className="flex min-h-6 items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
                 >
                   <IconLogout className="h-4 w-4" />
                   <span className="group-data-[collapsible=icon]:hidden">
@@ -192,7 +219,7 @@ function SidebarContentInner({
               ) : (
                 <button
                   onClick={() => setLoginOpen(true)}
-                  className="flex items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
+                  className="flex min-h-6 items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
                 >
                   <IconLogin className="h-4 w-4" />
                   <span className="group-data-[collapsible=icon]:hidden">

@@ -88,6 +88,7 @@ export function SqlPlaceholder() {
                 onChange={setSqlQuery}
                 showPaste={true}
                 placeholder="Paste SQL script with ? placeholders"
+                ariaLabel="Input SQL"
               />
             </CardContent>
           </Card>
@@ -103,6 +104,7 @@ export function SqlPlaceholder() {
                 onChange={setParamText}
                 showPaste={true}
                 placeholder="Paste parameter list or Hibernate logs"
+                ariaLabel="Params SQL"
               />
             </CardContent>
           </Card>
@@ -119,6 +121,7 @@ export function SqlPlaceholder() {
               readOnly={true}
               placeholder="Filled SQL query will appear here..."
               className="max-h-full overflow-y-auto"
+              ariaLabel="Result"
             />
           </CardContent>
         </Card>

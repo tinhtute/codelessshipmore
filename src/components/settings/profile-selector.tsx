@@ -153,7 +153,7 @@ export function ProfileSelector() {
         <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
           <DropdownMenuTrigger asChild>
             <Button variant="outline" className="gap-2">
-              <IconChevronDown className="h-4 w-4" />
+              <IconChevronDown data-icon="inline-start" className="h-4 w-4" />
               Switch Profile
             </Button>
           </DropdownMenuTrigger>
@@ -209,7 +209,7 @@ export function ProfileSelector() {
                         openEditDialog(profile)
                       }}
                     >
-                      <IconEdit className="h-3 w-3 mr-1" />
+                      <IconEdit data-icon="inline-start" className="h-3 w-3 mr-1" />
                       Edit
                     </Button>
                     {!profile.isDefault && (
@@ -222,7 +222,7 @@ export function ProfileSelector() {
                           handleDeleteProfile(profile.id, profile.name)
                         }}
                       >
-                        <IconTrash className="h-3 w-3 mr-1" />
+                        <IconTrash data-icon="inline-start" className="h-3 w-3 mr-1" />
                         Delete
                       </Button>
                     )}

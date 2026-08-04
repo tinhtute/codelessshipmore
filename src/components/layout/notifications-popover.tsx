@@ -59,21 +59,32 @@ export function NotificationsPopover({
       <DropdownMenuContent side="right" className="w-80 my-6">
         <DropdownMenuLabel>Notifications</DropdownMenuLabel>
         <DropdownMenuSeparator />
-        {notifications.map(({ id, fallback, text, time }) => (
-          <DropdownMenuItem key={id} className="flex items-start gap-3">
-            <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium">
-              {fallback}
-            </div>
-            <div className="flex flex-col gap-0.5">
-              <span className="text-sm font-medium">{text}</span>
-              <span className="text-xs text-muted-foreground">{time}</span>
-            </div>
-          </DropdownMenuItem>
-        ))}
-        <DropdownMenuSeparator />
-        <DropdownMenuItem className="justify-center text-sm text-muted-foreground hover:text-primary">
-          View all notifications
-        </DropdownMenuItem>
+        {notifications.length === 0 ? (
+          <div className="flex flex-col items-center gap-1 px-2 py-6 text-center">
+            <span className="text-sm font-medium">You&apos;re all caught up</span>
+            <span className="text-xs text-muted-foreground">
+              New notifications will show up here.
+            </span>
+          </div>
+        ) : (
+          <>
+            {notifications.map(({ id, fallback, text, time }) => (
+              <DropdownMenuItem key={id} className="flex items-start gap-3">
+                <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium">
+                  {fallback}
+                </div>
+                <div className="flex flex-col gap-0.5">
+                  <span className="text-sm font-medium">{text}</span>
+                  <span className="text-xs text-muted-foreground">{time}</span>
+                </div>
+              </DropdownMenuItem>
+            ))}
+            <DropdownMenuSeparator />
+            <DropdownMenuItem className="justify-center text-sm text-muted-foreground hover:text-primary">
+              View all notifications
+            </DropdownMenuItem>
+          </>
+        )}
       </DropdownMenuContent>
     </DropdownMenu>
   );

@@ -177,6 +177,7 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
           <div>
             <Label htmlFor={`api-key-${providerId}`}>API Key</Label>
             <ApiKeyInput
+              id={`api-key-${providerId}`}
               value={config.apiKey}
               onChange={(apiKey) => updateProvider(providerId, { apiKey })}
               placeholder={provider?.placeholder || 'Enter API key'}
@@ -209,7 +210,7 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
                 value={config.model || provider?.defaultModel || ''}
                 onValueChange={(model) => updateProvider(providerId, { model })}
               >
-                <SelectTrigger className="flex-1">
+                <SelectTrigger id={`model-${providerId}`} className="flex-1">
                   <SelectValue placeholder="Select model" />
                 </SelectTrigger>
                 <SelectContent>
@@ -229,9 +230,9 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
                   className="whitespace-nowrap"
                 >
                   {isFetchingModels ? (
-                    <IconLoader2 className="h-4 w-4 animate-spin" />
+                    <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
                   ) : (
-                    <IconRefresh className="h-4 w-4" />
+                    <IconRefresh data-icon="inline-start" className="h-4 w-4" />
                   )}
                   Fetch
                 </Button>
@@ -248,9 +249,9 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
               size="sm"
             >
               {isTesting ? (
-                <IconLoader2 className="h-4 w-4 animate-spin mr-2" />
+                <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
               ) : (
-                <IconPlugConnected className="h-4 w-4 mr-2" />
+                <IconPlugConnected data-icon="inline-start" className="h-4 w-4 mr-2" />
               )}
               Test Connection
             </Button>

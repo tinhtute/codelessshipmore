@@ -3,6 +3,17 @@
 import { useEffect, useMemo, useState } from "react"
 import { IconCopy, IconDeviceMobileCode, IconKey, IconRefresh, IconTrash } from "@tabler/icons-react"
 import { toast } from "sonner"
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -199,6 +210,7 @@ export function TotpGenerator() {
               value={name}
               onChange={(event) => setName(event.target.value)}
               placeholder="Account label"
+              aria-label="Account label"
             />
             <Textarea
               value={secret}
@@ -208,12 +220,13 @@ export function TotpGenerator() {
               spellCheck={false}
               autoCapitalize="off"
               autoCorrect="off"
+              aria-label="Base32 TOTP secret"
             />
             <div className="rounded-md border border-dashed px-3 py-2 text-xs text-muted-foreground">
               Saved secrets are stored only in browser localStorage on this device. They are not encrypted or synced to a server.
             </div>
             <Button variant="outline" onClick={handleSave} className="w-full sm:w-auto">
-              <IconDeviceMobileCode className="h-4 w-4" />
+              <IconDeviceMobileCode data-icon="inline-start" className="h-4 w-4" />
               Save account locally
             </Button>
           </CardContent>
@@ -232,7 +245,7 @@ export function TotpGenerator() {
                 </CardDescription>
               </div>
               <Button variant="outline" onClick={handleCopyCurrent} disabled={!currentCode || isCopying}>
-                <IconCopy className="h-4 w-4" />
+                <IconCopy data-icon="inline-start" className="h-4 w-4" />
                 Copy
               </Button>
             </div>
@@ -293,13 +306,31 @@ export function TotpGenerator() {
                       </div>
                       <div className="flex items-center gap-2 self-start sm:self-center">
                         <Button variant="outline" onClick={() => void handleCopySaved(entry.id)} disabled={!savedState?.code || !!savedState.error || isCopying}>
-                          <IconCopy className="h-4 w-4" />
+                          <IconCopy data-icon="inline-start" className="h-4 w-4" />
                           Copy
                         </Button>
-                        <Button variant="destructive" onClick={() => handleDelete(entry.id)}>
-                          <IconTrash className="h-4 w-4" />
-                          Delete
-                        </Button>
+                        <AlertDialog>
+                          <AlertDialogTrigger asChild>
+                            <Button variant="destructive">
+                              <IconTrash data-icon="inline-start" className="h-4 w-4" />
+                              Delete
+                            </Button>
+                          </AlertDialogTrigger>
+                          <AlertDialogContent>
+                            <AlertDialogHeader>
+                              <AlertDialogTitle>Delete {entry.name}?</AlertDialogTitle>
+                              <AlertDialogDescription>
+                                This removes the saved secret from this device&apos;s localStorage immediately. This cannot be undone.
+                              </AlertDialogDescription>
+                            </AlertDialogHeader>
+                            <AlertDialogFooter>
+                              <AlertDialogCancel>Cancel</AlertDialogCancel>
+                              <AlertDialogAction variant="destructive" onClick={() => handleDelete(entry.id)}>
+                                Delete
+                              </AlertDialogAction>
+                            </AlertDialogFooter>
+                          </AlertDialogContent>
+                        </AlertDialog>
                       </div>
                     </div>
                   </div>

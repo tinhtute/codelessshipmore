@@ -208,6 +208,7 @@ export function PropertiesConverter() {
                     <EnvOutputList output={output} />
                   ) : (
                     <Textarea
+                      aria-label="Converted output"
                       value={output}
                       readOnly
                       className="code-pane min-h-[400px]"
@@ -251,6 +252,7 @@ export function PropertiesConverter() {
             ) : (
               <>
                 <Textarea
+                  aria-label="Kubernetes environment variables output"
                   value={k8sOutput}
                   readOnly
                   className="code-pane min-h-[300px]"

@@ -150,7 +150,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
             <p className="text-sm text-muted-foreground">Manage your AI provider configurations</p>
           </div>
           <Button variant="outline" disabled>
-            <IconPlus className="h-4 w-4 mr-2" />
+            <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
             Create Profile
           </Button>
         </div>
@@ -187,7 +187,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button>
-              <IconPlus className="h-4 w-4 mr-2" />
+              <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
               Create Profile
             </Button>
           </DialogTrigger>
@@ -246,7 +246,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               Create your first profile to start configuring AI providers
             </p>
             <Button onClick={() => setIsCreateDialogOpen(true)}>
-              <IconPlus className="h-4 w-4 mr-2" />
+              <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
               Create First Profile
             </Button>
           </CardContent>
@@ -344,7 +344,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                   >
                     {currentProfile?.id === profileWithProviders.profile.id ? (
                       <>
-                        <IconCheck className="h-3 w-3 mr-1" />
+                        <IconCheck data-icon="inline-start" className="h-3 w-3 mr-1" />
                         Active
                       </>
                     ) : (
@@ -356,6 +356,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                     <Button
                       variant="ghost"
                       size="sm"
+                      aria-label={`Configure ${profileWithProviders.profile.name}`}
                       onClick={() => onConfigureProfile(profileWithProviders.profile.id)}
                     >
                       <IconSettings className="h-3 w-3" />
@@ -365,6 +366,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                   <Button
                     variant="ghost"
                     size="sm"
+                    aria-label={`Edit ${profileWithProviders.profile.name}`}
                     onClick={() => openEditDialog(profileWithProviders)}
                   >
                     <IconEdit className="h-3 w-3" />
@@ -375,6 +377,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                       variant="ghost"
                       size="sm"
                       className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      aria-label={`Delete ${profileWithProviders.profile.name}`}
                       onClick={() => handleDeleteProfile(profileWithProviders)}
                     >
                       <IconTrash className="h-3 w-3" />

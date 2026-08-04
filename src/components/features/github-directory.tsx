@@ -291,6 +291,7 @@ export function GithubDirectory() {
             <Field>
               <FieldLabel htmlFor="github-pat">Personal access token</FieldLabel>
               <ApiKeyInput
+                id="github-pat"
                 value={token}
                 onChange={setToken}
                 placeholder="ghp_… or github_pat_…"

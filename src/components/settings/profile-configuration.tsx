@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea"
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -176,7 +177,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" disabled>
-            <IconArrowLeft className="h-4 w-4 mr-2" />
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
             Back to Profiles
           </Button>
         </div>
@@ -204,7 +205,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <IconArrowLeft className="h-4 w-4 mr-2" />
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
             Back to Profiles
           </Button>
         </div>
@@ -226,7 +227,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <IconArrowLeft className="h-4 w-4 mr-2" />
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
             Back to Profiles
           </Button>
           <div>
@@ -246,9 +247,9 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
 
         <Button onClick={handleSave} disabled={isSaving}>
           {isSaving ? (
-            <IconLoader2 className="h-4 w-4 animate-spin" />
+            <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
           ) : (
-            <IconDeviceFloppy className="h-4 w-4" />
+            <IconDeviceFloppy data-icon="inline-start" className="h-4 w-4" />
           )}
           Save Settings
         </Button>
@@ -310,7 +311,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
             <Dialog open={isAddProviderDialogOpen} onOpenChange={setIsAddProviderDialogOpen}>
               <DialogTrigger asChild>
                 <Button variant="outline">
-                  <IconPlus className="h-4 w-4 mr-2" />
+                  <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
                   Add Provider
                 </Button>
               </DialogTrigger>
@@ -335,11 +336,13 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                         <SelectValue placeholder="Choose a provider to add" />
                       </SelectTrigger>
                       <SelectContent>
-                        {PROVIDER_LIST.filter(provider => !settings.providers[provider.id]).map((provider) => (
-                          <SelectItem key={provider.id} value={provider.id}>
-                            {provider.name}
-                          </SelectItem>
-                        ))}
+                        <SelectGroup>
+                          {PROVIDER_LIST.filter(provider => !settings.providers[provider.id]).map((provider) => (
+                            <SelectItem key={provider.id} value={provider.id}>
+                              {provider.name}
+                            </SelectItem>
+                          ))}
+                        </SelectGroup>
                       </SelectContent>
                     </Select>
                   </div>
@@ -371,7 +374,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
             <Dialog open={isCustomProviderDialogOpen} onOpenChange={setIsCustomProviderDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <IconPlus className="h-4 w-4 mr-2" />
+                <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
                 Add Custom Provider
               </Button>
             </DialogTrigger>

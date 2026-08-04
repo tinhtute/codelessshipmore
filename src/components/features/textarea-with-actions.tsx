@@ -13,6 +13,7 @@ interface TextareaWithActionsProps {
     showPaste?: boolean
     placeholder?: string
     className?: string
+    ariaLabel: string
 }
 
 export function TextareaWithActions({
@@ -21,7 +22,8 @@ export function TextareaWithActions({
     readOnly = false,
     showPaste = false,
     placeholder,
-    className = ""
+    className = "",
+    ariaLabel
 }: TextareaWithActionsProps) {
     const { copy } = useClipboard()
 
@@ -52,6 +54,7 @@ export function TextareaWithActions({
                 readOnly={readOnly}
                 placeholder={placeholder}
                 className={`${readOnly ? "code-pane" : "code-pane-editable"} h-full resize-none pr-28 overflow-y-auto ${className}`}
+                aria-label={ariaLabel}
             />
             <div className="absolute top-2 right-2 flex gap-2 z-10">
                 {showPaste && !readOnly && (
@@ -61,7 +64,7 @@ export function TextareaWithActions({
                         onClick={handlePaste}
                         title="Paste from clipboard"
                     >
-                        <IconClipboard className="h-4 w-4 mr-1" />
+                        <IconClipboard data-icon="inline-start" className="h-4 w-4 mr-1" />
                         Paste
                     </Button>
                 )}
@@ -71,7 +74,7 @@ export function TextareaWithActions({
                     onClick={handleCopy}
                     title="Copy to clipboard"
                 >
-                    <IconCopy className="h-4 w-4 mr-1" />
+                    <IconCopy data-icon="inline-start" className="h-4 w-4 mr-1" />
                     Copy
                 </Button>
             </div>

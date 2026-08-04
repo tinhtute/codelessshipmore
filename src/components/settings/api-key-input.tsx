@@ -6,6 +6,7 @@ import { Input } from "@/components/ui/input"
 import { Button } from "@/components/ui/button"
 
 interface ApiKeyInputProps {
+  id?: string
   value: string
   onChange: (value: string) => void
   placeholder?: string
@@ -14,6 +15,7 @@ interface ApiKeyInputProps {
 }
 
 export function ApiKeyInput({
+  id,
   value,
   onChange,
   placeholder = "Enter API key...",
@@ -27,11 +29,13 @@ export function ApiKeyInput({
   return (
     <div className="relative">
       <Input
+        id={id}
         type={showKey ? "text" : "password"}
         value={showKey ? value : (value ? maskedValue : "")}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
         disabled={disabled}
+        aria-label="API key"
         className={`pr-10 font-mono text-xs ${compact ? 'h-8' : ''}`}
       />
       {value && (
@@ -42,6 +46,7 @@ export function ApiKeyInput({
           onClick={() => setShowKey(!showKey)}
           className="absolute right-1 top-1/2 -translate-y-1/2"
           disabled={disabled}
+          aria-label={showKey ? "Hide API key" : "Show API key"}
         >
           {showKey ? (
             <IconEyeOff className="h-4 w-4" />

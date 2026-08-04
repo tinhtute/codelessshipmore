@@ -423,7 +423,15 @@ function FormExample() {
           </CardAction>
         </CardHeader>
         <CardContent>
-          <form>
+          <form
+            onSubmit={(event) => {
+              event.preventDefault()
+              if (!event.currentTarget.checkValidity()) {
+                event.currentTarget.reportValidity()
+                return
+              }
+            }}
+          >
             <FieldGroup>
               <div className="grid grid-cols-2 gap-4">
                 <Field>

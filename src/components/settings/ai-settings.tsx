@@ -65,7 +65,7 @@ export function AISettings() {
                   variant="outline"
                   onClick={() => setSelectedProfileForConfig(currentProfile.id)}
                 >
-                  <IconSettings className="h-4 w-4 mr-2" />
+                  <IconSettings data-icon="inline-start" className="h-4 w-4 mr-2" />
                   Configure Current Profile
                 </Button>
               </div>

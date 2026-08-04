@@ -56,7 +56,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
                 onClick={() => copy(fullLine)}
                 title="Copy entire line"
             >
-                <IconCopy className="h-3 w-3 mr-1" />
+                <IconCopy data-icon="inline-start" className="h-3 w-3 mr-1" />
                 Copy Line
             </Button>
         </div>

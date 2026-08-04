@@ -112,7 +112,7 @@ export default function HomePage() {
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <Button variant="default" asChild>
               <Link href="/json-viewer">
-                Get Started <IconArrowRight className="ml-2 h-4 w-4" />
+                Get Started <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
               </Link>
             </Button>
             <Button variant="outline" asChild>
@@ -170,7 +170,7 @@ shipMore(tools, { storage: "local" })`}</code>
                 className="w-full justify-between"
               >
                 <Link href={feature.href}>
-                  Open tool <IconArrowRight className="ml-2 h-4 w-4" />
+                  Open tool <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
                 </Link>
               </Button>
             </CardContent>
