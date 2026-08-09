@@ -1,7 +1,7 @@
 {
   "name": "codelessshipmore",
   "id": "codelessshipmore",
-  "createdAt": "2026-04-04T15:12:56.114985Z",
+  "createdAt": "2026-08-09T14:12:27.530776Z",
   "settings": {
     "defaultPriority": "medium",
     "gitTrackingMode": "git-tracked",
@@ -30,17 +30,10 @@
       "done",
       "in-review"
     ],
-    "semanticSearch": {
-      "enabled": true,
-      "model": "gte-small",
-      "huggingFaceId": "Xenova/gte-small",
-      "dimensions": 384,
-      "maxTokens": 512
-    },
     "platforms": [
       "claude-code",
       "agents"
     ],
-    "enableChatUI": false
+    "enableChatUI": true
   }
 }
