@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Lora, Google_Sans_Code } from "next/font/google";
+import { Google_Sans_Code, Inter } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/contexts/auth-context";
@@ -14,19 +14,14 @@ export const metadata: Metadata = {
     "A collection of developer utilities for JSON, SQL, Protobuf, and Properties conversion",
 };
 
-const bricolage = Bricolage_Grotesque({
+const inter = Inter({
   subsets: ["latin"],
-  variable: "--font-sans",
-});
-
-const lora = Lora({
-  subsets: ["latin"],
-  variable: "--font-serif",
+  variable: "--font-kumo-sans",
 });
 
 const googleSansCode = Google_Sans_Code({
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-kumo-mono",
   weight: ["400", "500", "600"],
 });
 
@@ -39,8 +34,7 @@ export default function RootLayout({
     <html
       lang="en"
       className={cn(
-        bricolage.variable,
-        lora.variable,
+        inter.variable,
         googleSansCode.variable,
         "font-sans",
       )}

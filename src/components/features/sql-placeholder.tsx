@@ -69,18 +69,18 @@ export function SqlPlaceholder() {
           Paste then fill SQL
         </Button>
         <Button variant="outline" onClick={fillQuery}>
-          Fill SQL Query
+          Fill SQL query
         </Button>
       </div>
 
       {/* 2-Column Grid Layout */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0">
-        {/* Left Column - Input SQL (2/3) + Params SQL (1/3) */}
+        {/* Left column - SQL input (2/3) + SQL parameters (1/3) */}
         <div className="flex flex-col gap-4 min-h-0">
-          {/* Input SQL - 2/3 height */}
+          {/* SQL input - 2/3 height */}
           <Card className="flex-[2] flex flex-col overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-base">Input SQL</CardTitle>
+              <CardTitle className="text-base">SQL input</CardTitle>
             </CardHeader>
             <CardContent className="flex-1 min-h-0">
               <TextareaWithActions
@@ -88,15 +88,15 @@ export function SqlPlaceholder() {
                 onChange={setSqlQuery}
                 showPaste={true}
                 placeholder="Paste SQL script with ? placeholders"
-                ariaLabel="Input SQL"
+                ariaLabel="SQL input"
               />
             </CardContent>
           </Card>
 
-          {/* Params SQL - 1/3 height */}
+          {/* SQL parameters - 1/3 height */}
           <Card className="flex-1 flex flex-col overflow-hidden">
             <CardHeader>
-              <CardTitle className="text-base">Params SQL</CardTitle>
+              <CardTitle className="text-base">SQL parameters</CardTitle>
             </CardHeader>
             <CardContent className="flex-1 min-h-0">
               <TextareaWithActions
@@ -104,7 +104,7 @@ export function SqlPlaceholder() {
                 onChange={setParamText}
                 showPaste={true}
                 placeholder="Paste parameter list or Hibernate logs"
-                ariaLabel="Params SQL"
+                ariaLabel="SQL parameters"
               />
             </CardContent>
           </Card>

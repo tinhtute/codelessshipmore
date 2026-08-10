@@ -128,7 +128,7 @@ Return ONLY the enhanced prompt, nothing else.`
         <CardContent className="flex flex-1 flex-col gap-4">
           <FieldGroup className="flex-1 gap-4">
             <Field>
-              <FieldLabel htmlFor="original-prompt">Your Prompt</FieldLabel>
+              <FieldLabel htmlFor="original-prompt">Your prompt</FieldLabel>
               <Textarea
                 id="original-prompt"
                 value={originalPrompt}
@@ -139,7 +139,7 @@ Return ONLY the enhanced prompt, nothing else.`
             </Field>
 
             <Field>
-              <FieldLabel>Target Use Case</FieldLabel>
+              <FieldLabel>Target use case</FieldLabel>
               <ToggleGroup
                 type="single"
                 value={target}
@@ -157,7 +157,7 @@ Return ONLY the enhanced prompt, nothing else.`
 
             <FieldGroup className="grid gap-4 md:grid-cols-2">
               <Field>
-                <FieldLabel htmlFor="ai-provider">AI Provider</FieldLabel>
+                <FieldLabel htmlFor="ai-provider">AI provider</FieldLabel>
                 <Select
                   value={activeProviderId || ""}
                   onValueChange={(value: ExtendedProviderId) => setProviderId(value as ProviderId)}
@@ -178,8 +178,10 @@ Return ONLY the enhanced prompt, nothing else.`
                   </SelectContent>
                 </Select>
                 {settings.enabledProviders.length === 0 && (
-                  <FieldDescription>
-                    <IconSettings data-icon="inline-start" />
+                  <FieldDescription className="flex items-start gap-1.5">
+                    <span className="h-lh flex items-center">
+                      <IconSettings data-icon="inline-start" />
+                    </span>
                     Configure AI providers in <a href="/settings" className="underline underline-offset-4">Settings</a>.
                   </FieldDescription>
                 )}
@@ -205,7 +207,7 @@ Return ONLY the enhanced prompt, nothing else.`
             </FieldGroup>
 
             <Field>
-              <FieldLabel>Output Format</FieldLabel>
+              <FieldLabel>Output format</FieldLabel>
               <ToggleGroup
                 type="single"
                 value={outputFormat}
@@ -222,7 +224,7 @@ Return ONLY the enhanced prompt, nothing else.`
             </Field>
 
             <Field>
-              <FieldLabel>Enhancement Principles</FieldLabel>
+              <FieldLabel>Enhancement principles</FieldLabel>
               <ToggleGroup
                 type="multiple"
                 value={principles}
@@ -262,17 +264,17 @@ Return ONLY the enhanced prompt, nothing else.`
             className="w-full"
           >
             <IconSparkles data-icon="inline-start" className={cn(isLoading && "animate-spin")} />
-            {isLoading ? "Enhancing..." : "Enhance Prompt"}
+            {isLoading ? "Enhancing..." : "Enhance prompt"}
           </Button>
 
-          {error && <p className="text-sm text-destructive">{error}</p>}
+          {error && <p className="text-body text-destructive">{error}</p>}
         </CardContent>
       </Card>
 
       <Card className="flex h-full flex-col">
         <CardHeader className="gap-3 sm:flex-row sm:items-start sm:justify-between">
           <div className="flex flex-col gap-1">
-            <CardTitle>Enhanced Prompt</CardTitle>
+            <CardTitle>Enhanced prompt</CardTitle>
             <CardDescription>Copy the refined prompt directly or review a short explanation of what changed.</CardDescription>
           </div>
           <Button variant="outline" size="sm" onClick={() => enhancedPrompt && copy(enhancedPrompt, "Enhanced prompt copied to clipboard!")} disabled={!enhancedPrompt || isCopying}>
@@ -293,7 +295,7 @@ Return ONLY the enhanced prompt, nothing else.`
 
           {enhancedPrompt && (
             <FieldGroup className="gap-3">
-              <Field orientation="horizontal" className="items-center justify-between rounded-lg border bg-muted/30 p-3">
+              <Field orientation="horizontal" className="items-center justify-between rounded-md border border-border bg-muted/30 p-3">
                 <Label htmlFor="show-explanation-toggle">Show explanation of changes</Label>
                 <Toggle
                   id="show-explanation-toggle"
@@ -308,13 +310,13 @@ Return ONLY the enhanced prompt, nothing else.`
               </Field>
 
               {showExplanation && (
-                <div className="rounded-lg border bg-muted/30 p-4 text-sm">
-                  <h3 className="font-semibold">What was enhanced</h3>
+                <div className="rounded-md border border-border bg-muted/30 p-4 text-body">
+                  <h3 className="text-card-title">What was enhanced</h3>
                   <ul className="mt-2 ml-4 flex list-disc flex-col gap-1 text-muted-foreground">
-                    <li>Added role-based context for <strong className="text-foreground">{target}</strong></li>
-                    <li>Optimized for <strong className="text-foreground">{activeProviderId ? getProviderDisplayName(activeProviderId) : "selected AI model"}</strong></li>
-                    <li>Applied <strong className="text-foreground">{outputFormat}</strong> formatting</li>
-                    <li>Set tone to <strong className="text-foreground">{tone}</strong></li>
+                    <li>Added role-based context for <strong className="font-medium text-foreground">{target}</strong></li>
+                    <li>Optimized for <strong className="font-medium text-foreground">{activeProviderId ? getProviderDisplayName(activeProviderId) : "selected AI model"}</strong></li>
+                    <li>Applied <strong className="font-medium text-foreground">{outputFormat}</strong> formatting</li>
+                    <li>Set tone to <strong className="font-medium text-foreground">{tone}</strong></li>
                     {principles.length > 0 && <li>Included principles: {principles.join(", ")}</li>}
                   </ul>
                 </div>

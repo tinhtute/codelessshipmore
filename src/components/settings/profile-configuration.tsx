@@ -177,20 +177,20 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" disabled>
-            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
-            Back to Profiles
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4" />
+            Back to profiles
           </Button>
         </div>
 
         <div className="space-y-4">
-          <div className="h-8 w-64 animate-pulse bg-muted rounded"></div>
+          <div className="h-8 w-64 animate-pulse rounded-sm bg-muted"></div>
           <div className="grid gap-4 md:grid-cols-2">
             {[1, 2, 3, 4].map((i) => (
-              <div key={i} className="border rounded-lg p-4 opacity-50">
-                <div className="h-5 w-32 animate-pulse bg-muted rounded mb-3"></div>
+              <div key={i} className="rounded-md border border-border p-4 opacity-50">
+                <div className="h-5 w-32 animate-pulse rounded-sm bg-muted mb-3"></div>
                 <div className="space-y-2">
-                  <div className="h-4 w-40 animate-pulse bg-muted rounded"></div>
-                  <div className="h-4 w-32 animate-pulse bg-muted rounded"></div>
+                  <div className="h-4 w-40 animate-pulse rounded-sm bg-muted"></div>
+                  <div className="h-4 w-32 animate-pulse rounded-sm bg-muted"></div>
                 </div>
               </div>
             ))}
@@ -205,14 +205,14 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="space-y-6">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
-            Back to Profiles
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4" />
+            Back to profiles
           </Button>
         </div>
 
         <div className="text-center py-12">
           <IconServer className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-          <h3 className="text-lg font-semibold mb-2">Switch to This Profile</h3>
+          <h3 className="text-display-sub mb-2">Switch to this profile</h3>
           <p className="text-muted-foreground mb-4">
             Switch to this profile to configure its AI providers
           </p>
@@ -227,20 +227,20 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Button variant="ghost" size="sm" onClick={onBack}>
-            <IconArrowLeft data-icon="inline-start" className="h-4 w-4 mr-2" />
-            Back to Profiles
+            <IconArrowLeft data-icon="inline-start" className="h-4 w-4" />
+            Back to profiles
           </Button>
           <div>
-            <h2 className="text-lg font-semibold flex items-center gap-2">
+            <h2 className="text-display-sub flex items-center gap-2">
               Configure: {currentProfile?.name}
               {currentProfile?.isDefault && (
-                <span className="text-xs bg-accent text-muted-foreground px-2 py-1 rounded">
+                <span className="rounded-sm bg-accent px-2 py-1 text-button text-muted-foreground">
                   Default
                 </span>
               )}
             </h2>
             {currentProfile?.description && (
-              <p className="text-sm text-muted-foreground">{currentProfile.description}</p>
+              <p className="text-body text-muted-foreground">{currentProfile.description}</p>
             )}
           </div>
         </div>
@@ -251,48 +251,48 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
           ) : (
             <IconDeviceFloppy data-icon="inline-start" className="h-4 w-4" />
           )}
-          Save Settings
+          Save settings
         </Button>
       </div>
 
       {/* Status Summary */}
       <div className="grid gap-4 md:grid-cols-3">
-        <div className="border rounded-lg p-4">
+        <div className="rounded-md border border-border p-4">
           <div className="flex items-center gap-2 mb-2">
             <IconServer className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">Configured Providers</span>
+            <span className="text-body font-medium">Configured Providers</span>
           </div>
-          <div className="text-2xl font-bold">{settings.enabledProviders.length}</div>
-          <p className="text-xs text-muted-foreground">
+          <div className="text-body font-semibold">{settings.enabledProviders.length}</div>
+          <p className="text-body text-muted-foreground">
             of {Object.keys(settings.providers).length} total providers
           </p>
         </div>
 
-        <div className="border rounded-lg p-4">
+        <div className="rounded-md border border-border p-4">
           <div className="flex items-center gap-2 mb-2">
             <IconKey className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">API Keys</span>
+            <span className="text-body font-medium">API Keys</span>
           </div>
-          <div className="text-2xl font-bold">
+          <div className="text-body font-semibold">
             {Object.values(settings.providers).filter(p => p?.apiKey && p.apiKey.length > 0).length}
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             providers with API keys
           </p>
         </div>
 
-        <div className="border rounded-lg p-4">
+        <div className="rounded-md border border-border p-4">
           <div className="flex items-center gap-2 mb-2">
             <IconLoader2 className="h-4 w-4 text-muted-foreground" />
-            <span className="text-sm font-medium">Ready to Use</span>
+            <span className="text-body font-medium">Ready to Use</span>
           </div>
-          <div className="text-2xl font-bold">
+          <div className="text-body font-semibold">
             {settings.enabledProviders.filter(id => {
               const provider = settings.providers[id]
               return provider?.enabled && provider?.apiKey && provider?.apiKey.length > 0
             }).length}
           </div>
-          <p className="text-xs text-muted-foreground">
+          <p className="text-body text-muted-foreground">
             enabled with API keys
           </p>
         </div>
@@ -302,8 +302,8 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
       <div>
         <div className="flex items-center justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold">AI Providers</h3>
-            <p className="text-sm text-muted-foreground mt-1">
+            <h3 className="text-display-sub">AI providers</h3>
+            <p className="text-body text-muted-foreground mt-1">
               Configure providers for this profile. Multiple providers can be enabled simultaneously.
             </p>
           </div>
@@ -311,20 +311,20 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
             <Dialog open={isAddProviderDialogOpen} onOpenChange={setIsAddProviderDialogOpen}>
               <DialogTrigger asChild>
                 <Button variant="outline">
-                  <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
-                  Add Provider
+                  <IconPlus data-icon="inline-start" className="h-4 w-4" />
+                  Add provider
                 </Button>
               </DialogTrigger>
               <DialogContent>
                 <DialogHeader>
-                  <DialogTitle>Add Built-in Provider</DialogTitle>
+                  <DialogTitle>Add built-in provider</DialogTitle>
                   <DialogDescription>
                     Add a built-in AI provider to this profile
                   </DialogDescription>
                 </DialogHeader>
                 <div className="space-y-4 py-4">
                   <div className="space-y-2">
-                    <Label htmlFor="provider-select">Select Provider *</Label>
+                    <Label htmlFor="provider-select">Select provider *</Label>
                     <Select value={selectedProviderId} onValueChange={(value: ProviderId) => {
                       setSelectedProviderId(value)
                       // Pre-fill with provider's default model when selection changes
@@ -348,14 +348,14 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                   </div>
                   {selectedProviderId && (
                     <div className="space-y-2">
-                      <Label htmlFor="default-model">Default Model</Label>
+                      <Label htmlFor="default-model">Default model</Label>
                       <Input
                         id="default-model"
                         value={customDefaultModel}
                         onChange={(e) => setCustomDefaultModel(e.target.value)}
                         placeholder={PROVIDERS[selectedProviderId as ProviderId].defaultModel}
                       />
-                      <p className="text-xs text-muted-foreground">
+                      <p className="text-body text-muted-foreground">
                         Default: {PROVIDERS[selectedProviderId as ProviderId].defaultModel}. You can customize this or leave as is.
                       </p>
                     </div>
@@ -366,7 +366,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                     Cancel
                   </Button>
                   <Button onClick={handleAddProvider} disabled={!selectedProviderId}>
-                    Add Provider
+                    Add provider
                   </Button>
                 </DialogFooter>
               </DialogContent>
@@ -374,20 +374,20 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
             <Dialog open={isCustomProviderDialogOpen} onOpenChange={setIsCustomProviderDialogOpen}>
             <DialogTrigger asChild>
               <Button variant="outline">
-                <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
-                Add Custom Provider
+                <IconPlus data-icon="inline-start" className="h-4 w-4" />
+                Add custom provider
               </Button>
             </DialogTrigger>
             <DialogContent>
               <DialogHeader>
-                <DialogTitle>Add Custom Provider</DialogTitle>
+                <DialogTitle>Add custom provider</DialogTitle>
                 <DialogDescription>
                   Add an OpenAI-compatible provider to your profile
                 </DialogDescription>
               </DialogHeader>
               <div className="space-y-4 py-4">
                 <div className="space-y-2">
-                  <Label htmlFor="custom-name">Provider Name *</Label>
+                  <Label htmlFor="custom-name">Provider name *</Label>
                   <Input
                     id="custom-name"
                     value={customProviderName}
@@ -404,12 +404,12 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                     onChange={(e) => setCustomProviderBaseUrl(e.target.value)}
                     placeholder="https://api.example.com/v1"
                   />
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-body text-muted-foreground">
                     Must be a valid HTTPS URL ending with /v1 or similar
                   </p>
                 </div>
                 <div className="space-y-2">
-                  <Label htmlFor="custom-models">Available Models *</Label>
+                  <Label htmlFor="custom-models">Available models *</Label>
                   <Textarea
                     id="custom-models"
                     value={customProviderModels}
@@ -417,7 +417,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                     placeholder="llama-3-8b-8192, llama-3-70b-8192"
                     rows={3}
                   />
-                  <p className="text-xs text-muted-foreground">
+                  <p className="text-body text-muted-foreground">
                     Comma-separated list of model names
                   </p>
                 </div>
@@ -430,7 +430,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                   onClick={handleCreateCustomProvider}
                   disabled={!customProviderName.trim() || !customProviderBaseUrl.trim() || !customProviderModels.trim()}
                 >
-                  Add Provider
+                  Add provider
                 </Button>
               </DialogFooter>
             </DialogContent>
@@ -443,7 +443,7 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
 
       {/* Save Success Indicator */}
       {saveSuccess && (
-        <div className="flex items-center gap-2 text-sm text-green-600">
+        <div className="flex items-center gap-2 text-body text-[var(--success)]">
           Settings saved successfully!
         </div>
       )}

@@ -199,7 +199,7 @@ export function TotpGenerator() {
           <CardHeader>
             <CardTitle className="flex items-center gap-2">
               <IconKey className="h-5 w-5" />
-              Secret Input
+              Secret input
             </CardTitle>
             <CardDescription>
               Generate a current code instantly, then optionally save the secret locally on this device.
@@ -222,7 +222,7 @@ export function TotpGenerator() {
               autoCorrect="off"
               aria-label="Base32 TOTP secret"
             />
-            <div className="rounded-md border border-dashed px-3 py-2 text-xs text-muted-foreground">
+            <div className="rounded-sm border border-dashed px-3 py-2 text-body text-muted-foreground">
               Saved secrets are stored only in browser localStorage on this device. They are not encrypted or synced to a server.
             </div>
             <Button variant="outline" onClick={handleSave} className="w-full sm:w-auto">
@@ -238,7 +238,7 @@ export function TotpGenerator() {
               <div>
                 <CardTitle className="flex items-center gap-2">
                   <IconRefresh className="h-5 w-5" />
-                  Current Code
+                  Current code
                 </CardTitle>
                 <CardDescription>
                   Standard 6-digit TOTP with a shared 30-second refresh window.
@@ -252,20 +252,20 @@ export function TotpGenerator() {
           </CardHeader>
           <CardContent className="space-y-4">
             {currentError ? (
-              <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+              <div className="rounded-sm border border-destructive/20 bg-destructive/5 p-4 text-body text-destructive">
                 {currentError}
               </div>
             ) : (
               <div className="code-pane p-6 text-center">
-                <div className="font-mono text-4xl font-semibold tracking-[0.3em] text-foreground sm:text-5xl">
+                <div className="font-mono font-semibold text-foreground">
                   {currentCode || "------"}
                 </div>
-                <div className="mt-3 text-sm text-muted-foreground">
+                <div className="mt-3 text-body text-muted-foreground">
                   {isGenerating && normalizedSecret ? "Generating current code..." : "Code refreshes automatically"}
                 </div>
               </div>
             )}
-            <div className="flex items-center justify-between rounded-md border px-3 py-2 text-sm">
+            <div className="flex items-center justify-between rounded-md border px-3 py-2 text-body">
               <span className="text-muted-foreground">Next refresh</span>
               <span className="font-mono font-semibold">{secondsRemaining}s</span>
             </div>
@@ -275,14 +275,14 @@ export function TotpGenerator() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Saved Accounts</CardTitle>
+          <CardTitle>Saved accounts</CardTitle>
           <CardDescription>
             Copy current 6-digit codes without re-entering each secret. Deleting an item removes it from localStorage immediately.
           </CardDescription>
         </CardHeader>
         <CardContent>
           {savedEntries.length === 0 ? (
-            <div className="rounded-lg border border-dashed p-6 text-sm text-muted-foreground">
+            <div className="rounded-sm border border-dashed p-6 text-body text-muted-foreground">
               No saved accounts yet. Add a label and valid Base32 secret above to keep it on this device.
             </div>
           ) : (
@@ -291,18 +291,18 @@ export function TotpGenerator() {
                 const savedState = savedCodes[entry.id]
 
                 return (
-                  <div key={entry.id} className="rounded-lg border p-4">
+                  <div key={entry.id} className="rounded-sm border p-4">
                     <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                       <div className="min-w-0 space-y-1">
                         <div className="truncate font-medium">{entry.name}</div>
                         {savedState?.error ? (
-                          <div className="text-sm text-destructive">{savedState.error}</div>
+                          <div className="text-body text-destructive">{savedState.error}</div>
                         ) : (
-                          <div className="font-mono text-3xl font-semibold tracking-[0.25em]">
+                          <div className="font-mono font-semibold">
                             {savedState?.code ?? "------"}
                           </div>
                         )}
-                        <div className="text-xs text-muted-foreground">Refreshes in {secondsRemaining}s</div>
+                        <div className="text-body text-muted-foreground">Refreshes in {secondsRemaining}s</div>
                       </div>
                       <div className="flex items-center gap-2 self-start sm:self-center">
                         <Button variant="outline" onClick={() => void handleCopySaved(entry.id)} disabled={!savedState?.code || !!savedState.error || isCopying}>

@@ -16,10 +16,10 @@ export default async function OpengraphImage() {
           alignItems: "center",
           justifyContent: "center",
           gap: 24,
-          background: "linear-gradient(135deg, #C65D3A 0%, #D97757 55%, #E9A17B 100%)",
+          background: "#0051C3",
           color: "#fff",
           fontSize: 72,
-          fontWeight: 700,
+          fontWeight: 600,
         }}
       >
         <div>CodelessShipMore</div>

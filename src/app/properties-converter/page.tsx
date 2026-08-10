@@ -4,8 +4,8 @@ import { PageContainer } from "@/components/layout/page-container"
 export default function PropertiesConverterPage() {
   return (
     <PageContainer
-      title="Properties Converter"
-      description="Convert between YAML, Properties, Spring @Value, and Environment variables"
+      title="Properties converter"
+      description="Convert between YAML, properties, Spring @Value, and environment variables"
     >
       <PropertiesConverter />
     </PageContainer>

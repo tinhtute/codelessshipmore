@@ -211,7 +211,7 @@ export function GithubDirectory() {
           </CardTitle>
           <CardDescription>
             Paste a GitHub folder URL (for example{" "}
-            <code className="text-xs">
+            <code className="font-mono text-[0.9em]">
               https://github.com/user/repo/tree/main/path
             </code>
             ). Root or branch-only URLs download the whole tree via GitHub zipball.
@@ -227,7 +227,7 @@ export function GithubDirectory() {
                 onChange={(e) => setUrl(e.target.value)}
                 placeholder="https://github.com/owner/repo/tree/branch/folder"
                 disabled={isDownloading}
-                className="font-mono text-sm"
+                className="font-mono"
               />
             </Field>
             <Field>
@@ -283,7 +283,7 @@ export function GithubDirectory() {
           <CardDescription>
             Raises API rate limits and unlocks private repos. Stored encrypted in localStorage
             (same model as AI API keys — browser-only, not a vault). Use a classic PAT or
-            fine-grained token with <code className="text-xs">contents:read</code>.
+            fine-grained token with <code className="font-mono text-[0.9em]">contents:read</code>.
           </CardDescription>
         </CardHeader>
         <CardContent>
@@ -329,7 +329,7 @@ export function GithubDirectory() {
         <CardContent className="flex flex-col gap-3">
           {percent !== null && (
             <div className="flex flex-col gap-1">
-              <div className="flex justify-between text-sm text-muted-foreground">
+              <div className="flex justify-between text-body text-muted-foreground">
                 <span>
                   {progress?.downloaded ?? 0} / {progress?.total ?? 0} files
                 </span>
@@ -337,14 +337,14 @@ export function GithubDirectory() {
               </div>
               <div className="h-2 overflow-hidden rounded-full bg-muted">
                 <div
-                  className="h-full bg-primary transition-all"
+                  className="h-full bg-primary"
                   style={{ width: `${percent}%` }}
                 />
               </div>
             </div>
           )}
-          <ScrollArea className="h-56 rounded-md border">
-            <div className="space-y-1 p-3 font-mono text-xs">
+          <ScrollArea className="h-56 rounded-sm border">
+            <div className="space-y-1 p-3 font-mono">
               {statusLines.length === 0 ? (
                 <p className="text-muted-foreground">
                   Status messages appear here when a download starts.

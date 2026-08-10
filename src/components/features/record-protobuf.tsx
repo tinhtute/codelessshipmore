@@ -79,10 +79,10 @@ export function RecordProtobuf() {
           Clean
         </Button>
         <Button variant="outline" onClick={() => handleConvert("record")}>
-          Convert Record
+          Convert record
         </Button>
         <Button variant="outline" onClick={() => handleConvert("interface")}>
-          Convert Interface
+          Convert interface
         </Button>
         <Button variant="outline" onClick={() => handleConvert("standardize")}>
           Standardize
@@ -95,7 +95,7 @@ export function RecordProtobuf() {
       <div className="grid min-h-[600px] grid-cols-1 lg:grid-cols-2 gap-4">
         <Card>
           <CardHeader>
-            <CardTitle>Java Record Input</CardTitle>
+            <CardTitle>Java record input</CardTitle>
           </CardHeader>
           <CardContent>
             <Textarea
@@ -122,7 +122,7 @@ export function RecordProtobuf() {
                   readOnly
                 />
                 <Button variant="default" onClick={() => handleConvert("record")}>
-                  Convert to Proto
+                  Convert to Protobuf
                 </Button>
               </CardContent>
             </Card>
@@ -131,7 +131,7 @@ export function RecordProtobuf() {
           {protoCode && (
             <Card>
               <CardHeader>
-                <CardTitle>Protocol Buffer Definition</CardTitle>
+                <CardTitle>Protocol Buffer definition</CardTitle>
               </CardHeader>
               <CardContent className="space-y-4">
                 <Textarea

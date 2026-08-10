@@ -8,7 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
+import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { useAsyncOperation } from "@/hooks/use-async-operation"
 import { useClipboard } from "@/hooks/use-clipboard"
@@ -98,15 +99,21 @@ export function PropertiesConverter() {
 
   return (
     <div className="flex flex-col gap-4">
-      <Tabs value={mode} onValueChange={(value) => setMode(value as ConversionMode)}>
-        <TabsList className="grid w-full grid-cols-4">
-          <TabsTrigger value="yaml-to-env">YAML to ENV</TabsTrigger>
-          <TabsTrigger value="spring-to-env">Spring to ENV</TabsTrigger>
-          <TabsTrigger value="yaml-to-properties">YAML to Properties</TabsTrigger>
-          <TabsTrigger value="properties-to-yaml">Properties to YAML</TabsTrigger>
-        </TabsList>
+      <TabsPrimitive.Root value={mode} onValueChange={(value) => setMode(value as ConversionMode)} className="w-full">
+        <KumoTabs
+          variant="underline"
+          tabs={[
+            { value: "yaml-to-env", label: "YAML to ENV" },
+            { value: "spring-to-env", label: "Spring to ENV" },
+            { value: "yaml-to-properties", label: "YAML to properties" },
+            { value: "properties-to-yaml", label: "Properties to YAML" },
+          ]}
+          value={mode}
+          onValueChange={(value) => setMode(value as ConversionMode)}
+          className="w-full"
+        />
 
-        <TabsContent value={mode} className="mt-4">
+        <TabsPrimitive.Panel value={mode} className="mt-4">
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader className="gap-3">
@@ -179,7 +186,7 @@ export function PropertiesConverter() {
                   <div className="flex flex-wrap gap-2">
                     <Button variant="outline" size="sm" onClick={() => copy(output)}>
                       <IconCopy data-icon="inline-start" />
-                      Copy All
+                      Copy all
                     </Button>
                     <Button variant="outline" size="sm" onClick={() => handleDownload(output, outputFilename)}>
                       <IconDownload data-icon="inline-start" />
@@ -190,15 +197,15 @@ export function PropertiesConverter() {
               </CardHeader>
               <CardContent className="flex flex-col gap-4">
                 {!output && !asyncOperation.error && (
-                  <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed text-center text-muted-foreground">
+                  <div className="flex min-h-[400px] flex-col items-center justify-center rounded-sm border border-dashed text-center text-muted-foreground">
                     <IconFileText className="size-8" />
                     <p className="mt-3 font-medium text-foreground">No output yet</p>
-                    <p className="text-sm">Convert properties to see results.</p>
+                    <p className="text-body">Convert properties to see results.</p>
                   </div>
                 )}
 
                 {asyncOperation.error && (
-                  <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+                  <div className="rounded-sm border border-destructive/20 bg-destructive/5 p-4 text-body text-destructive">
                     {asyncOperation.error.message}
                   </div>
                 )}
@@ -218,15 +225,15 @@ export function PropertiesConverter() {
               </CardContent>
             </Card>
           </div>
-        </TabsContent>
-      </Tabs>
+        </TabsPrimitive.Panel>
+      </TabsPrimitive.Root>
 
       {showK8sButton && (
         <Card>
           <CardContent className="flex items-center justify-between gap-4 pt-6">
             <div className="flex flex-col gap-1">
-              <h3 className="font-semibold text-lg">Kubernetes Format</h3>
-              <p className="text-sm text-muted-foreground">
+              <h3 className="font-semibold text-lg">Kubernetes format</h3>
+              <p className="text-body text-muted-foreground">
                 Convert the current YAML input into Kubernetes environment variable entries.
               </p>
             </div>
@@ -241,12 +248,12 @@ export function PropertiesConverter() {
       <Dialog open={showK8sModal} onOpenChange={setShowK8sModal}>
         <DialogContent className="max-h-[80vh] max-w-3xl overflow-auto">
           <DialogHeader>
-            <DialogTitle>Kubernetes Environment Variables</DialogTitle>
+            <DialogTitle>Kubernetes environment variables</DialogTitle>
             <DialogDescription>Review the generated entries before copying or downloading the YAML file.</DialogDescription>
           </DialogHeader>
           <div className="flex flex-col gap-4">
             {k8sError ? (
-              <div className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+              <div className="rounded-sm border border-destructive/20 bg-destructive/5 p-4 text-body text-destructive">
                 {k8sError}
               </div>
             ) : (

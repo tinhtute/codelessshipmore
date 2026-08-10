@@ -1,457 +1,460 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
+@import "@cloudflare/kumo/styles/tailwind";
+
+/* Scan the Kumo package dist so its class names generate utilities in this build. */
+@source "../../node_modules/@cloudflare/kumo/dist";
+
+/* Kumo's theme defines text-sm as 13px; keep the repository's 14px default. */
+@theme {
+  --text-sm: 0.875rem;
+  --text-sm--line-height: calc(1.25 / 0.875);
+}
 
 @custom-variant dark (&:is(.dark *));
 
-/* ============================================================================
- * supercyan theme (tweakcn)
- * Source: https://tweakcn.com/r/themes/cmrekixiw000004jlgh1708sp
- * Fonts: Bricolage Grotesque (sans/display) + Lora (serif) + Google Sans Code (mono)
- * ========================================================================== */
-
+/* Kumo semantic foundation: neutral surfaces, restrained elevation, and 14px UI text. */
 @theme inline {
-    /* shadcn semantic surface */
-    --color-background: var(--background);
-    --color-foreground: var(--foreground);
-    --color-card: var(--card);
-    --color-card-foreground: var(--card-foreground);
-    --color-popover: var(--popover);
-    --color-popover-foreground: var(--popover-foreground);
-    --color-primary: var(--primary);
-    --color-primary-foreground: var(--primary-foreground);
-    --color-secondary: var(--secondary);
-    --color-secondary-foreground: var(--secondary-foreground);
-    --color-muted: var(--muted);
-    --color-muted-foreground: var(--muted-foreground);
-    --color-accent: var(--accent);
-    --color-accent-foreground: var(--accent-foreground);
-    --color-destructive: var(--destructive);
-    --color-destructive-foreground: var(--destructive-foreground);
-    --color-border: var(--border);
-    --color-input: var(--input);
-    --color-ring: var(--ring);
-    --color-chart-1: var(--chart-1);
-    --color-chart-2: var(--chart-2);
-    --color-chart-3: var(--chart-3);
-    --color-chart-4: var(--chart-4);
-    --color-chart-5: var(--chart-5);
-    --color-sidebar: var(--sidebar);
-    --color-sidebar-foreground: var(--sidebar-foreground);
-    --color-sidebar-primary: var(--sidebar-primary);
-    --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-    --color-sidebar-accent: var(--sidebar-accent);
-    --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-    --color-sidebar-border: var(--sidebar-border);
-    --color-sidebar-ring: var(--sidebar-ring);
-    --color-shadow-color: var(--shadow-color);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
 
-    /* Fonts — prefer next/font CSS vars, registry names as fallback */
-    --font-sans: var(--font-sans), "Bricolage Grotesque", ui-sans-serif, sans-serif, system-ui;
-    --font-display: var(--font-sans), "Bricolage Grotesque", ui-sans-serif, sans-serif, system-ui;
-    --font-serif: var(--font-serif), Lora, ui-serif, serif;
-    --font-mono: var(--font-mono), "Google Sans Code", ui-monospace, monospace;
+  --font-sans: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-kumo-mono), ui-monospace, monospace;
 
-    /* App design primitives (aliases → theme semantics) */
-    --color-ink: var(--text-strong);
-    --color-body: var(--text-secondary);
-    --color-canvas: var(--bg-primary);
-    --color-on-primary: var(--primary-foreground);
-    --color-hairline: var(--border);
-    --color-hairline-strong: var(--border);
-    --color-surface-card: var(--bg-elevated);
-    --color-surface-strong: var(--bg-muted);
-    --color-muted-fg: var(--text-muted);
+  --color-ink: var(--kumo-text);
+  --color-canvas: var(--kumo-canvas);
+  --color-on-primary: var(--primary-foreground);
+  --color-hairline: var(--kumo-line);
+  --color-hairline-strong: var(--kumo-line-strong);
+  --color-surface-card: var(--kumo-surface);
+  --color-surface-strong: var(--kumo-surface-muted);
+  --color-muted-fg: var(--kumo-text-muted);
 
-    /* Radius scale from theme --radius (0.35rem) */
-    --radius-xs: calc(var(--radius) * 0.5);
-    --radius-sm: calc(var(--radius) - 4px);
-    --radius-md: calc(var(--radius) - 2px);
-    --radius-lg: var(--radius);
-    --radius-xl: calc(var(--radius) + 4px);
-    --radius-2xl: calc(var(--radius) * 1.8);
-    --radius-3xl: calc(var(--radius) * 2.2);
-    --radius-4xl: calc(var(--radius) * 2.6);
-    --radius-pill: 9999px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 16px;
+  --radius-3xl: 20px;
+  --radius-pill: 9999px;
 
-    /* Tracking + shadow theme tokens */
-    --tracking-tighter: calc(var(--tracking-normal) - 0.05em);
-    --tracking-tight: calc(var(--tracking-normal) - 0.025em);
-    --tracking-wide: calc(var(--tracking-normal) + 0.025em);
-    --tracking-wider: calc(var(--tracking-normal) + 0.05em);
-    --tracking-widest: calc(var(--tracking-normal) + 0.1em);
-    --shadow-2xs: var(--shadow-2xs);
-    --shadow-xs: var(--shadow-xs);
-    --shadow-sm: var(--shadow-sm);
-    --shadow: var(--shadow);
-    --shadow-md: var(--shadow-md);
-    --shadow-lg: var(--shadow-lg);
-    --shadow-xl: var(--shadow-xl);
-    --shadow-2xl: var(--shadow-2xl);
+  --shadow-2xs: var(--kumo-shadow-2xs);
+  --shadow-xs: var(--kumo-shadow-xs);
+  --shadow-sm: var(--kumo-shadow-sm);
+  --shadow: var(--kumo-shadow);
+  --shadow-md: var(--kumo-shadow-md);
+  --shadow-lg: var(--kumo-shadow-lg);
+  --shadow-xl: var(--kumo-shadow-xl);
+  --shadow-2xl: var(--kumo-shadow-2xl);
 }
 
 :root {
-    /* —— supercyan shadcn semantic — light —— */
-    --background: oklch(0.9743 0.0062 75.4070);
-    --foreground: oklch(0.1913 0 0);
-    --card: oklch(1.0000 0 0);
-    --card-foreground: oklch(0.1913 0 0);
-    --popover: oklch(1.0000 0 0);
-    --popover-foreground: oklch(0.1913 0 0);
-    --primary: oklch(0.3917 0.0748 236.0547);
-    --primary-foreground: oklch(1.0000 0 0);
-    --secondary: oklch(0.9816 0.0124 75.3689);
-    --secondary-foreground: oklch(0.1913 0 0);
-    --muted: oklch(0.9809 0.0025 228.7836);
-    --muted-foreground: oklch(0.3867 0 0);
-    --accent: oklch(0.3917 0.0748 236.0547);
-    --accent-foreground: oklch(1.0000 0 0);
-    /* Darker red so white label hits ≥4.5:1 on small buttons */
-    --destructive: oklch(0.52 0.20 25);
-    --destructive-foreground: oklch(1.0000 0 0);
-    /* Stronger hairlines for UI controls (~3:1 vs background) */
-    --border: oklch(0.63 0.016 84.57);
-    --input: oklch(0.63 0.016 84.57);
-    --ring: oklch(0.5200 0.1050 223.1280);
-    --chart-1: oklch(0.5683 0.2216 260.9091);
-    --chart-2: oklch(0.5781 0.1515 152.1876);
-    --chart-3: oklch(0.8246 0.1611 77.2797);
-    --chart-4: oklch(0.6177 0.2585 304.9426);
-    --chart-5: oklch(0.6992 0.1871 22.1497);
-    --radius: 0.35rem;
-    --sidebar: oklch(0.9536 0.0091 78.2811);
-    --sidebar-foreground: oklch(0.0847 0 0);
-    --sidebar-primary: oklch(0.5200 0.1050 223.1280);
-    --sidebar-primary-foreground: oklch(1.0000 0 0);
-    --sidebar-accent: oklch(0.9142 0.0092 78.2792);
-    --sidebar-accent-foreground: oklch(0.0847 0 0);
-    --sidebar-border: oklch(0.63 0.016 84.57);
-    --sidebar-ring: oklch(0.5200 0.1050 223.1280);
+  --kumo-canvas: #f7f8fa;
+  --kumo-surface: #ffffff;
+  --kumo-surface-muted: #f1f3f5;
+  --kumo-text: #1f2329;
+  --kumo-text-muted: #5b616b;
+  --kumo-line: #d7dce2;
+  --kumo-line-strong: #aeb7c2;
+  --kumo-primary: #0051c3;
+  --kumo-primary-hover: #003d91;
+  --kumo-focus: #0051c3;
+  --kumo-success: #137333;
+  --kumo-warning: #8a5a00;
+  --kumo-danger: #c92a2a;
+  --kumo-info: #0051c3;
 
-    /* Theme meta */
-    --letter-spacing: 0em;
-    --tracking-normal: 0em;
-    --spacing: 0.25rem;
-    --shadow-color: oklch(0 0 0);
-    --shadow-opacity: 0.1;
-    --shadow-blur: 3px;
-    --shadow-spread: 0px;
-    --shadow-offset-x: 0;
-    --shadow-offset-y: 1px;
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-    --shadow-focus: 0 0 0 2px var(--ring), 0 0 0 4px color-mix(in oklch, var(--ring) 30%, transparent);
+  --background: var(--kumo-canvas);
+  --foreground: var(--kumo-text);
+  --card: var(--kumo-surface);
+  --card-foreground: var(--kumo-text);
+  --popover: var(--kumo-surface);
+  --popover-foreground: var(--kumo-text);
+  --primary: var(--kumo-primary);
+  --primary-foreground: #ffffff;
+  --secondary: var(--kumo-surface-muted);
+  --secondary-foreground: var(--kumo-text);
+  --muted: var(--kumo-surface-muted);
+  --muted-foreground: var(--kumo-text-muted);
+  --accent: color-mix(in srgb, var(--kumo-primary) 8%, var(--kumo-canvas));
+  --accent-foreground: var(--kumo-text);
+  --destructive: var(--kumo-danger);
+  --destructive-foreground: #ffffff;
+  --border: var(--kumo-line);
+  --input: var(--kumo-line);
+  --ring: var(--kumo-focus);
+  --chart-1: var(--kumo-primary);
+  --chart-2: var(--kumo-success);
+  --chart-3: var(--kumo-warning);
+  --chart-4: #6e56cf;
+  --chart-5: var(--kumo-danger);
 
-    /* App aliases → theme (keep button / code-pane / prism working) */
-    --bg-primary: var(--background);
-    --bg-secondary: var(--secondary);
-    --bg-muted: var(--muted);
-    --bg-elevated: var(--card);
-    --bg-overlay: color-mix(in oklch, var(--background) 70%, transparent);
-    --accent-start: var(--primary);
-    --accent-mid: color-mix(in oklch, var(--primary) 70%, white);
-    --accent-end: color-mix(in oklch, var(--primary) 25%, white);
-    --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-    --accent-color: var(--primary);
-    --accent-hover: color-mix(in oklch, var(--primary) 82%, black);
-    --accent-muted: color-mix(in oklch, var(--primary) 18%, var(--background));
-    --text-strong: var(--foreground);
-    --text-primary: var(--foreground);
-    --text-secondary: var(--muted-foreground);
-    --text-muted: color-mix(in oklch, var(--muted-foreground) 65%, var(--background));
-    --text-inverse: var(--primary-foreground);
-    --border-color: var(--border);
-    --border-muted: color-mix(in oklch, var(--border) 60%, var(--background));
+  --radius: 8px;
+  --sidebar: var(--kumo-surface);
+  --sidebar-foreground: var(--kumo-text);
+  --sidebar-primary: var(--kumo-primary);
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: var(--kumo-surface-muted);
+  --sidebar-accent-foreground: var(--kumo-text);
+  --sidebar-border: var(--kumo-line);
+  --sidebar-ring: var(--kumo-focus);
 
-    /* Status colors (not provided by theme) */
-    --success: #4ade80;
-    --success-muted: #4ade802e;
-    --error: #f87171;
-    --error-muted: #f871712e;
-    --warning: #fbbf24;
-    --warning-muted: #fbbf242e;
-    --info: #60a5fa;
-    --info-muted: #60a5fa2e;
-    --danger: #ef4444;
+  --bg-primary: var(--kumo-canvas);
+  --bg-secondary: var(--kumo-surface-muted);
+  --bg-muted: var(--kumo-surface-muted);
+  --bg-elevated: var(--kumo-surface);
+  --bg-overlay: color-mix(in srgb, var(--kumo-canvas) 76%, transparent);
+  --accent-start: var(--kumo-primary);
+  --accent-mid: color-mix(in srgb, var(--kumo-primary) 70%, white);
+  --accent-end: color-mix(in srgb, var(--kumo-primary) 20%, white);
+  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+  --accent-color: var(--kumo-primary);
+  --accent-hover: var(--kumo-primary-hover);
+  --accent-muted: var(--accent);
+  --text-strong: var(--kumo-text);
+  --text-primary: var(--kumo-text);
+  --text-secondary: var(--kumo-text-muted);
+  --text-muted: color-mix(in srgb, var(--kumo-text-muted) 70%, var(--kumo-canvas));
+  --text-inverse: #ffffff;
+  --border-color: var(--kumo-line);
+  --border-muted: color-mix(in srgb, var(--kumo-line) 65%, var(--kumo-canvas));
+  --success: var(--kumo-success);
+  --success-muted: color-mix(in srgb, var(--kumo-success) 12%, var(--kumo-canvas));
+  --error: var(--kumo-danger);
+  --error-muted: color-mix(in srgb, var(--kumo-danger) 12%, var(--kumo-canvas));
+  --warning: var(--kumo-warning);
+  --warning-muted: color-mix(in srgb, var(--kumo-warning) 12%, var(--kumo-canvas));
+  --info: var(--kumo-info);
+  --info-muted: color-mix(in srgb, var(--kumo-info) 12%, var(--kumo-canvas));
+  --danger: var(--kumo-danger);
+
+  --kumo-shadow-2xs: 0 1px 2px rgb(31 35 41 / 0.04);
+  --kumo-shadow-xs: 0 1px 3px rgb(31 35 41 / 0.06);
+  --kumo-shadow-sm: 0 2px 6px rgb(31 35 41 / 0.08);
+  --kumo-shadow: 0 4px 12px rgb(31 35 41 / 0.1);
+  --kumo-shadow-md: 0 6px 16px rgb(31 35 41 / 0.12);
+  --kumo-shadow-lg: 0 12px 28px rgb(31 35 41 / 0.14);
+  --kumo-shadow-xl: 0 20px 44px rgb(31 35 41 / 0.16);
+  --kumo-shadow-2xl: 0 28px 64px rgb(31 35 41 / 0.2);
+  --shadow-focus: 0 0 0 2px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 30%, transparent);
+
+  /* @cloudflare/kumo theme mapping to repository tokens (flips automatically via .dark). */
+  --color-kumo-brand: var(--kumo-primary);
+  --color-kumo-brand-hover: var(--kumo-primary-hover);
+  --color-kumo-focus: var(--kumo-focus);
+  --color-kumo-canvas: var(--kumo-canvas);
+  --color-kumo-base: var(--kumo-surface);
+  --color-kumo-elevated: var(--kumo-surface);
+  --color-kumo-recessed: var(--kumo-surface-muted);
+  --color-kumo-tint: var(--kumo-surface-muted);
+  --color-kumo-hairline: var(--kumo-line);
+  --color-kumo-line: var(--kumo-line-strong);
+  --text-color-kumo-default: var(--kumo-text);
+  --text-color-kumo-subtle: var(--kumo-text-muted);
+  --text-color-kumo-strong: var(--kumo-text);
+  --text-color-kumo-brand: var(--kumo-primary);
 }
 
 .dark {
-    /* —— supercyan shadcn semantic — dark —— */
-    --background: oklch(0.2679 0.0036 106.6427);
-    --foreground: oklch(0.8074 0.0142 93.0137);
-    --card: oklch(0.2679 0.0036 106.6427);
-    --card-foreground: oklch(0.9818 0.0054 95.0986);
-    --popover: oklch(0.3085 0.0035 106.6039);
-    --popover-foreground: oklch(0.9211 0.0040 106.4781);
-    /* Lighter teal so text-primary on dark bg stays ≥4.5:1; white-on-primary still AA */
-    --primary: oklch(0.72 0.0748 236.0547);
-    --primary-foreground: oklch(0.18 0.03 236.0547);
-    --secondary: oklch(0.9818 0.0054 95.0986);
-    --secondary-foreground: oklch(0.3085 0.0035 106.6039);
-    --muted: oklch(0.2213 0.0038 106.7070);
-    --muted-foreground: oklch(0.7713 0.0169 99.0657);
-    --accent: oklch(0.2130 0.0078 95.4245);
-    --accent-foreground: oklch(0.9663 0.0080 98.8792);
-    /* Darker red so white label hits ≥4.5:1 */
-    --destructive: oklch(0.52 0.20 25);
-    --destructive-foreground: oklch(1.0000 0 0);
-    /* Stronger border for UI component edges (~3:1 vs background) */
-    --border: oklch(0.55 0.012 106.9);
-    --input: oklch(0.55 0.012 106.9);
-    --ring: oklch(0.72 0.0748 236.0547);
-    --chart-1: oklch(0.5583 0.1276 42.9956);
-    --chart-2: oklch(0.6898 0.1581 290.4107);
-    --chart-3: oklch(0.2130 0.0078 95.4245);
-    --chart-4: oklch(0.3074 0.0516 289.3230);
-    --chart-5: oklch(0.5608 0.1348 42.0584);
-    --radius: 0.35rem;
-    --sidebar: oklch(0.2357 0.0024 67.7077);
-    --sidebar-foreground: oklch(0.8074 0.0142 93.0137);
-    /* Align active nav with primary for consistent light/dark active states */
-    --sidebar-primary: oklch(0.72 0.0748 236.0547);
-    --sidebar-primary-foreground: oklch(0.18 0.03 236.0547);
-    --sidebar-accent: oklch(0.1680 0.0020 106.6177);
-    --sidebar-accent-foreground: oklch(0.8074 0.0142 93.0137);
-    --sidebar-border: oklch(0.9401 0 0);
-    --sidebar-ring: oklch(0.7731 0 0);
+  --kumo-canvas: #111418;
+  --kumo-surface: #1a2027;
+  --kumo-surface-muted: #232b34;
+  --kumo-text: #f5f7fa;
+  --kumo-text-muted: #b8c0cc;
+  --kumo-line: #3b4652;
+  --kumo-line-strong: #637181;
+  --kumo-primary: #5ca8ff;
+  --kumo-primary-hover: #8bc2ff;
+  --kumo-focus: #8bc2ff;
+  --kumo-success: #6fd08c;
+  --kumo-warning: #f0b44d;
+  --kumo-danger: #ff7b72;
+  --kumo-info: #8bc2ff;
 
-    /* Theme meta (same shadow system) */
-    --letter-spacing: 0em;
-    --tracking-normal: 0em;
-    --spacing: 0.25rem;
-    --shadow-color: oklch(0 0 0);
-    --shadow-opacity: 0.1;
-    --shadow-blur: 3px;
-    --shadow-spread: 0px;
-    --shadow-offset-x: 0;
-    --shadow-offset-y: 1px;
-    --shadow-2xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-xs: 0 1px 3px 0px hsl(0 0% 0% / 0.05);
-    --shadow-sm: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-    --shadow: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 1px 2px -1px hsl(0 0% 0% / 0.10);
-    --shadow-md: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 2px 4px -1px hsl(0 0% 0% / 0.10);
-    --shadow-lg: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 4px 6px -1px hsl(0 0% 0% / 0.10);
-    --shadow-xl: 0 1px 3px 0px hsl(0 0% 0% / 0.10), 0 8px 10px -1px hsl(0 0% 0% / 0.10);
-    --shadow-2xl: 0 1px 3px 0px hsl(0 0% 0% / 0.25);
-    --shadow-focus: 0 0 0 2px var(--ring), 0 0 0 4px color-mix(in oklch, var(--ring) 30%, transparent);
+  --background: var(--kumo-canvas);
+  --foreground: var(--kumo-text);
+  --card: var(--kumo-surface);
+  --card-foreground: var(--kumo-text);
+  --popover: var(--kumo-surface);
+  --popover-foreground: var(--kumo-text);
+  --primary: var(--kumo-primary);
+  --primary-foreground: #111418;
+  --secondary: var(--kumo-surface-muted);
+  --secondary-foreground: var(--kumo-text);
+  --muted: var(--kumo-surface-muted);
+  --muted-foreground: var(--kumo-text-muted);
+  --accent: color-mix(in srgb, var(--kumo-primary) 16%, var(--kumo-canvas));
+  --accent-foreground: var(--kumo-text);
+  --destructive: var(--kumo-danger);
+  --destructive-foreground: #111418;
+  --border: var(--kumo-line);
+  --input: var(--kumo-line);
+  --ring: var(--kumo-focus);
+  --chart-1: var(--kumo-primary);
+  --chart-2: var(--kumo-success);
+  --chart-3: var(--kumo-warning);
+  --chart-4: #b49cff;
+  --chart-5: var(--kumo-danger);
 
-    /* App aliases — dark */
-    --bg-primary: var(--background);
-    --bg-secondary: var(--muted);
-    --bg-muted: var(--muted);
-    --bg-elevated: var(--card);
-    --bg-overlay: color-mix(in oklch, var(--background) 70%, transparent);
-    --accent-start: var(--primary);
-    --accent-mid: color-mix(in oklch, var(--primary) 70%, white);
-    --accent-end: color-mix(in oklch, var(--primary) 25%, var(--background));
-    --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-    --accent-color: var(--primary);
-    --accent-hover: color-mix(in oklch, var(--primary) 75%, white);
-    --accent-muted: color-mix(in oklch, var(--primary) 22%, var(--background));
-    --text-strong: var(--card-foreground);
-    --text-primary: var(--foreground);
-    --text-secondary: var(--muted-foreground);
-    --text-muted: color-mix(in oklch, var(--muted-foreground) 55%, var(--background));
-    --text-inverse: var(--primary-foreground);
-    --border-color: var(--border);
-    --border-muted: color-mix(in oklch, var(--border) 60%, var(--background));
+  --sidebar: var(--kumo-surface);
+  --sidebar-foreground: var(--kumo-text);
+  --sidebar-primary: var(--kumo-primary);
+  --sidebar-primary-foreground: #111418;
+  --sidebar-accent: var(--kumo-surface-muted);
+  --sidebar-accent-foreground: var(--kumo-text);
+  --sidebar-border: var(--kumo-line);
+  --sidebar-ring: var(--kumo-focus);
+
+  --bg-primary: var(--kumo-canvas);
+  --bg-secondary: var(--kumo-surface-muted);
+  --bg-muted: var(--kumo-surface-muted);
+  --bg-elevated: var(--kumo-surface);
+  --bg-overlay: color-mix(in srgb, var(--kumo-canvas) 76%, transparent);
+  --accent-start: var(--kumo-primary);
+  --accent-mid: color-mix(in srgb, var(--kumo-primary) 70%, white);
+  --accent-end: color-mix(in srgb, var(--kumo-primary) 20%, var(--kumo-canvas));
+  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
+  --accent-color: var(--kumo-primary);
+  --accent-hover: var(--kumo-primary-hover);
+  --accent-muted: var(--accent);
+  --text-strong: var(--kumo-text);
+  --text-primary: var(--kumo-text);
+  --text-secondary: var(--kumo-text-muted);
+  --text-muted: color-mix(in srgb, var(--kumo-text-muted) 64%, var(--kumo-canvas));
+  --text-inverse: #111418;
+  --border-color: var(--kumo-line);
+  --border-muted: color-mix(in srgb, var(--kumo-line) 65%, var(--kumo-canvas));
+  --success: var(--kumo-success);
+  --success-muted: color-mix(in srgb, var(--kumo-success) 18%, var(--kumo-canvas));
+  --error: var(--kumo-danger);
+  --error-muted: color-mix(in srgb, var(--kumo-danger) 18%, var(--kumo-canvas));
+  --warning: var(--kumo-warning);
+  --warning-muted: color-mix(in srgb, var(--kumo-warning) 18%, var(--kumo-canvas));
+  --info: var(--kumo-info);
+  --info-muted: color-mix(in srgb, var(--kumo-info) 18%, var(--kumo-canvas));
+  --danger: var(--kumo-danger);
 }
 
 @layer base {
-    * {
-        @apply transition-colors duration-150 ease-in-out border-border outline-ring/50;
-    }
-    html {
-        transition:
-            background-color 150ms ease-in-out,
-            color 150ms ease-in-out;
-        @apply font-sans;
-    }
-    body {
-        @apply bg-background text-foreground;
-        color: var(--text-secondary);
-        font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.5;
-        letter-spacing: var(--tracking-normal);
-    }
-    h1 {
-        color: var(--text-primary);
-        font-family: var(--font-display);
-        font-size: 24px;
-        font-weight: 600;
-        line-height: 1.25;
-        letter-spacing: -0.3px;
-    }
-    h2 {
-        color: var(--text-primary);
-        font-family: var(--font-display);
-        font-size: 20px;
-        font-weight: 600;
-        line-height: 1.35;
-        letter-spacing: -0.2px;
-    }
-    h3 {
-        color: var(--text-primary);
-        font-family: var(--font-display);
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: normal;
-    }
-    h4,
-    h5,
-    h6 {
-        color: var(--text-primary);
-        font-weight: 600;
-        line-height: 1.4;
-    }
-    p {
-        color: inherit;
-        font-size: inherit;
-        font-weight: inherit;
-        line-height: inherit;
-    }
-    code,
-    pre,
-    .font-mono {
-        @apply font-normal;
-        font-family: var(--font-mono), "Google Sans Code", ui-monospace, monospace;
-        font-size: 0.8125rem;
-        line-height: 1.5;
-    }
-    small {
-        @apply text-xs font-normal;
-    }
+  * {
+    @apply border-border outline-ring/50;
+  }
 
-    /* Prism syntax highlighting */
-    .token.comment,
-    .token.prolog,
-    .token.doctype,
-    .token.cdata {
-        color: var(--text-muted);
-    }
-    .token.keyword,
-    .token.atrule,
-    .token.attr-name,
-    .token.tag,
-    .token.builtin {
-        color: var(--text-primary);
-    }
-    .token.string,
-    .token.attr-value,
-    .token.char,
-    .token.regex {
-        color: var(--text-secondary);
-    }
-    .token.number,
-    .token.boolean,
-    .token.constant,
-    .token.symbol {
-        color: var(--accent-color);
-    }
-    .token.function,
-    .token.property,
-    .token.class-name {
-        color: var(--text-primary);
-    }
-    .token.punctuation,
-    .token.operator {
-        color: var(--text-secondary);
-    }
+  html {
+    @apply font-sans;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    color: var(--kumo-text);
+    font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    color: var(--kumo-text);
+    font-family: var(--font-display);
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  h1 {
+    font-size: 24px;
+  }
+
+  h2 {
+    font-size: 20px;
+  }
+
+  h3 {
+    font-size: 18px;
+  }
+
+  h4,
+  h5,
+  h6 {
+    font-size: 16px;
+  }
+
+  p {
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    @apply font-normal;
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.9em;
+    line-height: 1.5;
+  }
+
+  small {
+    font-size: 14px;
+    font-weight: 400;
+  }
+
+  .token.comment,
+  .token.prolog,
+  .token.doctype,
+  .token.cdata {
+    color: var(--text-muted);
+  }
+
+  .token.keyword,
+  .token.atrule,
+  .token.attr-name,
+  .token.tag,
+  .token.builtin {
+    color: var(--text-primary);
+  }
+
+  .token.string,
+  .token.attr-value,
+  .token.char,
+  .token.regex {
+    color: var(--text-secondary);
+  }
+
+  .token.number,
+  .token.boolean,
+  .token.constant,
+  .token.symbol {
+    color: var(--accent-color);
+  }
+
+  .token.function,
+  .token.property,
+  .token.class-name {
+    color: var(--text-primary);
+  }
+
+  .token.punctuation,
+  .token.operator {
+    color: var(--text-secondary);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    *,
-    *::before,
-    *::after {
-        animation-duration: 0.01ms !important;
-        animation-iteration-count: 1 !important;
-        transition-duration: 0.01ms !important;
-        scroll-behavior: auto !important;
-    }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 @layer utilities {
-    /* Typography utilities */
-    .text-display-hero {
-        font-family: var(--font-display);
-        font-size: 24px;
-        font-weight: 600;
-        line-height: 1.25;
-        letter-spacing: -0.3px;
-    }
-    .text-display-section {
-        font-family: var(--font-display);
-        font-size: 20px;
-        font-weight: 600;
-        line-height: 1.35;
-        letter-spacing: -0.2px;
-    }
-    .text-display-sub {
-        font-family: var(--font-display);
-        font-size: 18px;
-        font-weight: 600;
-        line-height: 1.4;
-        letter-spacing: normal;
-    }
-    .text-card-title {
-        font-family: var(--font-display);
-        font-size: 16px;
-        font-weight: 600;
-        line-height: 1.35;
-        letter-spacing: normal;
-    }
-    .text-body {
-        font-size: 14px;
-        font-weight: 400;
-        line-height: 1.5;
-        letter-spacing: normal;
-    }
-    .text-button {
-        font-size: 14px;
-        font-weight: 500;
-        line-height: 1.5;
-        letter-spacing: normal;
-    }
-    .text-caption {
-        font-size: 12px;
-        font-weight: 400;
-        line-height: 1.5;
-        letter-spacing: normal;
-    }
+  .text-display-hero {
+    font-family: var(--font-display);
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
 
-    /* Code surface primitives */
-    .code-pane {
-        background-color: var(--bg-secondary);
-        color: var(--foreground);
-        font-family: var(--font-mono), "Google Sans Code", ui-monospace, monospace;
-        font-size: 0.8125rem;
-        line-height: 1.5;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px;
-    }
-    .code-pane-editable {
-        background-color: var(--bg-secondary);
-        color: var(--foreground);
-        font-family: var(--font-mono), "Google Sans Code", ui-monospace, monospace;
-        font-size: 0.8125rem;
-        line-height: 1.5;
-        border: 1px solid var(--border);
-        border-radius: var(--radius);
-        padding: 16px;
-        caret-color: var(--foreground);
-    }
-    .code-pane-editable:focus {
-        outline: 2px solid var(--accent-color);
-        outline-offset: 2px;
-    }
+  .text-display-section {
+    font-family: var(--font-display);
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .text-display-sub {
+    font-family: var(--font-display);
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .text-card-title {
+    font-family: var(--font-display);
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  .text-body,
+  .text-button,
+  .text-caption {
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .text-body {
+    font-weight: 400;
+  }
+
+  .text-button {
+    font-weight: 500;
+  }
+
+  .text-caption {
+    font-weight: 400;
+  }
+
+  .code-pane,
+  .code-pane-editable {
+    background-color: var(--bg-secondary);
+    color: var(--foreground);
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 14px;
+    line-height: 1.5;
+    border: 1px solid var(--kumo-line);
+    border-radius: var(--radius-md);
+    padding: 12px 16px;
+  }
+
+  .code-pane-editable {
+    caret-color: var(--foreground);
+  }
+
+  .code-pane-editable:focus {
+    outline: 2px solid var(--kumo-focus);
+    outline-offset: 2px;
+  }
 }

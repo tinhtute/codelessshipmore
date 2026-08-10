@@ -22,7 +22,7 @@ export function AuthGate({ children, fallback }: AuthGateProps) {
   if (isLoading) {
     return (
       <div className="flex h-full items-center justify-center">
-        <div className="text-muted-foreground text-sm">Loading...</div>
+        <div className="text-body text-muted-foreground">Loading...</div>
       </div>
     )
   }

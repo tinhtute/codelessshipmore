@@ -13,7 +13,6 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog"
-import { Badge } from "@/components/ui/badge"
 import {
   IconCheck,
   IconX,
@@ -214,8 +213,8 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
     return (
       <Card className="p-12 text-center">
         <IconServer className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-        <h3 className="text-lg font-semibold mb-2">No Providers Configured</h3>
-        <p className="text-muted-foreground mb-4">
+        <h3 className="text-display-sub mb-2">No providers configured</h3>
+        <p className="text-body text-muted-foreground mb-4">
           Add built-in or custom providers to this profile to get started
         </p>
       </Card>
@@ -234,35 +233,36 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
         const isExpanded = expandedProviders.has(providerId)
 
         return (
-          <Card key={providerId} className={`${isEnabled ? 'border-primary/50 bg-primary/5' : ''}`}>
+          <Card key={providerId} className={`${isEnabled ? 'ring-2 ring-primary' : ''}`}>
             <div className="p-4">
               {/* Header Row */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-3">
                   <div>
-                    <div className="flex items-center gap-2 mb-1">
-                      <span className="font-medium">{name}</span>
+                    <h3 className="text-display-sub flex items-center gap-2">
+                      {name}
                       {!isBuiltIn && (
-                        <Badge variant="secondary" className="text-xs">
+                        <span className="rounded-sm bg-accent px-2 py-1 text-button text-muted-foreground">
                           Custom
-                        </Badge>
+                        </span>
                       )}
-                      {isEnabled && (
-                        <Badge variant="default" className="text-xs bg-green-100 text-green-800 hover:bg-green-100">
-                          Active
-                        </Badge>
-                      )}
-                    </div>
-                    <p className="text-sm text-muted-foreground">{description}</p>
+                    </h3>
+                    <p className="text-body text-muted-foreground mt-1">{description}</p>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-2">
+                  {isEnabled && (
+                    <div className="flex items-center gap-1 text-[var(--success)]">
+                      <IconCheck className="h-4 w-4" />
+                      <span className="text-body font-medium">Active</span>
+                    </div>
+                  )}
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => toggleProvider(providerId)}
-                    className={isEnabled ? 'text-green-600' : ''}
+                    className={isEnabled ? 'text-[var(--success)]' : ''}
                   >
                     {isEnabled ? 'Disable' : 'Enable'}
                   </Button>
@@ -290,7 +290,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="text-red-600 hover:text-red-700"
+                        className="text-destructive hover:text-destructive"
                         aria-label={`Delete ${name}`}
                       >
                         <IconTrash className="h-4 w-4" />
@@ -298,7 +298,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                     </DialogTrigger>
                     <DialogContent>
                       <DialogHeader>
-                        <DialogTitle>Delete Provider</DialogTitle>
+                        <DialogTitle>Delete provider</DialogTitle>
                         <DialogDescription>
                           Are you sure you want to delete &quot;{name}&quot;? This action cannot be undone and will remove all configuration including API keys.
                         </DialogDescription>
@@ -316,9 +316,9 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                           disabled={isDeleting[providerId]}
                         >
                           {isDeleting[providerId] ? (
-                            <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
+                            <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
                           ) : null}
-                          Delete Provider
+                          Delete provider
                         </Button>
                       </DialogFooter>
                     </DialogContent>
@@ -340,9 +340,9 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                         placeholder={provider?.placeholder || 'Enter API key'}
                       />
                       {hasApiKey && (
-                        <div className="flex items-center gap-1 text-green-600 mt-2">
-                          <IconKey className="h-3 w-3" />
-                          <span className="text-xs">API key configured</span>
+                        <div className="flex items-center gap-1 text-[var(--success)] mt-2">
+                          <IconKey className="h-4 w-4" />
+                          <span className="text-body">API key configured</span>
                         </div>
                       )}
                     </div>
@@ -360,7 +360,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                         className="mt-1"
                       />
                       {provider?.fixedBaseUrl && (
-                        <p className="text-xs text-muted-foreground mt-1">
+                        <p className="text-body text-muted-foreground mt-1">
                           This provider uses a fixed base URL
                         </p>
                       )}
@@ -414,15 +414,15 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                       size="sm"
                     >
                       {isTesting ? (
-                        <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
+                        <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
                       ) : (
-                        <IconPlugConnected data-icon="inline-start" className="h-4 w-4 mr-2" />
+                        <IconPlugConnected data-icon="inline-start" className="h-4 w-4" />
                       )}
                       Test Connection
                     </Button>
 
                     {testResult && (
-                      <div className={`flex items-center gap-1 text-sm ${testResult.success ? 'text-green-600' : 'text-red-600'}`}>
+                      <div className={`flex items-center gap-1 text-body ${testResult.success ? 'text-[var(--success)]' : 'text-destructive'}`}>
                         {testResult.success ? (
                           <IconCheck className="h-4 w-4" />
                         ) : (
@@ -437,7 +437,7 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
 
                   {/* Fetch Models Result */}
                   {fetchModelsResult && !fetchModelsResult.success && (
-                    <div className="text-sm text-red-600">
+                    <div className="text-sm text-destructive">
                       <IconX className="h-4 w-4 inline mr-1" />
                       {fetchModelsResult.message}
                     </div>

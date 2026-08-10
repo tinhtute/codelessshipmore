@@ -113,14 +113,14 @@ export function LoginDialog({ open, onOpenChange }: LoginDialogProps) {
                 value={digit}
                 onChange={(e) => handleDigitChange(index, e.target.value)}
                 onKeyDown={(e) => handleKeyDown(index, e)}
-                className="bg-input/20 dark:bg-input/30 border-input focus:border-ring focus:ring-ring/30 size-10 rounded-md border text-center text-lg font-mono outline-none focus:ring-2"
+                className="bg-input/20 dark:bg-input/30 border-input size-10 rounded-md border text-center font-mono text-sm focus-visible:outline-2 focus-visible:outline-ring focus-visible:outline-offset-2"
                 disabled={isLoading}
                 aria-label={`Digit ${index + 1}`}
               />
             ))}
           </div>
           {error && (
-            <p role="alert" className="text-destructive text-center text-xs">{error}</p>
+            <p role="alert" className="text-body text-center text-destructive">{error}</p>
           )}
           <Button
             onClick={handleSubmit}

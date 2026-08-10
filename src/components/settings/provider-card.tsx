@@ -138,34 +138,34 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
   const availableModels = fetchedModels.length > 0 ? fetchedModels : (provider?.models || [])
 
   return (
-    <Card className={`relative ${isEnabled ? 'border-primary' : ''}`}>
+    <Card className={`relative ${isEnabled ? 'ring-2 ring-primary' : ''}`}>
       <div className="p-6">
         <div className="flex items-start justify-between mb-4">
           <div>
-            <h3 className="text-lg font-semibold flex items-center gap-2">
+            <h3 className="text-display-sub flex items-center gap-2">
               {provider?.name || config.customName || providerId}
               {!isBuiltIn && (
-                <span className="text-xs bg-accent text-muted-foreground px-2 py-1 rounded">
+                <span className="rounded-sm bg-accent px-2 py-1 text-button text-muted-foreground">
                   Custom
                 </span>
               )}
             </h3>
-            <p className="text-sm text-muted-foreground mt-1">
+            <p className="text-body text-muted-foreground mt-1">
               {provider?.description || config.customName || 'Custom OpenAI-compatible provider'}
             </p>
           </div>
           <div className="flex items-center gap-2">
             {isEnabled && (
-              <div className="flex items-center gap-1 text-green-600">
+              <div className="flex items-center gap-1 text-[var(--success)]">
                 <IconCheck className="h-4 w-4" />
-                <span className="text-xs font-medium">Active</span>
+                <span className="text-body font-medium">Active</span>
               </div>
             )}
             <Button
               variant="outline"
               size="sm"
               onClick={handleToggleEnabled}
-              className={isEnabled ? 'text-green-600' : ''}
+              className={isEnabled ? 'text-[var(--success)]' : ''}
             >
               {isEnabled ? 'Disable' : 'Enable'}
             </Button>
@@ -195,7 +195,7 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
                 placeholder={provider?.fixedBaseUrl || 'https://api.example.com/v1'}
               />
               {provider?.fixedBaseUrl && (
-                <p className="text-xs text-muted-foreground mt-1">
+                <p className="text-body text-muted-foreground mt-1">
                   This provider uses a fixed base URL
                 </p>
               )}
@@ -249,15 +249,15 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
               size="sm"
             >
               {isTesting ? (
-                <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin mr-2" />
+                <IconLoader2 data-icon="inline-start" className="h-4 w-4 animate-spin" />
               ) : (
-                <IconPlugConnected data-icon="inline-start" className="h-4 w-4 mr-2" />
+                <IconPlugConnected data-icon="inline-start" className="h-4 w-4" />
               )}
               Test Connection
             </Button>
 
             {testResult && (
-              <div className={`flex items-center gap-1 text-sm ${testResult.success ? 'text-green-600' : 'text-red-600'}`}>
+              <div className={`flex items-center gap-1 text-body ${testResult.success ? 'text-[var(--success)]' : 'text-destructive'}`}>
                 {testResult.success ? (
                   <IconCheck className="h-4 w-4" />
                 ) : (
@@ -272,7 +272,7 @@ export function ProviderCard({ providerId }: ProviderCardProps) {
 
           {/* Fetch Models Result */}
           {fetchModelsResult && !fetchModelsResult.success && (
-            <div className="text-sm text-red-600 mt-2">
+            <div className="text-sm text-destructive mt-2">
               <IconX className="h-4 w-4 inline mr-1" />
               {fetchModelsResult.message}
             </div>
