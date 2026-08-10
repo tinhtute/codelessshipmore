@@ -36,7 +36,7 @@ export function ApiKeyInput({
         placeholder={placeholder}
         disabled={disabled}
         aria-label="API key"
-        className={`pr-10 font-mono text-xs ${compact ? 'h-8' : ''}`}
+        className={`pr-10 font-mono text-sm ${compact ? 'h-8' : ''}`}
       />
       {value && (
         <Button

@@ -4,7 +4,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 
 const cardVariants = cva(
-  "gap-4 overflow-hidden text-sm group/card flex flex-col bg-card text-card-foreground border border-border rounded-md shadow-[var(--shadow-sm)] py-6",
+  "gap-4 overflow-hidden text-body group/card flex flex-col bg-card text-card-foreground rounded-md ring-1 ring-border shadow-[var(--shadow-sm)] py-6",
   {
     variants: {
       size: {
@@ -66,7 +66,7 @@ function CardDescription({ className, ...props }: React.ComponentProps<"div">) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-muted-foreground text-sm leading-relaxed", className)}
+      className={cn("text-muted-foreground text-body leading-relaxed", className)}
       {...props}
     />
   )

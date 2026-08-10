@@ -64,7 +64,7 @@ export function TextareaWithActions({
                         onClick={handlePaste}
                         title="Paste from clipboard"
                     >
-                        <IconClipboard data-icon="inline-start" className="h-4 w-4 mr-1" />
+                        <IconClipboard data-icon="inline-start" className="h-4 w-4" />
                         Paste
                     </Button>
                 )}
@@ -74,7 +74,7 @@ export function TextareaWithActions({
                     onClick={handleCopy}
                     title="Copy to clipboard"
                 >
-                    <IconCopy data-icon="inline-start" className="h-4 w-4 mr-1" />
+                    <IconCopy data-icon="inline-start" className="h-4 w-4" />
                     Copy
                 </Button>
             </div>

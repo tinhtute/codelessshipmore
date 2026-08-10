@@ -144,7 +144,7 @@ function SidebarContentInner({
           >
             <SidebarLogo collapsed={isCollapsed} />
             {!isCollapsed && (
-              <span className="text-card-title text-foreground dark:dark:text-foreground">
+              <span className="text-card-title text-foreground">
                 CodelessShipMore
               </span>
             )}
@@ -153,8 +153,8 @@ function SidebarContentInner({
         </SidebarHeader>
         <SidebarContent>
           <SidebarGroup>
-            <SidebarGroupLabel className="text-[0.688rem] font-medium">
-              Developer Tools
+            <SidebarGroupLabel className="text-button">
+              Developer tools
             </SidebarGroupLabel>
             <SidebarGroupContent>
               <SidebarMenu>
@@ -163,7 +163,7 @@ function SidebarContentInner({
                     <SidebarMenuButton
                       asChild
                       isActive={pathname === item.href}
-                      className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground font-normal"
+                      className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
                     >
                       <Link href={item.href}>
                         <item.icon className="h-4 w-4" />
@@ -177,8 +177,8 @@ function SidebarContentInner({
           </SidebarGroup>
           {!isLoading && isAuthenticated && (
             <SidebarGroup>
-              <SidebarGroupLabel className="text-[0.688rem] font-medium">
-                Pro Features
+              <SidebarGroupLabel className="text-button">
+                Pro features
               </SidebarGroupLabel>
               <SidebarGroupContent>
                 <SidebarMenu>
@@ -209,7 +209,7 @@ function SidebarContentInner({
               (isAuthenticated ? (
                 <button
                   onClick={logout}
-                  className="flex min-h-6 items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
+                  className="flex min-h-6 items-center gap-2 rounded-md px-2 py-1 text-button cursor-pointer hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <IconLogout className="h-4 w-4" />
                   <span className="group-data-[collapsible=icon]:hidden">
@@ -219,7 +219,7 @@ function SidebarContentInner({
               ) : (
                 <button
                   onClick={() => setLoginOpen(true)}
-                  className="flex min-h-6 items-center gap-2 text-sm cursor-pointer hover:text-primary transition-colors"
+                  className="flex min-h-6 items-center gap-2 rounded-md px-2 py-1 text-button cursor-pointer hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <IconLogin className="h-4 w-4" />
                   <span className="group-data-[collapsible=icon]:hidden">
@@ -241,13 +241,13 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
 
   return (
     <SidebarInset>
-      <header className="flex min-h-20 shrink-0 items-center gap-4 border-b px-6">
+      <header className="flex min-h-20 shrink-0 items-center gap-4 border-b border-border px-6">
         <SidebarTrigger className="-ml-1" />
         {title && (
           <div className="flex-1">
             <h1 className="text-display-sub text-foreground">{title}</h1>
             {description && (
-              <p className="mt-1 text-sm text-muted-foreground">{description}</p>
+              <p className="mt-1 text-body text-muted-foreground">{description}</p>
             )}
           </div>
         )}

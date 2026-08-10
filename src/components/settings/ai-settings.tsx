@@ -20,11 +20,11 @@ export function AISettings() {
     return (
       <div className="text-center py-12">
         <IconAlertTriangle className="h-12 w-12 mx-auto text-amber-500 mb-4" />
-        <h3 className="text-lg font-semibold mb-2">Storage Unavailable</h3>
+        <h3 className="text-display-sub mb-2">Storage unavailable</h3>
         <p className="text-muted-foreground">
           localStorage is not available. Please enable cookies and local storage in your browser settings.
         </p>
-        <p className="text-sm text-muted-foreground mt-2">
+        <p className="text-body text-muted-foreground mt-2">
           Note: Private browsing mode may disable localStorage. Try using a regular browser window.
         </p>
       </div>
@@ -53,11 +53,11 @@ export function AISettings() {
 
           {/* Quick Actions */}
           {currentProfile && (
-            <div className="border-t pt-6">
+            <div className="border-t border-border pt-6">
               <div className="flex items-center justify-between mb-4">
                 <div>
-                  <h3 className="text-lg font-semibold">Quick Actions</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="text-card-title">Quick actions</h3>
+                  <p className="text-body text-muted-foreground">
                     Current profile: <Badge variant="secondary">{currentProfile.name}</Badge>
                   </p>
                 </div>
@@ -73,9 +73,11 @@ export function AISettings() {
           )}
 
           {/* Security Notice */}
-          <div className="flex items-center gap-2 p-3 rounded-lg bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800">
-            <IconAlertTriangle className="h-4 w-4 text-amber-600 dark:text-amber-500 shrink-0" />
-            <p className="text-xs text-amber-800 dark:text-amber-200">
+          <div className="flex items-start gap-2 rounded-md border border-border bg-[var(--warning-muted)] p-3">
+            <span className="h-lh flex shrink-0 items-center">
+              <IconAlertTriangle className="h-4 w-4 text-[var(--warning)]" />
+            </span>
+            <p className="text-body text-foreground">
               API keys are encrypted and stored in your browser using localStorage. They are never sent to our servers.
             </p>
           </div>

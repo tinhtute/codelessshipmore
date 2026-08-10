@@ -5,7 +5,7 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 const buttonVariants = cva(
-  "cursor-pointer inline-flex items-center justify-center whitespace-nowrap rounded-md text-sm font-medium leading-normal transition-colors disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none select-none focus-visible:shadow-[var(--shadow-focus)]",
+  "cursor-pointer inline-flex items-center justify-center whitespace-nowrap rounded-md text-button leading-normal disabled:pointer-events-none disabled:opacity-50 [&_svg:not([class*='size-'])]:size-4 [&_svg]:pointer-events-none shrink-0 [&_svg]:shrink-0 outline-none select-none focus-visible:shadow-[var(--shadow-focus)]",
   {
     variants: {
       variant: {
@@ -18,7 +18,7 @@ const buttonVariants = cva(
         ghost:
           "hover:bg-accent hover:text-accent-foreground active:opacity-90",
         destructive:
-          "bg-destructive text-white shadow-[var(--shadow-sm)] hover:bg-destructive/90 active:opacity-90",
+          "bg-destructive text-destructive-foreground shadow-[var(--shadow-sm)] hover:bg-destructive/90 active:opacity-90",
         link:
           "text-primary underline-offset-4 hover:underline",
         pill:
@@ -26,7 +26,7 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 gap-2 px-4 py-2",
-        sm: "h-8 gap-1.5 px-3 py-1.5 text-xs",
+        sm: "h-8 gap-1.5 px-3 py-1.5",
         lg: "h-11 gap-2 px-6 py-2",
         icon: "size-9",
       },

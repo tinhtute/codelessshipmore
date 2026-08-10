@@ -15,10 +15,10 @@ export function EnvOutputList({ output }: EnvOutputListProps) {
 
   if (lines.length === 0) {
     return (
-      <div className="flex h-96 flex-col items-center justify-center rounded-lg border border-dashed text-center text-muted-foreground">
+      <div className="flex h-96 flex-col items-center justify-center rounded-sm border border-dashed text-center text-muted-foreground">
         <IconFileText className="size-8" />
         <p className="mt-3 font-medium text-foreground">No output yet</p>
-        <p className="text-sm">Convert properties to see results.</p>
+        <p className="text-body">Convert properties to see results.</p>
       </div>
     )
   }

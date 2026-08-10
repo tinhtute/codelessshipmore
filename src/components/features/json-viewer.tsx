@@ -18,7 +18,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
+import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { useClipboard } from "@/hooks/use-clipboard"
 import { getJsonExampleContent, JSON_EXAMPLES } from "@/lib/tool-ui-config"
@@ -65,7 +66,7 @@ function TreeNode({ node, onToggle }: { node: JsonNode; onToggle: (path: string)
       <button
         type="button"
         aria-expanded={hasChildren ? Boolean(node.expanded) : undefined}
-        className="flex w-full cursor-pointer items-center rounded-md py-1 text-left hover:bg-muted/50"
+        className="flex w-full cursor-pointer items-center rounded-sm py-1 text-left hover:bg-muted/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
         style={{ paddingLeft: `${node.depth * 20 + 8}px` }}
         onClick={() => hasChildren && onToggle(node.path)}
       >
@@ -78,7 +79,7 @@ function TreeNode({ node, onToggle }: { node: JsonNode; onToggle: (path: string)
         ) : (
           <span className="mr-1 size-4" />
         )}
-        <span className="font-mono text-sm">
+        <span className="font-mono">
           {node.key !== "root" && <span className="text-muted-foreground">&quot;{node.key}&quot;: </span>}
           <span className={getTypeClassName(node.type)}>{getValueDisplay()}</span>
         </span>
@@ -179,8 +180,8 @@ export function JsonViewer() {
             <div className="flex items-start justify-between gap-3">
               <div className="flex flex-col gap-1">
                 <CardTitle className="flex items-center gap-2">
-                  <IconBraces />
-                  JSON Input
+                  <IconBraces className="size-5" />
+                  JSON input
                 </CardTitle>
                 <CardDescription>Paste JSON, load an example, then format or inspect it as a tree.</CardDescription>
               </div>
@@ -219,7 +220,7 @@ export function JsonViewer() {
               className="code-pane-editable min-h-[400px]"
             />
 
-            <p className="text-xs text-muted-foreground">Tip: Press {formatShortcut} + F to format.</p>
+            <p className="text-body text-muted-foreground">Tip: Press {formatShortcut} + F to format.</p>
 
             <div className="flex flex-wrap gap-2">
               <Button variant="default" onClick={processJson} disabled={!input.trim() || isProcessing}>
@@ -236,37 +237,51 @@ export function JsonViewer() {
 
         <Card>
           <CardHeader>
-            <Tabs value={mode} onValueChange={(value) => setMode(value as typeof mode)}>
-              <TabsList className="grid w-full grid-cols-2">
-                <TabsTrigger value="pretty-print">
-                  <IconFileDescription data-icon="inline-start" />
-                  Pretty Print
-                </TabsTrigger>
-                <TabsTrigger value="tree-view">
-                  <IconFolder data-icon="inline-start" />
-                  Tree View
-                </TabsTrigger>
-              </TabsList>
-            </Tabs>
+            <KumoTabs
+              variant="underline"
+              tabs={[
+                {
+                  value: "pretty-print",
+                  label: (
+                    <span className="flex items-center gap-1.5">
+                      <IconFileDescription data-icon="inline-start" />
+                      Pretty print
+                    </span>
+                  ),
+                },
+                {
+                  value: "tree-view",
+                  label: (
+                    <span className="flex items-center gap-1.5">
+                      <IconFolder data-icon="inline-start" />
+                      Tree view
+                    </span>
+                  ),
+                },
+              ]}
+              value={mode}
+              onValueChange={(value) => setMode(value as typeof mode)}
+              className="w-full"
+            />
           </CardHeader>
           <CardContent className="flex flex-col gap-4">
             {error && (
-              <div role="alert" className="rounded-lg border border-destructive/20 bg-destructive/5 p-4 text-sm text-destructive">
+              <div role="alert" className="rounded-sm border border-destructive/20 bg-destructive/5 p-4 text-body text-destructive">
                 {error}
               </div>
             )}
 
             {!output && !error && (
-              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed text-center text-muted-foreground">
+              <div className="flex min-h-[400px] flex-col items-center justify-center rounded-sm border border-dashed text-center text-muted-foreground">
                 <IconFileDescription className="size-8" />
                 <p className="mt-3 font-medium text-foreground">No output yet</p>
-                <p className="text-sm">Process valid JSON to see results.</p>
+                <p className="text-body">Process valid JSON to see results.</p>
               </div>
             )}
 
             {output && !error && (
-              <Tabs value={mode} className="w-full">
-                <TabsContent value="pretty-print" className="mt-0">
+              <TabsPrimitive.Root value={mode} className="w-full">
+                <TabsPrimitive.Panel value="pretty-print" className="mt-0">
                   <div className="relative">
                     <Textarea
                       aria-label="JSON output"
@@ -281,9 +296,9 @@ export function JsonViewer() {
                       </Button>
                     )}
                   </div>
-                </TabsContent>
+                </TabsPrimitive.Panel>
 
-                <TabsContent value="tree-view" className="mt-0">
+                <TabsPrimitive.Panel value="tree-view" className="mt-0">
                   {treeData ? (
                     <div className="code-pane max-h-[400px] min-h-[400px] overflow-auto">
                       {treeData.map((node, index) => (
@@ -291,14 +306,14 @@ export function JsonViewer() {
                       ))}
                     </div>
                   ) : (
-                    <div className="flex min-h-[400px] flex-col items-center justify-center rounded-lg border border-dashed text-center text-muted-foreground">
+                    <div className="flex min-h-[400px] flex-col items-center justify-center rounded-sm border border-dashed text-center text-muted-foreground">
                       <IconFolder className="size-8" />
                       <p className="mt-3 font-medium text-foreground">No tree data</p>
-                      <p className="text-sm">Process JSON to inspect the tree view.</p>
+                      <p className="text-body">Process JSON to inspect the tree view.</p>
                     </div>
                   )}
-                </TabsContent>
-              </Tabs>
+                </TabsPrimitive.Panel>
+              </TabsPrimitive.Root>
             )}
           </CardContent>
         </Card>

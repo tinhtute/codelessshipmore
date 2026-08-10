@@ -146,12 +146,12 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
       <div className="space-y-4">
         <div className="flex items-center justify-between">
           <div>
-            <h2 className="text-lg font-semibold">AI Profiles</h2>
-            <p className="text-sm text-muted-foreground">Manage your AI provider configurations</p>
+            <h2 className="text-display-sub">AI profiles</h2>
+            <p className="text-body text-muted-foreground">Manage your AI provider configurations</p>
           </div>
           <Button variant="outline" disabled>
-            <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
-            Create Profile
+            <IconPlus data-icon="inline-start" className="h-4 w-4" />
+            Create profile
           </Button>
         </div>
         <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -179,28 +179,28 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-lg font-semibold">AI Profiles</h2>
-          <p className="text-sm text-muted-foreground">
+          <h2 className="text-display-sub">AI profiles</h2>
+          <p className="text-body text-muted-foreground">
             Configure AI providers for different use cases. Each profile can have multiple providers.
           </p>
         </div>
         <Dialog open={isCreateDialogOpen} onOpenChange={setIsCreateDialogOpen}>
           <DialogTrigger asChild>
             <Button>
-              <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
-              Create Profile
+              <IconPlus data-icon="inline-start" className="h-4 w-4" />
+              Create profile
             </Button>
           </DialogTrigger>
           <DialogContent>
             <DialogHeader>
-              <DialogTitle>Create New Profile</DialogTitle>
+              <DialogTitle>Create new profile</DialogTitle>
               <DialogDescription>
                 Create a new profile to organize your AI provider configurations
               </DialogDescription>
             </DialogHeader>
             <div className="space-y-4 py-4">
               <div className="space-y-2">
-                <Label htmlFor="profile-name">Profile Name *</Label>
+                <Label htmlFor="profile-name">Profile name *</Label>
                 <Input
                   id="profile-name"
                   value={profileName}
@@ -208,7 +208,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                   placeholder="e.g., Work, Personal, Development"
                   maxLength={50}
                 />
-                <p className="text-xs text-muted-foreground">
+                <p className="text-body text-muted-foreground">
                   {profileName.length}/50 characters
                 </p>
               </div>
@@ -229,7 +229,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                 Cancel
               </Button>
               <Button onClick={handleCreateProfile} disabled={!profileName.trim()}>
-                Create Profile
+                Create profile
               </Button>
             </DialogFooter>
           </DialogContent>
@@ -238,16 +238,16 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
 
       {/* Profiles Grid */}
       {profilesWithProviders.length === 0 ? (
-        <Card className="text-center py-12">
+        <Card className="py-12 text-center">
           <CardContent>
             <IconUser className="h-12 w-12 mx-auto text-muted-foreground mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No profiles yet</h3>
-            <p className="text-muted-foreground mb-4">
+            <h3 className="text-card-title mb-2">No profiles yet</h3>
+            <p className="text-body text-muted-foreground mb-4">
               Create your first profile to start configuring AI providers
             </p>
             <Button onClick={() => setIsCreateDialogOpen(true)}>
-              <IconPlus data-icon="inline-start" className="h-4 w-4 mr-2" />
-              Create First Profile
+              <IconPlus data-icon="inline-start" className="h-4 w-4" />
+              Create first profile
             </Button>
           </CardContent>
         </Card>
@@ -256,16 +256,16 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
           {profilesWithProviders.map((profileWithProviders) => (
             <Card
               key={profileWithProviders.profile.id}
-              className={`relative transition-colors hover:bg-accent ${
+              className={`relative hover:bg-accent ${
                 currentProfile?.id === profileWithProviders.profile.id
-                  ? 'border-primary'
+                  ? 'ring-2 ring-primary'
                   : ''
               }`}
             >
               {/* Active indicator */}
               {currentProfile?.id === profileWithProviders.profile.id && (
                 <div className="absolute -top-2 -right-2">
-                  <Badge variant="default" className="text-xs">
+                  <Badge variant="default" className="text-button">
                     Active
                   </Badge>
                 </div>
@@ -274,17 +274,17 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               <CardHeader className="pb-3">
                 <div className="flex items-start justify-between">
                   <div className="flex-1 min-w-0">
-                    <CardTitle className="text-base truncate flex items-center gap-2">
+                    <CardTitle className="text-card-title flex items-center gap-2 truncate">
                       <IconUser className="h-4 w-4 text-primary shrink-0" />
                       {profileWithProviders.profile.name}
                       {profileWithProviders.profile.isDefault && (
-                        <Badge variant="secondary" className="text-xs">
+                        <Badge variant="secondary" className="text-button">
                           Default
                         </Badge>
                       )}
                     </CardTitle>
                     {profileWithProviders.profile.description && (
-                      <CardDescription className="text-xs mt-1 line-clamp-2">
+                      <CardDescription className="text-body mt-1 line-clamp-2">
                         {profileWithProviders.profile.description}
                       </CardDescription>
                     )}
@@ -295,7 +295,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               <CardContent className="space-y-4">
                 {/* Provider Summary */}
                 <div className="space-y-2">
-                  <div className="flex items-center justify-between text-sm">
+                  <div className="flex items-center justify-between text-body">
                     <span className="text-muted-foreground">Providers</span>
                     <span className="font-medium">
                       {profileWithProviders.enabledProviderCount}/{profileWithProviders.providerCount}
@@ -308,26 +308,26 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                         <Badge
                           key={provider.id}
                           variant={provider.enabled ? "default" : "secondary"}
-                          className="text-xs"
+                          className="text-button"
                         >
-                          <IconServer className="h-3 w-3 mr-1" />
+                          <IconServer className="h-3 w-3" />
                           {provider.name}
                         </Badge>
                       ))}
                       {profileWithProviders.configuredProviders.length > 3 && (
-                        <Badge variant="outline" className="text-xs">
+                        <Badge variant="outline" className="text-button">
                           +{profileWithProviders.configuredProviders.length - 3} more
                         </Badge>
                       )}
                     </div>
                   ) : (
-                    <div className="text-xs text-muted-foreground italic">
+                    <div className="text-body text-muted-foreground italic">
                       No providers configured
                     </div>
                   )}
 
                   {/* API Keys Status */}
-                  <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                  <div className="flex items-center gap-2 text-body text-muted-foreground">
                     <IconKey className="h-3 w-3" />
                     {profileWithProviders.configuredProviders.filter(p => p.hasApiKey).length}
                     {profileWithProviders.configuredProviders.filter(p => p.hasApiKey).length === 1 ? ' API key' : ' API keys'} configured
@@ -344,7 +344,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                   >
                     {currentProfile?.id === profileWithProviders.profile.id ? (
                       <>
-                        <IconCheck data-icon="inline-start" className="h-3 w-3 mr-1" />
+                        <IconCheck data-icon="inline-start" className="h-3 w-3" />
                         Active
                       </>
                     ) : (
@@ -376,7 +376,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                     <Button
                       variant="ghost"
                       size="sm"
-                      className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      className="text-destructive hover:bg-destructive/10"
                       aria-label={`Delete ${profileWithProviders.profile.name}`}
                       onClick={() => handleDeleteProfile(profileWithProviders)}
                     >
@@ -394,14 +394,14 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
       <Dialog open={isEditDialogOpen} onOpenChange={setIsEditDialogOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Edit Profile</DialogTitle>
+            <DialogTitle>Edit profile</DialogTitle>
             <DialogDescription>
               Update the profile information
             </DialogDescription>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
-              <Label htmlFor="edit-profile-name">Profile Name *</Label>
+              <Label htmlFor="edit-profile-name">Profile name *</Label>
               <Input
                 id="edit-profile-name"
                 value={profileName}
@@ -409,7 +409,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                 placeholder="Profile name"
                 maxLength={50}
               />
-              <p className="text-xs text-muted-foreground">
+              <p className="text-body text-muted-foreground">
                 {profileName.length}/50 characters
               </p>
             </div>
@@ -430,14 +430,14 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               Cancel
             </Button>
             <Button onClick={handleEditProfile} disabled={!profileName.trim()}>
-              Update Profile
+              Update profile
             </Button>
           </DialogFooter>
         </DialogContent>
       </Dialog>
 
       {/* Profile Stats */}
-      <div className="text-xs text-muted-foreground border-t pt-4">
+      <div className="border-t border-border pt-4 text-body text-muted-foreground">
         {profilesWithProviders.length} profile{profilesWithProviders.length !== 1 ? 's' : ''} •
         {profilesWithProviders.reduce((sum, p) => sum + p.providerCount, 0)} total providers configured •
         {profilesWithProviders.reduce((sum, p) => sum + p.enabledProviderCount, 0)} enabled

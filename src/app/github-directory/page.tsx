@@ -5,7 +5,7 @@ import { PageContainer } from "@/components/layout/page-container"
 export default function GithubDirectoryPage() {
   return (
     <PageContainer
-      title="GitHub Directory"
+      title="GitHub directory"
       description="Download a single folder from a GitHub repository as a ZIP — without cloning the whole repo"
     >
       <Suspense fallback={<div className="text-sm text-muted-foreground">Loading…</div>}>

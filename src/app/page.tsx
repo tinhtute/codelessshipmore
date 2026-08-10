@@ -25,21 +25,21 @@ import {
 
 const features = [
   {
-    title: "JSON Viewer",
+    title: "JSON viewer",
     description:
       "Format and explore JSON data with interactive viewing capabilities including pretty print and tree view modes",
     href: "/json-viewer",
     icon: IconBraces,
   },
   {
-    title: "SQL Placeholder",
+    title: "SQL placeholder",
     description:
       "Fill SQL query placeholders with parameter values from logs, converting JDBC-style ? placeholders to actual values",
     href: "/sql-placeholder",
     icon: IconDatabase,
   },
   {
-    title: "Properties Converter",
+    title: "Properties converter",
     description:
       "Convert between YAML, Properties, Spring @Value annotations, and Environment variables formats",
     href: "/properties-converter",
@@ -53,14 +53,14 @@ const features = [
     icon: IconFileCode,
   },
   {
-    title: "TOTP Generator",
+    title: "TOTP generator",
     description:
       "Generate the current 6-digit 2FA code from a raw Base32 secret",
     href: "/totp-generator",
     icon: IconKey,
   },
   {
-    title: "GitHub Directory",
+    title: "GitHub directory",
     description:
       "Download a single folder from a GitHub repo as a ZIP without cloning the whole tree",
     href: "/github-directory",
@@ -100,7 +100,7 @@ export default function HomePage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 py-12 sm:px-6 lg:px-8">
       <section className="grid items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
         <div>
-          <Badge variant="default" className="mb-6 text-caption uppercase">
+          <Badge variant="default" className="mb-6">
             Developer utilities
           </Badge>
           <h1 className="max-w-3xl text-display-hero">CodelessShipMore</h1>
@@ -121,12 +121,12 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="border border-border bg-muted p-6">
+        <div className="rounded-lg border border-border bg-muted p-6">
           <div className="mb-5 flex items-center gap-2 border-b border-border pb-4">
             <span className="size-2.5 rounded-full bg-foreground/20" />
             <span className="size-2.5 rounded-full bg-foreground/40" />
             <span className="size-2.5 rounded-full bg-foreground/60" />
-            <span className="ml-auto font-mono text-muted-foreground">
+            <span className="ml-auto font-mono text-[0.9em] text-muted-foreground">
               transform.ts
             </span>
           </div>
@@ -142,10 +142,10 @@ export default function HomePage() {
 shipMore(tools, { storage: "local" })`}</code>
           </pre>
           <div className="mt-5 rounded-md border border-border bg-card p-4">
-            <div className="text-caption uppercase text-muted-foreground">
+            <div className="text-button text-muted-foreground">
               output
             </div>
-            <p className="mt-2 text-caption text-body">
+            <p className="mt-2 text-body">
               deterministic utilities, AI profile management, and browser-local
               workflows in one place.
             </p>

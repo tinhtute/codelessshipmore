@@ -17,7 +17,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
         <div className="flex items-center gap-2 p-3 border-b last:border-b-0">
             {/* Key with hover group - absolute button with z-index */}
             <div className="group/key relative flex items-center">
-                <code className="font-mono text-sm font-semibold text-primary pr-8">{envKey}</code>
+                <code className="font-mono font-semibold text-primary pr-8">{envKey}</code>
                 <Button
                     variant="ghost"
                     size="icon"
@@ -25,7 +25,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
                     onClick={() => copy(envKey)}
                     title="Copy key"
                 >
-                    <IconCopy className="h-3 w-3" />
+                    <IconCopy className="h-3.5 w-3.5" />
                 </Button>
             </div>
 
@@ -34,7 +34,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
 
             {/* Value with hover group - absolute button with z-index */}
             <div className="group/value relative flex items-center flex-1 min-w-0">
-                <code className="font-mono text-sm truncate pr-8" title={value}>
+                <code className="font-mono truncate pr-8" title={value}>
                     {value || <span className="text-muted-foreground italic">(empty)</span>}
                 </code>
                 <Button
@@ -44,7 +44,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
                     onClick={() => copy(value)}
                     title="Copy value"
                 >
-                    <IconCopy className="h-3 w-3" />
+                    <IconCopy className="h-3.5 w-3.5" />
                 </Button>
             </div>
 
@@ -52,12 +52,12 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
             <Button
                 variant="outline"
                 size="sm"
-                className="text-xs shrink-0"
+                className="shrink-0"
                 onClick={() => copy(fullLine)}
                 title="Copy entire line"
             >
-                <IconCopy data-icon="inline-start" className="h-3 w-3 mr-1" />
-                Copy Line
+                <IconCopy data-icon="inline-start" className="h-3.5 w-3.5 mr-1" />
+                Copy line
             </Button>
         </div>
     )

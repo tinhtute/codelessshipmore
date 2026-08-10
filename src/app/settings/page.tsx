@@ -15,8 +15,8 @@ export default function SettingsPage() {
         >
           <div className="max-w-4xl">
             <div className="mb-6">
-              <h2 className="text-sm font-semibold mb-1">AI Providers</h2>
-              <p className="text-xs text-muted-foreground">
+              <h2 className="text-card-title mb-1">AI providers</h2>
+              <p className="text-body text-muted-foreground">
                 Configure your AI provider API keys and select your preferred model.
               </p>
             </div>
