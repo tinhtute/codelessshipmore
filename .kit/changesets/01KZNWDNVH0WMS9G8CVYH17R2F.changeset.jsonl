@@ -1,0 +1,1 @@
+{"op":"create","entity":"trace","id":"01KZNWDNVH0WMS9G8CVTV23QQX","fields":{"created_at":"2026-08-10T13:05:04Z","run_id":"01KZKJCYG1FMZDJR7NGFHNVB3N","summary":"Wave 1 done: public tools + authenticated surfaces migrated to Kumo; profile-selector classified unreachable-retained","wave":1},"at":"2026-08-10T13:05:04Z"}

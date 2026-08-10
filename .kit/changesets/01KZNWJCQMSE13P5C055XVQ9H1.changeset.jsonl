@@ -1,0 +1,1 @@
+{"op":"create","entity":"trace","id":"01KZNWJCQMSE13P5C054XMA75R","fields":{"created_at":"2026-08-10T13:07:39Z","run_id":"01KZNWHHD85F3QRG67F6HQEAB1","summary":"Static Kumo audit clean (hits all classified); route/theme matrix: build pass, manual browser matrix is environment proof gap","wave":1},"at":"2026-08-10T13:07:39Z"}
