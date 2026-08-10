@@ -1,1 +1,0 @@
-{"op":"create","entity":"trace","id":"01KZKHA3AQP3M9XBK95MD1P4PV","fields":{"created_at":"2026-08-09T15:12:24Z","run_id":"01KZKGB2XK2GVFMFPRZQ2CG693","summary":"Migrated sidebar collapse shell, sheet motion/text tokens, and scroll-area transitions to Kumo primitives.","wave":2},"at":"2026-08-09T15:12:24Z"}

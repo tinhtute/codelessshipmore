@@ -1,1 +1,0 @@
-{"op":"create","entity":"story","id":"01KZKF9RKPVTJYZSKZXVGQDY78","fields":{"created_at":"2026-08-09T14:37:16Z","depends_on":"feature-surfaces","goal":"Audit Kumo rule coverage and verify routes, themes, responsive behavior, accessibility, tests, lint, and build","slug":"verification-cleanup","status":"planned"},"at":"2026-08-09T14:37:16Z"}
