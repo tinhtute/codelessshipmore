@@ -44,3 +44,7 @@ harness.db-wal
 harness.db-shm
 .kit/cache/
 .kit/conflicts/
+
+# zharness-generated artifacts (regenerated locally)
+.kit/
+docs/

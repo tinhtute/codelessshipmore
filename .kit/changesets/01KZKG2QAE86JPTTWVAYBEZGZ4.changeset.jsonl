@@ -1,1 +1,0 @@
-{"op":"create","entity":"trace","id":"01KZKG2QAE86JPTTWVAXHR7EZD","fields":{"created_at":"2026-08-09T14:50:54Z","run_id":"01KZKFEMYXBKTNYSDZG004XYPC","summary":"Global interaction audit passed with no transition-colors, tracking-*, or font-bold matches in globals.css or layout.tsx; no additional code changes were required.","wave":2},"at":"2026-08-09T14:50:54Z"}

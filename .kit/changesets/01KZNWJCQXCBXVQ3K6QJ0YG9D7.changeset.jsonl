@@ -1,1 +1,0 @@
-{"op":"create","entity":"trace","id":"01KZNWJCQXCBXVQ3K6QF2ZA6YD","fields":{"created_at":"2026-08-10T13:07:39Z","run_id":"01KZNWHHD85F3QRG67F6HQEAB1","summary":"Final automated verification green (29 tests, build, lint no new); legacy callsite sweep zero in reachable code","wave":2},"at":"2026-08-10T13:07:39Z"}
