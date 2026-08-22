@@ -258,7 +258,7 @@ export function TotpGenerator() {
               </div>
             ) : (
               <div className="code-pane p-6 text-center">
-                <div className="font-mono font-semibold text-foreground">
+                <div className="font-mono text-3xl font-semibold tracking-wider text-foreground sm:text-4xl">
                   {currentCode || "------"}
                 </div>
                 <div className="mt-3 text-body text-muted-foreground">
