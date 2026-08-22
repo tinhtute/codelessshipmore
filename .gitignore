@@ -48,3 +48,7 @@ harness.db-shm
 # zharness-generated artifacts (regenerated locally)
 .kit/
 docs/
+
+# local agent runtime state
+.opencode/
+.interface-design/

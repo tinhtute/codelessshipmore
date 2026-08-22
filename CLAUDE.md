@@ -1,0 +1,3 @@
+<!-- ZHARNESS:BEGIN -->
+@AGENTS.md
+<!-- ZHARNESS:END -->
