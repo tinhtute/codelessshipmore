@@ -5,6 +5,7 @@ import type {
   CreateProfileInput,
 } from "./types"
 import { StorageProvider } from "./storage-provider"
+import { generateId } from "@/lib/utils"
 
 const STORAGE_KEYS = {
   PROFILES: "ai-profiles",
@@ -109,7 +110,7 @@ export class LocalStorageProvider extends StorageProvider {
 
     const data = this.getAllData()
     const profile: ProfileRecord = {
-      id: crypto.randomUUID(),
+      id: generateId(),
       name: input.name.trim().slice(0, 50),
       description: input.description?.trim(),
       createdAt: Date.now(),
@@ -217,7 +218,7 @@ export class LocalStorageProvider extends StorageProvider {
     if (!profile) {
       // Create default profile if it doesn't exist
       const defaultProfile: ProfileRecord = {
-        id: crypto.randomUUID(),
+        id: generateId(),
         name: "Default",
         createdAt: Date.now(),
         updatedAt: Date.now(),
@@ -252,7 +253,7 @@ export class LocalStorageProvider extends StorageProvider {
           updatedAt: Date.now(),
         }
       : {
-          id: crypto.randomUUID(),
+          id: generateId(),
           ...config,
           createdAt: Date.now(),
           updatedAt: Date.now(),

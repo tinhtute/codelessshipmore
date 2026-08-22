@@ -21,6 +21,7 @@ import { Textarea } from "@/components/ui/textarea"
 import { useClipboard } from "@/hooks/use-clipboard"
 import { loadSavedTotpEntries, saveTotpEntries, type SavedTotpEntry } from "@/lib/totp-saved-entries"
 import { generateTotpCode, getTotpSecondsRemaining, isValidBase32Secret } from "@/lib/totp-utils"
+import { generateId } from "@/lib/utils"
 
 type SavedCodeState = Record<string, { code: string; error: string | null }>
 
@@ -147,7 +148,7 @@ export function TotpGenerator() {
     const nextEntries = [
       ...savedEntries,
       {
-        id: crypto.randomUUID(),
+        id: generateId(),
         name: trimmedName,
         secret: normalizedSecret,
         createdAt: new Date().toISOString()

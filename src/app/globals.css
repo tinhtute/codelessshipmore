@@ -89,9 +89,9 @@
   --kumo-text-muted: #5b616b;
   --kumo-line: #d7dce2;
   --kumo-line-strong: #aeb7c2;
-  --kumo-primary: #0051c3;
-  --kumo-primary-hover: #003d91;
-  --kumo-focus: #0051c3;
+  --kumo-primary: #124b68;
+  --kumo-primary-hover: #0e3d56;
+  --kumo-focus: #124b68;
   --kumo-success: #137333;
   --kumo-warning: #8a5a00;
   --kumo-danger: #c92a2a;
@@ -196,9 +196,9 @@
   --kumo-text-muted: #b8c0cc;
   --kumo-line: #3b4652;
   --kumo-line-strong: #637181;
-  --kumo-primary: #5ca8ff;
-  --kumo-primary-hover: #8bc2ff;
-  --kumo-focus: #8bc2ff;
+  --kumo-primary: #4a9ab8;
+  --kumo-primary-hover: #6bb0c9;
+  --kumo-focus: #4a9ab8;
   --kumo-success: #6fd08c;
   --kumo-warning: #f0b44d;
   --kumo-danger: #ff7b72;
@@ -387,6 +387,18 @@
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+:root {
+  --ease-workbench: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 120ms;
+  --duration-popover: 160ms;
+  --duration-modal: 240ms;
+}
+
+button:active:not(:disabled) {
+  transform: scale(0.97);
+  transition: transform var(--duration-press) var(--ease-workbench), opacity var(--duration-press) var(--ease-workbench);
 }
 
 @layer utilities {

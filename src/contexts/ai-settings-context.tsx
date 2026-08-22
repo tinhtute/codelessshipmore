@@ -18,6 +18,7 @@ import { LocalStorageProvider } from "@/lib/storage/local-storage-provider"
 import { LocalStorageMigration } from "@/lib/storage/local-storage-migration"
 import { type ProfileRecord } from "@/lib/storage/types"
 import { type CustomProviderInput } from "@/lib/storage/types"
+import { generateId } from "@/lib/utils"
 
 // Extended ProviderId for custom providers
 export type ExtendedProviderId = ProviderId | (string & { __brand: "CustomProvider" });
@@ -593,7 +594,7 @@ export function AISettingsProvider({ children }: { children: ReactNode }) {
     if (!currentProfile) throw new Error("No current profile");
 
     try {
-      const providerId = `custom-${crypto.randomUUID()}` as ExtendedProviderId;
+      const providerId = `custom-${generateId()}` as ExtendedProviderId;
 
       // Create provider config
       await storageProvider.saveProviderConfig({
