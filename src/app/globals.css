@@ -52,6 +52,7 @@
   --font-sans: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-kumo-mono), ui-monospace, monospace;
+  --font-serif: var(--font-brand), ui-serif, Georgia, serif;
 
   --color-ink: var(--kumo-text);
   --color-canvas: var(--kumo-canvas);

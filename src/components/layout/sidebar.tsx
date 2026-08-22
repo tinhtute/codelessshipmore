@@ -140,11 +140,11 @@ function SidebarContentInner({
         >
           <Link
             href="/"
-            className="flex items-center gap-2"
+            className="flex flex-col items-start gap-2"
           >
             <SidebarLogo collapsed={isCollapsed} />
             {!isCollapsed && (
-              <span className="text-card-title text-foreground">
+              <span className="text-2xl text-foreground font-serif italic">
                 CodelessShipMore
               </span>
             )}

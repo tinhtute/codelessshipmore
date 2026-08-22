@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Google_Sans_Code, Inter } from "next/font/google";
+import { Google_Sans_Code, Inter, Lora } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/contexts/auth-context";
@@ -25,6 +25,12 @@ const googleSansCode = Google_Sans_Code({
   weight: ["400", "500", "600"],
 });
 
+const lora = Lora({
+  subsets: ["latin"],
+  variable: "--font-brand",
+  weight: ["400", "500", "600", "700"],
+});
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -36,6 +42,7 @@ export default function RootLayout({
       className={cn(
         inter.variable,
         googleSansCode.variable,
+        lora.variable,
         "font-sans",
       )}
       suppressHydrationWarning
