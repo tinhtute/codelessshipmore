@@ -16,13 +16,13 @@ import { Button } from "@/components/ui/button"
 import {
   Card,
   CardContent,
-  CardDescription,
   CardHeader,
-  CardTitle,
 } from "@/components/ui/card"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
 import { ScrollArea } from "@/components/ui/scroll-area"
+import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
+import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
 import {
   clearGithubToken,
   downloadGitHubDirectory,
@@ -38,6 +38,8 @@ type StatusLine = {
   message: string
   level: StatusLevel
 }
+
+type GithubDirectoryTab = "url" | "token" | "status"
 
 function statusClassName(level: StatusLevel) {
   switch (level) {
@@ -61,6 +63,7 @@ export function GithubDirectory() {
   const [isTokenReady, setIsTokenReady] = useState(false)
   const [statusLines, setStatusLines] = useState<StatusLine[]>([])
   const [progress, setProgress] = useState<{ downloaded: number; total: number } | null>(null)
+  const [activeTab, setActiveTab] = useState<GithubDirectoryTab>("url")
   const abortRef = useRef<AbortController | null>(null)
   const statusIdRef = useRef(0)
   const autoStartedRef = useRef(false)
@@ -120,6 +123,7 @@ export function GithubDirectory() {
       setIsDownloading(true)
       setStatusLines([])
       setProgress(null)
+      setActiveTab("status")
 
       try {
         const result = await downloadGitHubDirectory({
@@ -205,159 +209,183 @@ export function GithubDirectory() {
     <div className="flex flex-col gap-4">
       <Card>
         <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <IconBrandGithub className="size-5" />
-            Directory URL
-          </CardTitle>
-          <CardDescription>
-            Paste a GitHub folder URL (for example{" "}
-            <code className="font-mono text-[0.9em]">
-              https://github.com/user/repo/tree/main/path
-            </code>
-            ). Root or branch-only URLs download the whole tree via GitHub zipball.
-          </CardDescription>
+          <KumoTabs
+            variant="underline"
+            tabs={[
+              {
+                value: "url",
+                label: (
+                  <span className="flex items-center gap-1.5">
+                    <IconBrandGithub data-icon="inline-start" />
+                    Directory URL
+                  </span>
+                ),
+              },
+              {
+                value: "token",
+                label: (
+                  <span className="flex items-center gap-1.5">
+                    <IconKey data-icon="inline-start" />
+                    Token
+                  </span>
+                ),
+              },
+              {
+                value: "status",
+                label: (
+                  <span className="flex items-center gap-1.5">
+                    <IconDownload data-icon="inline-start" />
+                    Status
+                  </span>
+                ),
+              },
+            ]}
+            value={activeTab}
+            onValueChange={(value) => setActiveTab(value as GithubDirectoryTab)}
+            className="w-full"
+          />
         </CardHeader>
-        <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="github-url">GitHub URL</FieldLabel>
-              <Input
-                id="github-url"
-                value={url}
-                onChange={(e) => setUrl(e.target.value)}
-                placeholder="https://github.com/owner/repo/tree/branch/folder"
-                disabled={isDownloading}
-                className="font-mono"
-              />
-            </Field>
-            <Field>
-              <FieldLabel htmlFor="zip-filename">ZIP filename (optional)</FieldLabel>
-              <Input
-                id="zip-filename"
-                value={filename}
-                onChange={(e) => setFilename(e.target.value)}
-                placeholder="my-folder.zip"
-                disabled={isDownloading}
-              />
-              <FieldDescription>
-                Leave empty to auto-name from owner, repo, branch, and path.
-              </FieldDescription>
-            </Field>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                onClick={() => void runDownload(url, filename, token)}
-                disabled={isDownloading || !url.trim()}
-              >
-                <IconDownload data-icon="inline-start" />
-                {isDownloading ? "Downloading…" : "Download ZIP"}
-              </Button>
-              {isDownloading && (
-                <Button variant="outline" onClick={handleCancel}>
-                  <IconPlayerStop data-icon="inline-start" />
-                  Cancel
-                </Button>
-              )}
-              <Button
-                variant="ghost"
-                disabled={isDownloading}
-                onClick={() => {
-                  setUrl("")
-                  setFilename("")
-                  setStatusLines([])
-                  setProgress(null)
-                }}
-              >
-                Clear
-              </Button>
-            </div>
-          </FieldGroup>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <IconKey className="size-5" />
-            GitHub token (optional)
-          </CardTitle>
-          <CardDescription>
-            Raises API rate limits and unlocks private repos. Stored encrypted in localStorage
-            (same model as AI API keys — browser-only, not a vault). Use a classic PAT or
-            fine-grained token with <code className="font-mono text-[0.9em]">contents:read</code>.
-          </CardDescription>
-        </CardHeader>
-        <CardContent>
-          <FieldGroup>
-            <Field>
-              <FieldLabel htmlFor="github-pat">Personal access token</FieldLabel>
-              <ApiKeyInput
-                id="github-pat"
-                value={token}
-                onChange={setToken}
-                placeholder="ghp_… or github_pat_…"
-                disabled={isDownloading || !isTokenReady}
-              />
-            </Field>
-            <div className="flex flex-wrap gap-2">
-              <Button
-                variant="secondary"
-                onClick={() => void handleSaveToken()}
-                disabled={isDownloading || !isTokenReady}
-              >
-                Save token
-              </Button>
-              <Button
-                variant="outline"
-                onClick={handleClearToken}
-                disabled={isDownloading || (!token && !isTokenReady)}
-              >
-                <IconTrash data-icon="inline-start" />
-                Clear token
-              </Button>
-            </div>
-          </FieldGroup>
-        </CardContent>
-      </Card>
-
-      <Card>
-        <CardHeader>
-          <CardTitle>Status</CardTitle>
-          <CardDescription>
-            Live progress while listing, downloading, and zipping files.
-          </CardDescription>
-        </CardHeader>
-        <CardContent className="flex flex-col gap-3">
-          {percent !== null && (
-            <div className="flex flex-col gap-1">
-              <div className="flex justify-between text-body text-muted-foreground">
-                <span>
-                  {progress?.downloaded ?? 0} / {progress?.total ?? 0} files
-                </span>
-                <span>{percent}%</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-muted">
-                <div
-                  className="h-full bg-primary"
-                  style={{ width: `${percent}%` }}
-                />
-              </div>
-            </div>
-          )}
-          <ScrollArea className="h-56 rounded-sm border">
-            <div className="space-y-1 p-3 font-mono">
-              {statusLines.length === 0 ? (
-                <p className="text-muted-foreground">
-                  Status messages appear here when a download starts.
+        <CardContent className="flex flex-col gap-4">
+          <TabsPrimitive.Root value={activeTab} className="w-full">
+            <TabsPrimitive.Panel value="url" className="mt-0">
+              <FieldGroup>
+                <p className="text-body text-muted-foreground">
+                  Paste a GitHub folder URL (for example{" "}
+                  <code className="font-mono text-[0.9em]">
+                    https://github.com/user/repo/tree/main/path
+                  </code>
+                  ). Root or branch-only URLs download the whole tree via GitHub zipball.
                 </p>
-              ) : (
-                statusLines.map((line) => (
-                  <p key={line.id} className={cn(statusClassName(line.level))}>
-                    {line.message}
-                  </p>
-                ))
-              )}
-            </div>
-          </ScrollArea>
+                <Field>
+                  <FieldLabel htmlFor="github-url">GitHub URL</FieldLabel>
+                  <Input
+                    id="github-url"
+                    value={url}
+                    onChange={(e) => setUrl(e.target.value)}
+                    placeholder="https://github.com/owner/repo/tree/branch/folder"
+                    disabled={isDownloading}
+                    className="font-mono"
+                  />
+                </Field>
+                <Field>
+                  <FieldLabel htmlFor="zip-filename">ZIP filename (optional)</FieldLabel>
+                  <Input
+                    id="zip-filename"
+                    value={filename}
+                    onChange={(e) => setFilename(e.target.value)}
+                    placeholder="my-folder.zip"
+                    disabled={isDownloading}
+                  />
+                  <FieldDescription>
+                    Leave empty to auto-name from owner, repo, branch, and path.
+                  </FieldDescription>
+                </Field>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    onClick={() => void runDownload(url, filename, token)}
+                    disabled={isDownloading || !url.trim()}
+                  >
+                    <IconDownload data-icon="inline-start" />
+                    {isDownloading ? "Downloading…" : "Download ZIP"}
+                  </Button>
+                  {isDownloading && (
+                    <Button variant="outline" onClick={handleCancel}>
+                      <IconPlayerStop data-icon="inline-start" />
+                      Cancel
+                    </Button>
+                  )}
+                  <Button
+                    variant="ghost"
+                    disabled={isDownloading}
+                    onClick={() => {
+                      setUrl("")
+                      setFilename("")
+                      setStatusLines([])
+                      setProgress(null)
+                    }}
+                  >
+                    Clear
+                  </Button>
+                </div>
+              </FieldGroup>
+            </TabsPrimitive.Panel>
+
+            <TabsPrimitive.Panel value="token" className="mt-0">
+              <FieldGroup>
+                <p className="text-body text-muted-foreground">
+                  Raises API rate limits and unlocks private repos. Stored encrypted in localStorage
+                  (same model as AI API keys — browser-only, not a vault). Use a classic PAT or
+                  fine-grained token with <code className="font-mono text-[0.9em]">contents:read</code>.
+                </p>
+                <Field>
+                  <FieldLabel htmlFor="github-pat">Personal access token</FieldLabel>
+                  <ApiKeyInput
+                    id="github-pat"
+                    value={token}
+                    onChange={setToken}
+                    placeholder="ghp_… or github_pat_…"
+                    disabled={isDownloading || !isTokenReady}
+                  />
+                </Field>
+                <div className="flex flex-wrap gap-2">
+                  <Button
+                    variant="secondary"
+                    onClick={() => void handleSaveToken()}
+                    disabled={isDownloading || !isTokenReady}
+                  >
+                    Save token
+                  </Button>
+                  <Button
+                    variant="outline"
+                    onClick={handleClearToken}
+                    disabled={isDownloading || (!token && !isTokenReady)}
+                  >
+                    <IconTrash data-icon="inline-start" />
+                    Clear token
+                  </Button>
+                </div>
+              </FieldGroup>
+            </TabsPrimitive.Panel>
+
+            <TabsPrimitive.Panel value="status" className="mt-0">
+              <div className="flex flex-col gap-3">
+                <p className="text-body text-muted-foreground">
+                  Live progress while listing, downloading, and zipping files.
+                </p>
+                {percent !== null && (
+                  <div className="flex flex-col gap-1">
+                    <div className="flex justify-between text-body text-muted-foreground">
+                      <span>
+                        {progress?.downloaded ?? 0} / {progress?.total ?? 0} files
+                      </span>
+                      <span>{percent}%</span>
+                    </div>
+                    <div className="h-2 overflow-hidden rounded-full bg-muted">
+                      <div
+                        className="h-full bg-primary"
+                        style={{ width: `${percent}%` }}
+                      />
+                    </div>
+                  </div>
+                )}
+                <ScrollArea className="h-56 rounded-sm border">
+                  <div className="space-y-1 p-3 font-mono">
+                    {statusLines.length === 0 ? (
+                      <p className="text-muted-foreground">
+                        Status messages appear here when a download starts.
+                      </p>
+                    ) : (
+                      statusLines.map((line) => (
+                        <p key={line.id} className={cn(statusClassName(line.level))}>
+                          {line.message}
+                        </p>
+                      ))
+                    )}
+                  </div>
+                </ScrollArea>
+              </div>
+            </TabsPrimitive.Panel>
+          </TabsPrimitive.Root>
         </CardContent>
       </Card>
     </div>
