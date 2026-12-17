@@ -3,12 +3,17 @@ import yaml from "js-yaml"
 type ConversionMode = "yaml-to-env" | "spring-to-env" | "yaml-to-properties" | "properties-to-yaml" | "yaml-to-k8s-env"
 
 type PropertyObject = Record<string, unknown>
+type PropertyContainer = PropertyObject | unknown[]
 
 function isPropertyObject(value: unknown): value is PropertyObject {
   return value !== null && typeof value === "object" && !Array.isArray(value)
 }
 
-function flattenObject(obj: PropertyObject, prefix = ""): Record<string, unknown> {
+function isPropertyContainer(value: unknown): value is PropertyContainer {
+  return value !== null && typeof value === "object"
+}
+
+function flattenObject(obj: PropertyContainer, prefix = ""): Record<string, unknown> {
   const flattened: Record<string, unknown> = {}
 
   for (const [key, value] of Object.entries(obj)) {
@@ -74,7 +79,7 @@ export function convertYamlToEnv(input: string): string {
       parsed = parsePropertiesFormat(input)
     }
 
-    if (!isPropertyObject(parsed)) {
+    if (!isPropertyContainer(parsed)) {
       throw new Error("Invalid input format - expected YAML or properties format")
     }
 
@@ -162,7 +167,7 @@ export function convertYamlToProperties(input: string): string {
   try {
     const parsed = yaml.load(input)
 
-    if (!isPropertyObject(parsed)) {
+    if (!isPropertyContainer(parsed)) {
       throw new Error("Invalid YAML format")
     }
 
@@ -212,7 +217,7 @@ export function convertYamlToK8sEnv(input: string): string {
       parsed = parsePropertiesFormat(input)
     }
 
-    if (!isPropertyObject(parsed)) {
+    if (!isPropertyContainer(parsed)) {
       throw new Error("Invalid input format - expected YAML or properties format")
     }
 
