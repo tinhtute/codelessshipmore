@@ -1,7 +1,7 @@
 "use client"
 
 import { Button } from "@/components/ui/button"
-import { IconCopy } from "@tabler/icons-react"
+import { IconCopy } from "@/components/ui/icons"
 import { useClipboard } from "@/hooks/use-clipboard"
 
 interface EnvLineItemProps {
@@ -20,7 +20,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
                 <code className="font-mono font-semibold text-primary pr-8">{envKey}</code>
                 <Button
                     variant="ghost"
-                    size="icon"
+                    size="sm" shape="square"
                     className="absolute right-0 h-6 w-6 opacity-0 group-hover/key:opacity-100 transition-opacity z-10"
                     onClick={() => copy(envKey)}
                     title="Copy key"
@@ -39,7 +39,7 @@ export function EnvLineItem({ envKey, value, fullLine }: EnvLineItemProps) {
                 </code>
                 <Button
                     variant="ghost"
-                    size="icon"
+                    size="sm" shape="square"
                     className="absolute right-0 h-6 w-6 opacity-0 group-hover/value:opacity-100 transition-opacity z-10"
                     onClick={() => copy(value)}
                     title="Copy value"

@@ -5,17 +5,18 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
 import {
-  IconBraces,
-  IconDatabase,
-  IconFileCode,
-  IconAdjustments,
-  IconSparkles,
-  IconSettings,
-  IconLogin,
-  IconLogout,
-  IconKey,
-  IconBrandGithub,
-} from "@tabler/icons-react";
+  BracesIcon,
+  DatabaseIcon,
+  FileCodeIcon,
+  SlidersHorizontalIcon,
+  SparklesIcon,
+  SettingsIcon,
+  LoginIcon,
+  LogoutIcon,
+  KeyIcon,
+  GithubIcon,
+} from "@hugeicons/core-free-icons";
+import { HugeiconsIcon } from "@hugeicons/react";
 import { ThemeToggle } from "@/components/theme-toggle";
 import {
   PageHeaderProvider,
@@ -27,37 +28,26 @@ import { SidebarLogo } from "@/components/layout/sidebar-logo";
 import { cn } from "@/lib/utils";
 import {
   Sidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarInset,
-  SidebarMenu,
-  SidebarMenuButton,
-  SidebarMenuItem,
   SidebarProvider,
-  SidebarTrigger,
   useSidebar,
 } from "@/components/ui/sidebar";
 
 const navigation = [
-  { name: "JSON Viewer", href: "/json-viewer", icon: IconBraces },
-  { name: "SQL Placeholder", href: "/sql-placeholder", icon: IconDatabase },
+  { name: "JSON Viewer", href: "/json-viewer", icon: BracesIcon },
+  { name: "SQL Placeholder", href: "/sql-placeholder", icon: DatabaseIcon },
   {
     name: "Properties Converter",
     href: "/properties-converter",
-    icon: IconAdjustments,
+    icon: SlidersHorizontalIcon,
   },
-  { name: "Record to Protobuf", href: "/record-protobuf", icon: IconFileCode },
-  { name: "TOTP Generator", href: "/totp-generator", icon: IconKey },
-  { name: "GitHub Directory", href: "/github-directory", icon: IconBrandGithub },
+  { name: "Record to Protobuf", href: "/record-protobuf", icon: FileCodeIcon },
+  { name: "TOTP Generator", href: "/totp-generator", icon: KeyIcon },
+  { name: "GitHub Directory", href: "/github-directory", icon: GithubIcon },
 ];
 
 const protectedNavigation = [
-  { name: "Enhance Prompt", href: "/enhance-prompt", icon: IconSparkles },
-  { name: "Settings", href: "/settings", icon: IconSettings },
+  { name: "Enhance Prompt", href: "/enhance-prompt", icon: SparklesIcon },
+  { name: "Settings", href: "/settings", icon: SettingsIcon },
 ];
 
 export function AppSidebar({ children }: { children: React.ReactNode }) {
@@ -93,7 +83,7 @@ export function AppSidebar({ children }: { children: React.ReactNode }) {
 
   return (
     <PageHeaderProvider>
-      <SidebarProvider>
+      <SidebarProvider variant="inset" collapsible="icon" peekable>
         <SidebarContentInner
           pathname={pathname}
           isAuthenticated={isAuthenticated}
@@ -129,107 +119,74 @@ function SidebarContentInner({
 
   return (
     <>
-      <Sidebar variant="inset" collapsible="icon">
-        <SidebarHeader
-          className={cn(
-            "flex md:pt-3.5",
-            isCollapsed
-              ? "flex-row items-center justify-between gap-y-4 md:flex-col md:items-start md:justify-start"
-              : "flex-row items-center justify-between"
-          )}
-        >
-          <Link
-            href="/"
-            className="flex flex-col items-start gap-2"
-          >
+      <Sidebar>
+        <Sidebar.Header className={cn(isCollapsed && "justify-center")}>
+          <Link href="/" className="flex min-w-0 flex-col items-start gap-1 no-underline">
             <SidebarLogo collapsed={isCollapsed} />
             {!isCollapsed && (
-              <span className="text-2xl text-foreground font-serif italic">
+              <span className="font-serif text-xl italic text-kumo-default">
                 CodelessShipMore
               </span>
             )}
           </Link>
-
-        </SidebarHeader>
-        <SidebarContent>
-          <SidebarGroup>
-            <SidebarGroupLabel className="text-button">
-              Developer tools
-            </SidebarGroupLabel>
-            <SidebarGroupContent>
-              <SidebarMenu>
-                {navigation.map((item) => (
-                  <SidebarMenuItem key={item.name}>
-                    <SidebarMenuButton
-                      asChild
-                      isActive={pathname === item.href}
-                      className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                    >
-                      <Link href={item.href}>
-                        <item.icon className="h-4 w-4" />
-                        <span>{item.name}</span>
-                      </Link>
-                    </SidebarMenuButton>
-                  </SidebarMenuItem>
-                ))}
-              </SidebarMenu>
-            </SidebarGroupContent>
-          </SidebarGroup>
-          {!isLoading && isAuthenticated && (
-            <SidebarGroup>
-              <SidebarGroupLabel className="text-button">
-                Pro features
-              </SidebarGroupLabel>
-              <SidebarGroupContent>
-                <SidebarMenu>
-                  {protectedNavigation.map((item) => (
-                    <SidebarMenuItem key={item.name}>
-                      <SidebarMenuButton
-                        asChild
-                        isActive={pathname === item.href}
-                        className="data-active:bg-sidebar-primary/10 data-active:text-primary data-active:font-medium hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                      >
-                        <Link href={item.href}>
-                          <item.icon className="h-4 w-4" />
-                          <span>
-                            {item.name}
-                          </span>
-                        </Link>
-                      </SidebarMenuButton>
-                    </SidebarMenuItem>
-                  ))}
-                </SidebarMenu>
-              </SidebarGroupContent>
-            </SidebarGroup>
-          )}
-        </SidebarContent>
-        <SidebarFooter>
-          <div className="flex items-center justify-between">
-            {!isLoading &&
-              (isAuthenticated ? (
-                <button
-                  onClick={logout}
-                  className="flex min-h-6 items-center gap-2 rounded-md px-2 py-1 text-button cursor-pointer hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        </Sidebar.Header>
+        <Sidebar.Content>
+          <Sidebar.Group>
+            <Sidebar.GroupLabel>Developer tools</Sidebar.GroupLabel>
+            <Sidebar.Menu>
+              {navigation.map((item) => (
+                <Sidebar.MenuButton
+                  key={item.name}
+                  href={item.href}
+                  icon={item.icon}
+                  active={pathname === item.href}
+                  tooltip={item.name}
                 >
-                  <IconLogout className="h-4 w-4" />
-                  <span className="group-data-[collapsible=icon]:hidden">
-                    Logout
-                  </span>
-                </button>
-              ) : (
-                <button
-                  onClick={() => setLoginOpen(true)}
-                  className="flex min-h-6 items-center gap-2 rounded-md px-2 py-1 text-button cursor-pointer hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  <IconLogin className="h-4 w-4" />
-                  <span className="group-data-[collapsible=icon]:hidden">
-                    Login
-                  </span>
-                </button>
+                  {item.name}
+                </Sidebar.MenuButton>
               ))}
-            <ThemeToggle />
-          </div>
-        </SidebarFooter>
+            </Sidebar.Menu>
+          </Sidebar.Group>
+          {!isLoading && isAuthenticated && (
+            <Sidebar.Group>
+              <Sidebar.GroupLabel>Pro features</Sidebar.GroupLabel>
+              <Sidebar.Menu>
+                {protectedNavigation.map((item) => (
+                  <Sidebar.MenuButton
+                    key={item.name}
+                    href={item.href}
+                    icon={item.icon}
+                    active={pathname === item.href}
+                    tooltip={item.name}
+                  >
+                    {item.name}
+                  </Sidebar.MenuButton>
+                ))}
+              </Sidebar.Menu>
+            </Sidebar.Group>
+          )}
+        </Sidebar.Content>
+        <Sidebar.Footer className="justify-between gap-2">
+          {!isLoading &&
+            (isAuthenticated ? (
+              <button
+                onClick={logout}
+                className="flex min-h-7 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-kumo-default hover:bg-kumo-tint focus-visible:outline-2 focus-visible:outline-kumo-focus"
+              >
+                <HugeiconsIcon icon={LogoutIcon} className="size-4" />
+                <span className="group-data-[state=collapsed]/sidebar:hidden">Logout</span>
+              </button>
+            ) : (
+              <button
+                onClick={() => setLoginOpen(true)}
+                className="flex min-h-7 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-kumo-default hover:bg-kumo-tint focus-visible:outline-2 focus-visible:outline-kumo-focus"
+              >
+                <HugeiconsIcon icon={LoginIcon} className="size-4" />
+                <span className="group-data-[state=collapsed]/sidebar:hidden">Login</span>
+              </button>
+            ))}
+          <ThemeToggle />
+        </Sidebar.Footer>
       </Sidebar>
       <SidebarInsetContent>{children}</SidebarInsetContent>
     </>
@@ -240,19 +197,19 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
   const { title, description } = usePageHeader();
 
   return (
-    <SidebarInset>
-      <header className="flex min-h-20 shrink-0 items-center gap-4 border-b border-border px-6">
-        <SidebarTrigger className="-ml-1" />
+    <div className="flex min-w-0 flex-1 flex-col">
+      <header className="flex min-h-20 shrink-0 items-center gap-4 border-b border-kumo-line bg-kumo-base px-6">
+        <Sidebar.Trigger className="-ml-1" />
         {title && (
-          <div className="flex-1">
-            <h1 className="text-display-sub text-foreground">{title}</h1>
+          <div className="min-w-0 flex-1">
+            <h1 className="truncate text-lg font-semibold text-kumo-default">{title}</h1>
             {description && (
-              <p className="mt-1 text-body text-muted-foreground">{description}</p>
+              <p className="mt-1 truncate text-sm text-kumo-subtle">{description}</p>
             )}
           </div>
         )}
       </header>
-      <div className="flex flex-1 flex-col p-6">{children}</div>
-    </SidebarInset>
+      <main className="flex flex-1 flex-col">{children}</main>
+    </div>
   );
 }

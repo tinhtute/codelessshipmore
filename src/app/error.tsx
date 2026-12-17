@@ -2,8 +2,8 @@
 
 import { useEffect } from "react"
 import Link from "next/link"
-import { IconAlertTriangle } from "@tabler/icons-react"
-import { Button } from "@/components/ui/button"
+import { IconAlertTriangle } from "@/components/ui/icons"
+import { Button, LinkButton } from "@/components/ui/button"
 
 export default function Error({
   error,
@@ -25,9 +25,7 @@ export default function Error({
       </p>
       <div className="flex flex-wrap items-center justify-center gap-3">
         <Button onClick={() => reset()}>Try again</Button>
-        <Button variant="outline" asChild>
-          <Link href="/">Go home</Link>
-        </Button>
+        <LinkButton href="/" variant="outline">Go home</LinkButton>
       </div>
     </div>
   )

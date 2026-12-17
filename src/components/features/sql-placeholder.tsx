@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
 import { useClipboard } from "@/hooks/use-clipboard"
 import { extractBindings, replaceQueryParams, splitSQLAndLog } from "@/lib/sql-utils"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 import { TextareaWithActions } from "./textarea-with-actions"
 
 const defaultSqlQuery = `SELECT * FROM crash_scene_investigations WHERE accident_document_code = ? AND weather_condition_code = ? AND end_date_time >= ? AND end_date_time <= ?;`
@@ -65,7 +65,7 @@ export function SqlPlaceholder() {
     <div className="flex flex-col h-full max-h-screen gap-4">
       {/* Action Buttons */}
       <div className="flex flex-wrap gap-2">
-        <Button variant="default" onClick={handlePasteFromClipboard}>
+        <Button variant="primary" onClick={handlePasteFromClipboard}>
           Paste then fill SQL
         </Button>
         <Button variant="outline" onClick={fillQuery}>

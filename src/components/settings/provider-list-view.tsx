@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 import { Button } from "@/components/ui/button"
 import { Card } from "@/components/ui/card"
 import {
@@ -23,16 +23,10 @@ import {
   IconKey,
   IconServer,
   IconSettings
-} from "@tabler/icons-react"
+} from "@/components/ui/icons"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue
-} from "@/components/ui/select"
+import { Select } from "@/components/ui/select"
 import { ApiKeyInput } from "./api-key-input"
 import { useAISettings, type ExtendedProviderId } from "@/contexts/ai-settings-context"
 import { testConnection, type TestResult } from "@/lib/ai/test-connection"
@@ -373,18 +367,16 @@ export function ProviderListView({ providerIds }: ProviderListViewProps) {
                     <div className="flex gap-2 mt-1">
                       <Select
                         value={config?.model || provider?.defaultModel || ''}
-                        onValueChange={(model) => updateProvider(providerId, { model })}
+                        onValueChange={(model) => updateProvider(providerId, { model: model ? String(model) : undefined })}
+                        placeholder="Select model"
+                        className="flex-1"
+                        aria-label="Model"
                       >
-                        <SelectTrigger id={`model-${providerId}`} className="flex-1">
-                          <SelectValue placeholder="Select model" />
-                        </SelectTrigger>
-                        <SelectContent>
-                          {(models.length > 0 ? models : (provider?.models || [])).map((model) => (
-                            <SelectItem key={model} value={model}>
-                              {model}
-                            </SelectItem>
-                          ))}
-                        </SelectContent>
+                        {(models.length > 0 ? models : (provider?.models || [])).map((model) => (
+                          <Select.Option key={model} value={model}>
+                            {model}
+                          </Select.Option>
+                        ))}
                       </Select>
                       {provider && !provider.fixedBaseUrl && (
                         <Button

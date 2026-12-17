@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { Google_Sans_Code, Inter, Lora } from "next/font/google";
+import { Familjen_Grotesk, Google_Sans_Code, Literata } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { AuthProvider } from "@/contexts/auth-context";
 import { AISettingsProvider } from "@/contexts/ai-settings-context";
 import { AppSidebar } from "@/components/layout/sidebar";
 import { Toaster } from "@/components/ui/toaster";
+import { LinkProvider } from "@/lib/link-provider";
+import { AppLink } from "@/lib/next-link";
 import { cn } from "@/lib/utils";
 
 export const metadata: Metadata = {
@@ -14,21 +16,24 @@ export const metadata: Metadata = {
     "A collection of developer utilities for JSON, SQL, Protobuf, and Properties conversion",
 };
 
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-kumo-sans",
+const fontSans = Familjen_Grotesk({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-sans",
+  display: "swap",
 });
 
-const googleSansCode = Google_Sans_Code({
-  subsets: ["latin"],
-  variable: "--font-kumo-mono",
-  weight: ["400", "500", "600"],
+const fontMono = Google_Sans_Code({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-mono",
+  display: "swap",
+  adjustFontFallback: false,
+  fallback: ["ui-monospace", "monospace"],
 });
 
-const lora = Lora({
-  subsets: ["latin"],
-  variable: "--font-brand",
-  weight: ["400", "500", "600", "700"],
+const fontSerif = Literata({
+  subsets: ["latin", "vietnamese"],
+  variable: "--font-serif",
+  display: "swap",
 });
 
 export default function RootLayout({
@@ -37,28 +42,29 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={cn(
-        inter.variable,
-        googleSansCode.variable,
-        lora.variable,
-        "font-sans",
-      )}
-      suppressHydrationWarning
-    >
-      <body className="antialiased" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning>
+      <body
+        className={cn(
+          fontSans.variable,
+          fontMono.variable,
+          fontSerif.variable,
+          "min-h-dvh bg-kumo-canvas font-sans text-kumo-default antialiased",
+        )}
+        suppressHydrationWarning
+      >
         <ThemeProvider
           attribute="class"
           defaultTheme="light"
           enableSystem={false}
           disableTransitionOnChange
         >
-          <AuthProvider>
-            <AISettingsProvider>
-              <AppSidebar>{children}</AppSidebar>
-            </AISettingsProvider>
-          </AuthProvider>
+          <LinkProvider component={AppLink}>
+            <AuthProvider>
+              <AISettingsProvider>
+                <AppSidebar>{children}</AppSidebar>
+              </AISettingsProvider>
+            </AuthProvider>
+          </LinkProvider>
           <Toaster />
         </ThemeProvider>
       </body>

@@ -1,10 +1,10 @@
 "use client"
 
 import { useState } from "react"
-import { IconCheck, IconCopy, IconSettings, IconSparkles } from "@tabler/icons-react"
-import { toast } from "sonner"
+import { IconCheck, IconCopy, IconSettings, IconSparkles } from "@/components/ui/icons"
+import { toast } from "@/components/ui/toaster"
 
-import { useAISettings, type ExtendedProviderId } from "@/contexts/ai-settings-context"
+import { useAISettings } from "@/contexts/ai-settings-context"
 import { useAI } from "@/hooks/use-ai"
 import { useClipboard } from "@/hooks/use-clipboard"
 import type { ProviderId } from "@/lib/ai/providers"
@@ -18,11 +18,10 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/components/ui/field"
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
+import { Select } from "@/components/ui/select"
 import { Textarea } from "@/components/ui/textarea"
 import { Label } from "@/components/ui/label"
-import { Toggle } from "@/components/ui/toggle"
-import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+import { Switch } from "@/components/ui/switch"
 
 interface PromptEnhancerProps {
   className?: string
@@ -140,19 +139,19 @@ Return ONLY the enhanced prompt, nothing else.`
 
             <Field>
               <FieldLabel>Target use case</FieldLabel>
-              <ToggleGroup
-                type="single"
-                value={target}
-                onValueChange={(value) => value && handleTargetChange(value)}
-                variant="outline"
-                className="flex-wrap"
-              >
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Target use case">
                 {targets.map((option) => (
-                  <ToggleGroupItem key={option} value={option} aria-label={option}>
+                  <Button
+                    key={option}
+                    size="sm"
+                    variant={target === option ? "primary" : "outline"}
+                    aria-pressed={target === option}
+                    onClick={() => handleTargetChange(option)}
+                  >
                     {option}
-                  </ToggleGroupItem>
+                  </Button>
                 ))}
-              </ToggleGroup>
+              </div>
             </Field>
 
             <FieldGroup className="grid gap-4 md:grid-cols-2">
@@ -160,22 +159,18 @@ Return ONLY the enhanced prompt, nothing else.`
                 <FieldLabel htmlFor="ai-provider">AI provider</FieldLabel>
                 <Select
                   value={activeProviderId || ""}
-                  onValueChange={(value: ExtendedProviderId) => setProviderId(value as ProviderId)}
+                  onValueChange={(value) => value && setProviderId(String(value) as ProviderId)}
+                  placeholder="Select AI provider"
+                  className="w-full"
+                  aria-label="AI provider"
                 >
-                  <SelectTrigger id="ai-provider" className="w-full">
-                    <SelectValue placeholder="Select AI provider" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {Object.entries(settings.providers)
-                        .filter(([, config]) => config?.enabled)
-                        .map(([id]) => (
-                          <SelectItem key={id} value={id}>
-                            {getProviderDisplayName(id)}
-                          </SelectItem>
-                        ))}
-                    </SelectGroup>
-                  </SelectContent>
+                  {Object.entries(settings.providers)
+                    .filter(([, config]) => config?.enabled)
+                    .map(([id]) => (
+                      <Select.Option key={id} value={id}>
+                        {getProviderDisplayName(id)}
+                      </Select.Option>
+                    ))}
                 </Select>
                 {settings.enabledProviders.length === 0 && (
                   <FieldDescription className="flex items-start gap-1.5">
@@ -189,72 +184,78 @@ Return ONLY the enhanced prompt, nothing else.`
 
               <Field>
                 <FieldLabel htmlFor="ai-model">Model</FieldLabel>
-                <Select value={activeProviderConfig?.model || ""} disabled>
-                  <SelectTrigger id="ai-model" className="w-full">
-                    <SelectValue placeholder="Select provider first" />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {activeProviderConfig?.model && (
-                        <SelectItem value={activeProviderConfig.model}>
-                          {activeProviderConfig.model}
-                        </SelectItem>
-                      )}
-                    </SelectGroup>
-                  </SelectContent>
+                <Select
+                  value={activeProviderConfig?.model || ""}
+                  disabled
+                  placeholder="Select provider first"
+                  className="w-full"
+                  aria-label="AI model"
+                >
+                  {activeProviderConfig?.model && (
+                    <Select.Option value={activeProviderConfig.model}>
+                      {activeProviderConfig.model}
+                    </Select.Option>
+                  )}
                 </Select>
               </Field>
             </FieldGroup>
 
             <Field>
               <FieldLabel>Output format</FieldLabel>
-              <ToggleGroup
-                type="single"
-                value={outputFormat}
-                onValueChange={(value) => value && setOutputFormat(value)}
-                variant="outline"
-                className="flex-wrap"
-              >
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Output format">
                 {outputFormats.map((option) => (
-                  <ToggleGroupItem key={option} value={option} aria-label={option}>
+                  <Button
+                    key={option}
+                    size="sm"
+                    variant={outputFormat === option ? "primary" : "outline"}
+                    aria-pressed={outputFormat === option}
+                    onClick={() => setOutputFormat(option)}
+                  >
                     {option}
-                  </ToggleGroupItem>
+                  </Button>
                 ))}
-              </ToggleGroup>
+              </div>
             </Field>
 
             <Field>
               <FieldLabel>Enhancement principles</FieldLabel>
-              <ToggleGroup
-                type="multiple"
-                value={principles}
-                onValueChange={setPrinciples}
-                variant="outline"
-                className="flex-wrap"
-              >
-                {availablePrinciples.map((option) => (
-                  <ToggleGroupItem key={option} value={option} aria-label={option}>
-                    {option}
-                  </ToggleGroupItem>
-                ))}
-              </ToggleGroup>
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Enhancement principles">
+                {availablePrinciples.map((option) => {
+                  const selected = principles.includes(option)
+                  return (
+                    <Button
+                      key={option}
+                      size="sm"
+                      variant={selected ? "primary" : "outline"}
+                      aria-pressed={selected}
+                      onClick={() =>
+                        setPrinciples(selected
+                          ? principles.filter((principle) => principle !== option)
+                          : [...principles, option])
+                      }
+                    >
+                      {option}
+                    </Button>
+                  )
+                })}
+              </div>
             </Field>
 
             <Field>
               <FieldLabel>Tone</FieldLabel>
-              <ToggleGroup
-                type="single"
-                value={tone}
-                onValueChange={(value) => value && setTone(value)}
-                variant="outline"
-                className="flex-wrap"
-              >
+              <div className="flex flex-wrap gap-2" role="group" aria-label="Tone">
                 {tones.map((option) => (
-                  <ToggleGroupItem key={option} value={option} aria-label={option}>
+                  <Button
+                    key={option}
+                    size="sm"
+                    variant={tone === option ? "primary" : "outline"}
+                    aria-pressed={tone === option}
+                    onClick={() => setTone(option)}
+                  >
                     {option}
-                  </ToggleGroupItem>
+                  </Button>
                 ))}
-              </ToggleGroup>
+              </div>
             </Field>
           </FieldGroup>
 
@@ -297,16 +298,12 @@ Return ONLY the enhanced prompt, nothing else.`
             <FieldGroup className="gap-3">
               <Field orientation="horizontal" className="items-center justify-between rounded-md border border-border bg-muted/30 p-3">
                 <Label htmlFor="show-explanation-toggle">Show explanation of changes</Label>
-                <Toggle
+                <Switch
                   id="show-explanation-toggle"
                   aria-label="Show explanation of changes"
-                  aria-pressed={showExplanation}
-                  variant="outline"
-                  pressed={showExplanation}
-                  onPressedChange={setShowExplanation}
-                >
-                  {showExplanation ? "On" : "Off"}
-                </Toggle>
+                  checked={showExplanation}
+                  onCheckedChange={setShowExplanation}
+                />
               </Field>
 
               {showExplanation && (

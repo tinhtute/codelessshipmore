@@ -1,12 +1,16 @@
 "use client"
 
-import * as React from "react"
-import { IconMoon, IconSun } from "@tabler/icons-react"
+import { useEffect, useState } from "react"
+import { MoonIcon, SunIcon } from "@hugeicons/core-free-icons"
+import { HugeiconsIcon } from "@hugeicons/react"
 import { useTheme } from "next-themes"
 import { Button } from "@/components/ui/button"
 
 export function ThemeToggle() {
   const { theme, setTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => setMounted(true), [])
 
   const toggleTheme = () => {
     setTheme(theme === "dark" ? "light" : "dark")
@@ -14,15 +18,13 @@ export function ThemeToggle() {
 
   return (
     <Button
-      className="cursor-pointer"
       variant="outline"
-      size="icon"
+      shape="square"
       onClick={toggleTheme}
       title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+      aria-label="Toggle theme"
     >
-      <IconSun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-transform dark:-rotate-90 dark:scale-0" />
-      <IconMoon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-transform dark:rotate-0 dark:scale-100" />
-      <span className="sr-only">Toggle theme</span>
+      <HugeiconsIcon icon={mounted && theme === "dark" ? MoonIcon : SunIcon} className="size-4" />
     </Button>
   )
 }

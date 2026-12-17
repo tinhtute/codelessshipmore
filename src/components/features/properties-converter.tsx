@@ -1,15 +1,15 @@
 "use client"
 
 import { useState } from "react"
-import { IconCloud, IconCopy, IconDownload, IconFileText, IconTrash } from "@tabler/icons-react"
-import { toast } from "sonner"
+import { IconCloud, IconCopy, IconDownload, IconFileText, IconTrash } from "@/components/ui/icons"
+import { toast } from "@/components/ui/toaster"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
-import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
+import { Tabs as KumoTabs } from "@/components/ui/tabs"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { useAsyncOperation } from "@/hooks/use-async-operation"
 import { useClipboard } from "@/hooks/use-clipboard"
@@ -237,7 +237,7 @@ export function PropertiesConverter() {
                 Convert the current YAML input into Kubernetes environment variable entries.
               </p>
             </div>
-            <Button variant="default" onClick={handleK8sConversion}>
+            <Button variant="primary" onClick={handleK8sConversion}>
               <IconCloud data-icon="inline-start" />
               Convert to K8s
             </Button>

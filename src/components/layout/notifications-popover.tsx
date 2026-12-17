@@ -1,15 +1,8 @@
 "use client";
 
 import { Button } from "@/components/ui/button";
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu";
-import { IconBell } from "@tabler/icons-react";
+import { DropdownMenu } from "@/components/ui/dropdown-menu";
+import { IconBell } from "@/components/ui/icons";
 
 export type Notification = {
   id: string;
@@ -46,19 +39,19 @@ export function NotificationsPopover({
 }) {
   return (
     <DropdownMenu>
-      <DropdownMenuTrigger asChild>
+      <DropdownMenu.Trigger>
         <Button
           variant="ghost"
-          size="icon"
+          size="sm" shape="square"
           className="rounded-full"
           aria-label="Open notifications"
         >
           <IconBell className="size-5" />
         </Button>
-      </DropdownMenuTrigger>
-      <DropdownMenuContent side="right" className="w-80 my-6">
-        <DropdownMenuLabel>Notifications</DropdownMenuLabel>
-        <DropdownMenuSeparator />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Content side="right" className="w-80 my-6">
+        <DropdownMenu.Label>Notifications</DropdownMenu.Label>
+        <DropdownMenu.Separator />
         {notifications.length === 0 ? (
           <div className="flex flex-col items-center gap-1 px-2 py-6 text-center">
             <span className="text-sm font-medium">You&apos;re all caught up</span>
@@ -69,7 +62,7 @@ export function NotificationsPopover({
         ) : (
           <>
             {notifications.map(({ id, fallback, text, time }) => (
-              <DropdownMenuItem key={id} className="flex items-start gap-3">
+              <DropdownMenu.Item key={id} className="flex items-start gap-3">
                 <div className="flex size-8 shrink-0 items-center justify-center rounded-full bg-muted text-xs font-medium">
                   {fallback}
                 </div>
@@ -77,15 +70,15 @@ export function NotificationsPopover({
                   <span className="text-sm font-medium">{text}</span>
                   <span className="text-xs text-muted-foreground">{time}</span>
                 </div>
-              </DropdownMenuItem>
+              </DropdownMenu.Item>
             ))}
-            <DropdownMenuSeparator />
-            <DropdownMenuItem className="justify-center text-sm text-muted-foreground hover:text-primary">
+            <DropdownMenu.Separator />
+            <DropdownMenu.Item className="justify-center text-sm text-muted-foreground hover:text-primary">
               View all notifications
-            </DropdownMenuItem>
+            </DropdownMenu.Item>
           </>
         )}
-      </DropdownMenuContent>
+      </DropdownMenu.Content>
     </DropdownMenu>
   );
 }

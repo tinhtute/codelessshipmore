@@ -1,12 +1,7 @@
 @import "tailwindcss";
 @import "tw-animate-css";
-@import "shadcn/tailwind.css";
-@import "@cloudflare/kumo/styles/tailwind";
 
-/* Scan the Kumo package dist so its class names generate utilities in this build. */
-@source "../../node_modules/@cloudflare/kumo/dist";
-
-/* Kumo's theme defines text-sm as 13px; keep the repository's 14px default. */
+/* Kumo's theme defines text-sm as 13px; keep this repository's 14px default. */
 @theme {
   --text-sm: 0.875rem;
   --text-sm--line-height: calc(1.25 / 0.875);
@@ -14,7 +9,6 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Kumo semantic foundation: neutral surfaces, restrained elevation, and 14px UI text. */
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -48,226 +42,414 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-
-  --font-sans: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-display: var(--font-kumo-sans), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-kumo-mono), ui-monospace, monospace;
-  --font-serif: var(--font-brand), ui-serif, Georgia, serif;
-
-  --color-ink: var(--kumo-text);
-  --color-canvas: var(--kumo-canvas);
-  --color-on-primary: var(--primary-foreground);
-  --color-hairline: var(--kumo-line);
-  --color-hairline-strong: var(--kumo-line-strong);
-  --color-surface-card: var(--kumo-surface);
-  --color-surface-strong: var(--kumo-surface-muted);
-  --color-muted-fg: var(--kumo-text-muted);
-
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
-  --radius-2xl: 16px;
-  --radius-3xl: 20px;
-  --radius-pill: 9999px;
-
-  --shadow-2xs: var(--kumo-shadow-2xs);
-  --shadow-xs: var(--kumo-shadow-xs);
-  --shadow-sm: var(--kumo-shadow-sm);
-  --shadow: var(--kumo-shadow);
-  --shadow-md: var(--kumo-shadow-md);
-  --shadow-lg: var(--kumo-shadow-lg);
-  --shadow-xl: var(--kumo-shadow-xl);
-  --shadow-2xl: var(--kumo-shadow-2xl);
+  --color-kumo-canvas: var(--kumo-canvas);
+  --color-kumo-elevated: var(--kumo-elevated);
+  --color-kumo-recessed: var(--kumo-recessed);
+  --color-kumo-base: var(--kumo-base);
+  --color-kumo-tint: var(--kumo-tint);
+  --color-kumo-contrast: var(--kumo-contrast);
+  --color-kumo-overlay: var(--kumo-overlay);
+  --color-kumo-control: var(--kumo-control);
+  --color-kumo-interact: var(--kumo-interact);
+  --color-kumo-fill: var(--kumo-fill);
+  --color-kumo-fill-hover: var(--kumo-fill-hover);
+  --color-kumo-brand: var(--kumo-brand);
+  --color-kumo-brand-hover: var(--kumo-brand-hover);
+  --color-kumo-line: var(--kumo-line);
+  --color-kumo-hairline: var(--kumo-hairline);
+  --color-kumo-focus: var(--kumo-focus);
+  --color-kumo-shadow-edge: var(--kumo-shadow-edge);
+  --color-kumo-shadow-drop: var(--kumo-shadow-drop);
+  --color-kumo-arrow-edge: var(--kumo-arrow-edge);
+  --color-kumo-arrow-stroke: var(--kumo-arrow-stroke);
+  --color-kumo-info-tint: var(--kumo-info-tint);
+  --color-kumo-info: var(--kumo-info);
+  --color-kumo-warning-tint: var(--kumo-warning-tint);
+  --color-kumo-warning: var(--kumo-warning);
+  --color-kumo-danger-tint: var(--kumo-danger-tint);
+  --color-kumo-danger: var(--kumo-danger);
+  --color-kumo-success-tint: var(--kumo-success-tint);
+  --color-kumo-success: var(--kumo-success);
+  --color-kumo-banner-info: var(--kumo-banner-info);
+  --color-kumo-banner-warning: var(--kumo-banner-warning);
+  --color-kumo-badge-secondary: var(--kumo-badge-secondary);
+  --color-kumo-badge-red: var(--kumo-badge-red);
+  --color-kumo-badge-green: var(--kumo-badge-green);
+  --color-kumo-badge-orange: var(--kumo-badge-orange);
+  --color-kumo-badge-purple: var(--kumo-badge-purple);
+  --color-kumo-badge-teal: var(--kumo-badge-teal);
+  --color-kumo-badge-blue: var(--kumo-badge-blue);
+  --color-kumo-badge-neutral: var(--kumo-badge-neutral);
+  --color-kumo-badge-inverted: var(--kumo-badge-inverted);
+  --color-kumo-link: var(--kumo-link);
+  --color-kumo-badge-teal-subtle: var(--kumo-badge-teal-subtle);
+  --color-kumo-badge-neutral-subtle: var(--kumo-badge-neutral-subtle);
+  --text-color-kumo-default: var(--text-color-kumo-default);
+  --text-color-kumo-inverse: var(--text-color-kumo-inverse);
+  --text-color-kumo-strong: var(--text-color-kumo-strong);
+  --text-color-kumo-subtle: var(--text-color-kumo-subtle);
+  --text-color-kumo-tertiary: var(--text-color-kumo-tertiary);
+  --text-color-kumo-inactive: var(--text-color-kumo-inactive);
+  --text-color-kumo-placeholder: var(--text-color-kumo-placeholder);
+  --text-color-kumo-brand: var(--text-color-kumo-brand);
+  --text-color-kumo-link: var(--text-color-kumo-link);
+  --text-color-kumo-info: var(--text-color-kumo-info);
+  --text-color-kumo-success: var(--text-color-kumo-success);
+  --text-color-kumo-danger: var(--text-color-kumo-danger);
+  --text-color-kumo-warning: var(--text-color-kumo-warning);
+  --text-color-kumo-badge-orange-subtle: var(--text-color-kumo-badge-orange-subtle);
+  --text-color-kumo-badge-teal-subtle: var(--text-color-kumo-badge-teal-subtle);
+  --text-color-kumo-badge-neutral-subtle: var(--text-color-kumo-badge-neutral-subtle);
+  --text-color-kumo-badge-inverted: var(--text-color-kumo-badge-inverted);
+  --color-kumo-default: var(--text-color-kumo-default);
+  --color-kumo-inverse: var(--text-color-kumo-inverse);
+  --color-kumo-strong: var(--text-color-kumo-strong);
+  --color-kumo-subtle: var(--text-color-kumo-subtle);
+  --color-kumo-tertiary: var(--text-color-kumo-tertiary);
+  --color-kumo-inactive: var(--text-color-kumo-inactive);
+  --color-kumo-placeholder: var(--text-color-kumo-placeholder);
+  --color-kumo-badge-orange-subtle: var(--text-color-kumo-badge-orange-subtle);
+  --animate-refresh: refresh 0.5s ease-in-out infinite;
+  --radius-xs: calc(var(--radius) * 1);
+  --radius-sm: calc(var(--radius) * 1);
+  --radius-md: calc(var(--radius) * 1);
+  --radius-lg: calc(var(--radius) * 1);
+  --radius-xl: calc(var(--radius) * 1.2);
+  --radius-2xl: calc(var(--radius) * 1.2);
+  --radius-3xl: calc(var(--radius) * 1.2);
+  --radius-4xl: calc(var(--radius) * 1.2);
+  --radius: var(--radius);
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
+  --font-heading: var(--font-serif);
+  --spacing: 0.25rem;
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1rem;
+  --shadow-sm: 0 1px 2px 0 oklch(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1);
+  --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1);
+  --duration-fast: 100ms;
+  --transition-duration-fast: 100ms;
+  --duration-base: 200ms;
+  --transition-duration-base: 200ms;
+  --duration-slow: 400ms;
+  --transition-duration-slow: 400ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-emphasized: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
 :root {
-  --kumo-canvas: #f7f8fa;
-  --kumo-surface: #ffffff;
-  --kumo-surface-muted: #f1f3f5;
-  --kumo-text: #1f2329;
-  --kumo-text-muted: #5b616b;
-  --kumo-line: #d7dce2;
-  --kumo-line-strong: #aeb7c2;
-  --kumo-primary: #124b68;
-  --kumo-primary-hover: #0e3d56;
-  --kumo-focus: #124b68;
-  --kumo-success: #137333;
-  --kumo-warning: #8a5a00;
-  --kumo-danger: #c92a2a;
-  --kumo-info: #0051c3;
-
-  --background: var(--kumo-canvas);
-  --foreground: var(--kumo-text);
-  --card: var(--kumo-surface);
-  --card-foreground: var(--kumo-text);
-  --popover: var(--kumo-surface);
-  --popover-foreground: var(--kumo-text);
-  --primary: var(--kumo-primary);
-  --primary-foreground: #ffffff;
-  --secondary: var(--kumo-surface-muted);
-  --secondary-foreground: var(--kumo-text);
-  --muted: var(--kumo-surface-muted);
-  --muted-foreground: var(--kumo-text-muted);
-  --accent: color-mix(in srgb, var(--kumo-primary) 8%, var(--kumo-canvas));
-  --accent-foreground: var(--kumo-text);
-  --destructive: var(--kumo-danger);
-  --destructive-foreground: #ffffff;
-  --border: var(--kumo-line);
-  --input: var(--kumo-line);
-  --ring: var(--kumo-focus);
-  --chart-1: var(--kumo-primary);
-  --chart-2: var(--kumo-success);
-  --chart-3: var(--kumo-warning);
-  --chart-4: #6e56cf;
-  --chart-5: var(--kumo-danger);
-
-  --radius: 8px;
-  --sidebar: var(--kumo-surface);
-  --sidebar-foreground: var(--kumo-text);
-  --sidebar-primary: var(--kumo-primary);
-  --sidebar-primary-foreground: #ffffff;
-  --sidebar-accent: var(--kumo-surface-muted);
-  --sidebar-accent-foreground: var(--kumo-text);
-  --sidebar-border: var(--kumo-line);
-  --sidebar-ring: var(--kumo-focus);
-
-  --bg-primary: var(--kumo-canvas);
-  --bg-secondary: var(--kumo-surface-muted);
-  --bg-muted: var(--kumo-surface-muted);
-  --bg-elevated: var(--kumo-surface);
-  --bg-overlay: color-mix(in srgb, var(--kumo-canvas) 76%, transparent);
-  --accent-start: var(--kumo-primary);
-  --accent-mid: color-mix(in srgb, var(--kumo-primary) 70%, white);
-  --accent-end: color-mix(in srgb, var(--kumo-primary) 20%, white);
-  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-  --accent-color: var(--kumo-primary);
-  --accent-hover: var(--kumo-primary-hover);
-  --accent-muted: var(--accent);
-  --text-strong: var(--kumo-text);
-  --text-primary: var(--kumo-text);
-  --text-secondary: var(--kumo-text-muted);
-  --text-muted: color-mix(in srgb, var(--kumo-text-muted) 70%, var(--kumo-canvas));
-  --text-inverse: #ffffff;
-  --border-color: var(--kumo-line);
-  --border-muted: color-mix(in srgb, var(--kumo-line) 65%, var(--kumo-canvas));
-  --success: var(--kumo-success);
-  --success-muted: color-mix(in srgb, var(--kumo-success) 12%, var(--kumo-canvas));
-  --error: var(--kumo-danger);
-  --error-muted: color-mix(in srgb, var(--kumo-danger) 12%, var(--kumo-canvas));
-  --warning: var(--kumo-warning);
-  --warning-muted: color-mix(in srgb, var(--kumo-warning) 12%, var(--kumo-canvas));
-  --info: var(--kumo-info);
-  --info-muted: color-mix(in srgb, var(--kumo-info) 12%, var(--kumo-canvas));
-  --danger: var(--kumo-danger);
-
-  --kumo-shadow-2xs: 0 1px 2px rgb(31 35 41 / 0.04);
-  --kumo-shadow-xs: 0 1px 3px rgb(31 35 41 / 0.06);
-  --kumo-shadow-sm: 0 2px 6px rgb(31 35 41 / 0.08);
-  --kumo-shadow: 0 4px 12px rgb(31 35 41 / 0.1);
-  --kumo-shadow-md: 0 6px 16px rgb(31 35 41 / 0.12);
-  --kumo-shadow-lg: 0 12px 28px rgb(31 35 41 / 0.14);
-  --kumo-shadow-xl: 0 20px 44px rgb(31 35 41 / 0.16);
-  --kumo-shadow-2xl: 0 28px 64px rgb(31 35 41 / 0.2);
-  --shadow-focus: 0 0 0 2px var(--ring), 0 0 0 4px color-mix(in srgb, var(--ring) 30%, transparent);
-
-  /* @cloudflare/kumo theme mapping to repository tokens (flips automatically via .dark). */
-  --color-kumo-brand: var(--kumo-primary);
-  --color-kumo-brand-hover: var(--kumo-primary-hover);
-  --color-kumo-focus: var(--kumo-focus);
-  --color-kumo-canvas: var(--kumo-canvas);
-  --color-kumo-base: var(--kumo-surface);
-  --color-kumo-elevated: var(--kumo-surface);
-  --color-kumo-recessed: var(--kumo-surface-muted);
-  --color-kumo-tint: var(--kumo-surface-muted);
-  --color-kumo-hairline: var(--kumo-line);
-  --color-kumo-line: var(--kumo-line-strong);
-  --text-color-kumo-default: var(--kumo-text);
-  --text-color-kumo-subtle: var(--kumo-text-muted);
-  --text-color-kumo-strong: var(--kumo-text);
-  --text-color-kumo-brand: var(--kumo-primary);
+  --background: #fff;
+  --foreground: oklch(20.5% 0 0);
+  --card: #fff;
+  --card-foreground: oklch(20.5% 0 0);
+  --popover: oklch(98% 0 0);
+  --popover-foreground: oklch(20.5% 0 0);
+  --primary: #124b68;
+  --primary-foreground: #fff;
+  --secondary: oklch(97% 0 0);
+  --secondary-foreground: oklch(20.5% 0 0);
+  --muted: oklch(97% 0 0);
+  --muted-foreground: oklch(48% 0 0);
+  --accent: oklch(96.5% 0 0);
+  --accent-foreground: oklch(20.5% 0 0);
+  --destructive: oklch(63.7% 0.237 25.331);
+  --destructive-foreground: #fff;
+  --border: oklch(14.5% 0 0 / 0.1);
+  --input: oklch(14.5% 0 0 / 0.1);
+  --ring: #124b68;
+  --chart-1: #4290f0;
+  --chart-2: #f5b647;
+  --chart-3: #e8649d;
+  --chart-4: #8d58ee;
+  --chart-5: #50c3b6;
+  --sidebar: oklch(98.75% 0 0);
+  --sidebar-foreground: oklch(20.5% 0 0);
+  --sidebar-primary: #124b68;
+  --sidebar-primary-foreground: #fff;
+  --sidebar-accent: oklch(97% 0 0);
+  --sidebar-accent-foreground: oklch(20.5% 0 0);
+  --sidebar-border: oklch(93.5% 0 0);
+  --sidebar-ring: #124b68;
+  --kumo-canvas: oklch(98.75% 0 0);
+  --kumo-elevated: oklch(98% 0 0);
+  --kumo-recessed: oklch(96.5% 0 0);
+  --kumo-base: var(--background);
+  --kumo-tint: var(--muted);
+  --kumo-contrast: oklch(12% 0 0);
+  --kumo-overlay: oklch(98.75% 0 0);
+  --kumo-control: #fff;
+  --kumo-interact: oklch(87% 0 0);
+  --kumo-fill: oklch(92.2% 0 0);
+  --kumo-fill-hover: oklch(96.5% 0 0);
+  --kumo-brand: var(--primary);
+  --kumo-brand-hover: oklch(33% 0.065 236);
+  --kumo-line: var(--border);
+  --kumo-hairline: oklch(93.5% 0 0);
+  --kumo-focus: oklch(15% 0 0);
+  --kumo-shadow-edge: oklch(0% 0 0 / 0.12);
+  --kumo-shadow-drop: oklch(0% 0 0 / 0.08);
+  --kumo-arrow-edge: oklch(14.5% 0 0 / 0.1);
+  --kumo-arrow-stroke: transparent;
+  --kumo-info-tint: oklch(93.2% 0.032 255.6 / 0.45);
+  --kumo-info: oklch(62.3% 0.214 259.815);
+  --kumo-warning-tint: oklch(93.1% 0.107 94.6 / 0.2);
+  --kumo-warning: oklch(73.9% 0.177 58.2);
+  --kumo-danger-tint: oklch(93.6% 0.032 17.7 / 0.42);
+  --kumo-danger: var(--destructive);
+  --kumo-success-tint: oklch(96.2% 0.043 156.7 / 0.57);
+  --kumo-success: oklch(59.6% 0.145 163.225);
+  --kumo-banner-info: oklch(93.2% 0.032 255.585 / 0.7);
+  --kumo-banner-warning: oklch(97.3% 0.071 103.193);
+  --kumo-badge-secondary: oklch(96.5% 0 0);
+  --kumo-badge-red: oklch(57.7% 0.245 27.325);
+  --kumo-badge-green: oklch(59.6% 0.145 163.225);
+  --kumo-badge-orange: oklch(81.5% 0.197 76);
+  --kumo-badge-purple: oklch(55.8% 0.288 302.321);
+  --kumo-badge-teal: oklch(54.9% 0.096 184.565);
+  --kumo-badge-blue: oklch(54.6% 0.245 262.881);
+  --kumo-badge-neutral: oklch(55.6% 0 0);
+  --kumo-badge-inverted: oklch(14.5% 0 0);
+  --kumo-link: var(--text-color-kumo-link);
+  --kumo-badge-teal-subtle: var(--text-color-kumo-badge-teal-subtle);
+  --kumo-badge-neutral-subtle: var(--text-color-kumo-badge-neutral-subtle);
+  --text-color-kumo-default: var(--foreground);
+  --text-color-kumo-inverse: oklch(97% 0 0);
+  --text-color-kumo-strong: oklch(14.5% 0 0);
+  --text-color-kumo-subtle: var(--muted-foreground);
+  --text-color-kumo-tertiary: oklch(55.8% 0 0);
+  --text-color-kumo-inactive: oklch(87% 0 0);
+  --text-color-kumo-placeholder: #767676;
+  --text-color-kumo-brand: #f6821f;
+  --text-color-kumo-link: var(--primary);
+  --text-color-kumo-info: oklch(42.4% 0.199 265.638);
+  --text-color-kumo-success: oklch(43.2% 0.095 166.913);
+  --text-color-kumo-danger: oklch(50.5% 0.213 27.518);
+  --text-color-kumo-warning: oklch(59.7% 0.144 57.5);
+  --text-color-kumo-badge-orange-subtle: oklch(47% 0.157 37.304);
+  --text-color-kumo-badge-teal-subtle: oklch(43.7% 0.078 188.216);
+  --text-color-kumo-badge-neutral-subtle: oklch(26.9% 0 0);
+  --text-color-kumo-badge-inverted: #fff;
+  --radius: 0.3125rem;
+  --font-sans: 'Familjen Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: 'Google Sans Code', ui-monospace, monospace;
+  --font-serif: Literata, ui-serif, Georgia, serif;
+  --font-heading: var(--font-serif);
 }
 
 .dark {
-  --kumo-canvas: #111418;
-  --kumo-surface: #1a2027;
-  --kumo-surface-muted: #232b34;
-  --kumo-text: #f5f7fa;
-  --kumo-text-muted: #b8c0cc;
-  --kumo-line: #3b4652;
-  --kumo-line-strong: #637181;
-  --kumo-primary: #4a9ab8;
-  --kumo-primary-hover: #6bb0c9;
-  --kumo-focus: #4a9ab8;
-  --kumo-success: #6fd08c;
-  --kumo-warning: #f0b44d;
-  --kumo-danger: #ff7b72;
-  --kumo-info: #8bc2ff;
-
-  --background: var(--kumo-canvas);
-  --foreground: var(--kumo-text);
-  --card: var(--kumo-surface);
-  --card-foreground: var(--kumo-text);
-  --popover: var(--kumo-surface);
-  --popover-foreground: var(--kumo-text);
-  --primary: var(--kumo-primary);
-  --primary-foreground: #111418;
-  --secondary: var(--kumo-surface-muted);
-  --secondary-foreground: var(--kumo-text);
-  --muted: var(--kumo-surface-muted);
-  --muted-foreground: var(--kumo-text-muted);
-  --accent: color-mix(in srgb, var(--kumo-primary) 16%, var(--kumo-canvas));
-  --accent-foreground: var(--kumo-text);
-  --destructive: var(--kumo-danger);
-  --destructive-foreground: #111418;
-  --border: var(--kumo-line);
-  --input: var(--kumo-line);
-  --ring: var(--kumo-focus);
-  --chart-1: var(--kumo-primary);
-  --chart-2: var(--kumo-success);
-  --chart-3: var(--kumo-warning);
-  --chart-4: #b49cff;
-  --chart-5: var(--kumo-danger);
-
-  --sidebar: var(--kumo-surface);
-  --sidebar-foreground: var(--kumo-text);
-  --sidebar-primary: var(--kumo-primary);
-  --sidebar-primary-foreground: #111418;
-  --sidebar-accent: var(--kumo-surface-muted);
-  --sidebar-accent-foreground: var(--kumo-text);
-  --sidebar-border: var(--kumo-line);
-  --sidebar-ring: var(--kumo-focus);
-
-  --bg-primary: var(--kumo-canvas);
-  --bg-secondary: var(--kumo-surface-muted);
-  --bg-muted: var(--kumo-surface-muted);
-  --bg-elevated: var(--kumo-surface);
-  --bg-overlay: color-mix(in srgb, var(--kumo-canvas) 76%, transparent);
-  --accent-start: var(--kumo-primary);
-  --accent-mid: color-mix(in srgb, var(--kumo-primary) 70%, white);
-  --accent-end: color-mix(in srgb, var(--kumo-primary) 20%, var(--kumo-canvas));
-  --accent-gradient: linear-gradient(135deg, var(--accent-start), var(--accent-mid), var(--accent-end));
-  --accent-color: var(--kumo-primary);
-  --accent-hover: var(--kumo-primary-hover);
-  --accent-muted: var(--accent);
-  --text-strong: var(--kumo-text);
-  --text-primary: var(--kumo-text);
-  --text-secondary: var(--kumo-text-muted);
-  --text-muted: color-mix(in srgb, var(--kumo-text-muted) 64%, var(--kumo-canvas));
-  --text-inverse: #111418;
-  --border-color: var(--kumo-line);
-  --border-muted: color-mix(in srgb, var(--kumo-line) 65%, var(--kumo-canvas));
-  --success: var(--kumo-success);
-  --success-muted: color-mix(in srgb, var(--kumo-success) 18%, var(--kumo-canvas));
-  --error: var(--kumo-danger);
-  --error-muted: color-mix(in srgb, var(--kumo-danger) 18%, var(--kumo-canvas));
-  --warning: var(--kumo-warning);
-  --warning-muted: color-mix(in srgb, var(--kumo-warning) 18%, var(--kumo-canvas));
-  --info: var(--kumo-info);
-  --info-muted: color-mix(in srgb, var(--kumo-info) 18%, var(--kumo-canvas));
-  --danger: var(--kumo-danger);
+  --background: oklch(17% 0 0);
+  --foreground: oklch(97% 0 0);
+  --card: oklch(20% 0 0);
+  --card-foreground: oklch(97% 0 0);
+  --popover: oklch(12% 0 0);
+  --popover-foreground: oklch(97% 0 0);
+  --primary: oklch(72% 0.08 235);
+  --primary-foreground: oklch(14.5% 0 0);
+  --secondary: oklch(26.9% 0 0);
+  --secondary-foreground: oklch(97% 0 0);
+  --muted: oklch(26.9% 0 0);
+  --muted-foreground: oklch(78% 0 0);
+  --accent: oklch(26.9% 0 0);
+  --accent-foreground: oklch(97% 0 0);
+  --destructive: oklch(57.7% 0.245 27.325);
+  --destructive-foreground: #fff;
+  --border: oklch(32% 0 0);
+  --input: oklch(32% 0 0);
+  --ring: oklch(72% 0.08 235);
+  --chart-1: #4290f0;
+  --chart-2: #eeb720;
+  --chart-3: #e8649d;
+  --chart-4: #8d58ee;
+  --chart-5: #50c3b6;
+  --sidebar: oklch(17% 0 0);
+  --sidebar-foreground: oklch(97% 0 0);
+  --sidebar-primary: oklch(72% 0.08 235);
+  --sidebar-primary-foreground: oklch(14.5% 0 0);
+  --sidebar-accent: oklch(26.9% 0 0);
+  --sidebar-accent-foreground: oklch(97% 0 0);
+  --sidebar-border: oklch(26.9% 0 0);
+  --sidebar-ring: oklch(72% 0.08 235);
+  --kumo-canvas: var(--background);
+  --kumo-elevated: oklch(20% 0 0);
+  --kumo-recessed: oklch(15% 0 0);
+  --kumo-base: var(--background);
+  --kumo-tint: var(--muted);
+  --kumo-contrast: oklch(98.5% 0 0);
+  --kumo-overlay: oklch(26.9% 0 0);
+  --kumo-control: oklch(20.5% 0 0);
+  --kumo-interact: oklch(37.1% 0 0);
+  --kumo-fill: oklch(26.9% 0 0);
+  --kumo-fill-hover: oklch(26.9% 0 0);
+  --kumo-brand: var(--primary);
+  --kumo-brand-hover: oklch(78% 0.07 235);
+  --kumo-line: var(--border);
+  --kumo-hairline: oklch(26.9% 0 0);
+  --kumo-focus: oklch(93.5% 0 0);
+  --kumo-shadow-edge: oklch(100% 0 0 / 0.1);
+  --kumo-shadow-drop: oklch(0% 0 0 / 0.3);
+  --kumo-arrow-edge: transparent;
+  --kumo-arrow-stroke: oklch(32% 0 0);
+  --kumo-info-tint: oklch(38% 0.145 265.5 / 0.22);
+  --kumo-info: oklch(62.3% 0.214 259.815);
+  --kumo-warning-tint: oklch(35.3% 0.079 65 / 0.37);
+  --kumo-warning: oklch(64.5% 0.168 50);
+  --kumo-danger-tint: oklch(42.9% 0.176 28.7 / 0.17);
+  --kumo-danger: var(--destructive);
+  --kumo-success-tint: oklch(39.3% 0.096 152.3 / 0.2);
+  --kumo-success: oklch(76.5% 0.177 163.223);
+  --kumo-banner-info: oklch(37.9% 0.146 265.522 / 0.5);
+  --kumo-banner-warning: oklch(55.4% 0.135 66.442 / 0.5);
+  --kumo-badge-secondary: oklch(26.9% 0 0);
+  --kumo-badge-red: oklch(50.5% 0.213 27.518);
+  --kumo-badge-green: oklch(50.8% 0.118 165.612);
+  --kumo-badge-orange: oklch(81.5% 0.197 76);
+  --kumo-badge-purple: oklch(49.6% 0.265 301.924);
+  --kumo-badge-teal: oklch(51.1% 0.096 186.391);
+  --kumo-badge-blue: oklch(48.8% 0.243 264.376);
+  --kumo-badge-neutral: oklch(43.9% 0 0);
+  --kumo-badge-inverted: #fff;
+  --kumo-link: var(--text-color-kumo-link);
+  --kumo-badge-teal-subtle: var(--text-color-kumo-badge-teal-subtle);
+  --kumo-badge-neutral-subtle: var(--text-color-kumo-badge-neutral-subtle);
+  --text-color-kumo-default: var(--foreground);
+  --text-color-kumo-inverse: oklch(20.5% 0 0);
+  --text-color-kumo-strong: oklch(98.5% 0 0);
+  --text-color-kumo-subtle: var(--muted-foreground);
+  --text-color-kumo-tertiary: oklch(65% 0 0);
+  --text-color-kumo-inactive: oklch(43.9% 0 0);
+  --text-color-kumo-placeholder: #808080;
+  --text-color-kumo-brand: #f6821f;
+  --text-color-kumo-link: var(--primary);
+  --text-color-kumo-info: oklch(70.7% 0.165 254.624);
+  --text-color-kumo-success: oklch(90.5% 0.093 164.15);
+  --text-color-kumo-danger: oklch(70.4% 0.191 22.216);
+  --text-color-kumo-warning: oklch(75% 0.183 55.934);
+  --text-color-kumo-badge-orange-subtle: oklch(90.1% 0.076 70.697);
+  --text-color-kumo-badge-teal-subtle: oklch(91% 0.096 180.426);
+  --text-color-kumo-badge-neutral-subtle: oklch(92.2% 0 0);
+  --text-color-kumo-badge-inverted: #000;
 }
+
+@keyframes refresh {
+  to {
+    transform: rotate(360deg) scale(0.9);
+  }
+}
+@keyframes shimmer {
+  0% {
+    transform: translate(-100%);
+  }
+  to {
+    transform: translate(100%);
+  }
+}
+@keyframes toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.02);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+@keyframes clipboard-toast-bump {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.04);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+.animate-toast-bump {
+  transform-origin: 50%;
+  animation: 0.4s cubic-bezier(0.25, 1, 0.5, 1) toast-bump;
+}
+.animate-clipboard-toast-bump {
+  transform-origin: 50%;
+  animation: 0.35s cubic-bezier(0.25, 1, 0.5, 1) clipboard-toast-bump;
+}
+.kumo-chart-shimmer {
+  transform-box: fill-box;
+  animation: 1.8s ease-in-out infinite shimmer;
+}
+.kumo-input-placeholder::placeholder {
+  color: var(--text-color-kumo-placeholder);
+}
+.dark .kumo-tooltip-popup,
+.dark .kumo-popover-popup {
+  outline-offset: -1px;
+}
+.kumo-tabs-list {
+  overscroll-behavior-x: contain;
+}
+@supports (animation-timeline: scroll()) {
+  .kumo-tabs-list {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .kumo-tabs-list::-webkit-scrollbar {
+    display: none;
+  }
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.skeleton-line {
+  height: 0.5rem;
+  width: var(--skeleton-width);
+  background-color: #f3f4f6;
+  border-radius: var(--radius);
+  position: relative;
+  overflow: hidden;
+}
+.skeleton-line::after {
+  animation: shimmer var(--shimmer-duration, 1.5s) var(--shimmer-delay, 0s) infinite ease-in-out;
+  content: '';
+  background: linear-gradient(90deg, #0000 0%, #00000014 50%, #0000 100%);
+  position: absolute;
+  inset: 0;
+}
+.dark .skeleton-line {
+  background-color: #ffffff0f;
+}
+.dark .skeleton-line::after {
+  background: linear-gradient(90deg, #fff0 0%, #ffffff0d 50%, #fff0 100%);
+}
+.link-external-icon {
+  stroke-width: 1.75px;
+}
+.dark .link-external-icon {
+  stroke-width: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .kumo-chart-shimmer {
+    animation: none;
+    transform: none;
+  }
+  .animate-clipboard-toast-bump {
+    animation: none;
+  }
+  .animate-toast-bump {
+    animation: none;
+  }
+  .skeleton-line::after {
+    animation: none;
+  }
+}
+
 
 @layer base {
   * {
@@ -276,11 +458,15 @@
 
   html {
     @apply font-sans;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
   }
 
   body {
     @apply bg-background text-foreground;
-    color: var(--kumo-text);
     font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
     font-size: 14px;
     font-weight: 400;
@@ -293,8 +479,8 @@
   h4,
   h5,
   h6 {
-    color: var(--kumo-text);
-    font-family: var(--font-display);
+    color: var(--text-color-kumo-default);
+    font-family: var(--font-heading);
     font-weight: 600;
     line-height: 1.35;
   }
@@ -317,13 +503,6 @@
     font-size: 16px;
   }
 
-  p {
-    color: inherit;
-    font-size: inherit;
-    font-weight: inherit;
-    line-height: inherit;
-  }
-
   code,
   pre,
   .font-mono {
@@ -333,99 +512,65 @@
     line-height: 1.5;
   }
 
-  small {
-    font-size: 14px;
-    font-weight: 400;
-  }
-
   .token.comment,
   .token.prolog,
   .token.doctype,
   .token.cdata {
-    color: var(--text-muted);
+    color: var(--text-color-kumo-inactive);
   }
 
   .token.keyword,
   .token.atrule,
   .token.attr-name,
   .token.tag,
-  .token.builtin {
-    color: var(--text-primary);
+  .token.builtin,
+  .token.function,
+  .token.property,
+  .token.class-name {
+    color: var(--text-color-kumo-default);
   }
 
   .token.string,
   .token.attr-value,
   .token.char,
-  .token.regex {
-    color: var(--text-secondary);
+  .token.regex,
+  .token.punctuation,
+  .token.operator {
+    color: var(--text-color-kumo-subtle);
   }
 
   .token.number,
   .token.boolean,
   .token.constant,
   .token.symbol {
-    color: var(--accent-color);
+    color: var(--primary);
   }
-
-  .token.function,
-  .token.property,
-  .token.class-name {
-    color: var(--text-primary);
-  }
-
-  .token.punctuation,
-  .token.operator {
-    color: var(--text-secondary);
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-:root {
-  --ease-workbench: cubic-bezier(0.23, 1, 0.32, 1);
-  --duration-press: 120ms;
-  --duration-popover: 160ms;
-  --duration-modal: 240ms;
-}
-
-button:active:not(:disabled) {
-  transform: scale(0.97);
-  transition: transform var(--duration-press) var(--ease-workbench), opacity var(--duration-press) var(--ease-workbench);
 }
 
 @layer utilities {
   .text-display-hero {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-size: 24px;
     font-weight: 600;
     line-height: 1.35;
   }
 
   .text-display-section {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-size: 20px;
     font-weight: 600;
     line-height: 1.35;
   }
 
   .text-display-sub {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-size: 18px;
     font-weight: 600;
     line-height: 1.4;
   }
 
   .text-card-title {
-    font-family: var(--font-display);
+    font-family: var(--font-heading);
     font-size: 16px;
     font-weight: 600;
     line-height: 1.35;
@@ -438,7 +583,8 @@ button:active:not(:disabled) {
     line-height: 1.5;
   }
 
-  .text-body {
+  .text-body,
+  .text-caption {
     font-weight: 400;
   }
 
@@ -446,13 +592,9 @@ button:active:not(:disabled) {
     font-weight: 500;
   }
 
-  .text-caption {
-    font-weight: 400;
-  }
-
   .code-pane,
   .code-pane-editable {
-    background-color: var(--bg-secondary);
+    background-color: var(--kumo-recessed);
     color: var(--foreground);
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 14px;

@@ -1,6 +1,6 @@
 import Link from "next/link"
-import { IconMapPinOff } from "@tabler/icons-react"
-import { Button } from "@/components/ui/button"
+import { IconMapPinOff } from "@/components/ui/icons"
+import { LinkButton } from "@/components/ui/button"
 
 export default function NotFound() {
   return (
@@ -10,9 +10,7 @@ export default function NotFound() {
       <p className="text-body text-muted-foreground">
         The page you&apos;re looking for doesn&apos;t exist or may have moved.
       </p>
-      <Button asChild>
-        <Link href="/">Go home</Link>
-      </Button>
+      <LinkButton href="/" variant="primary">Go home</LinkButton>
     </div>
   )
 }

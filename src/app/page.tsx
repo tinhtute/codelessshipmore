@@ -11,10 +11,10 @@ import {
   IconBrandGithub,
   IconSparkles,
   IconTerminal2,
-} from "@tabler/icons-react";
+} from "@/components/ui/icons";
 
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { LinkButton } from "@/components/ui/button";
 import {
   Card,
   CardContent,
@@ -100,7 +100,7 @@ export default function HomePage() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-20 px-4 py-12 sm:px-6 lg:px-8">
       <section className="grid items-center gap-10 lg:grid-cols-[1fr_0.9fr]">
         <div>
-          <Badge variant="default" className="mb-6">
+          <Badge variant="primary" className="mb-6">
             Developer utilities
           </Badge>
           <h1 className="max-w-3xl text-display-hero">CodelessShipMore</h1>
@@ -110,14 +110,10 @@ export default function HomePage() {
             prompt work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
-            <Button variant="default" asChild>
-              <Link href="/json-viewer">
-                Get Started <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
-              </Link>
-            </Button>
-            <Button variant="outline" asChild>
-              <Link href="/settings">Configure AI</Link>
-            </Button>
+            <LinkButton href="/json-viewer" variant="primary">
+              Get Started <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
+            </LinkButton>
+            <LinkButton href="/settings" variant="outline">Configure AI</LinkButton>
           </div>
         </div>
 
@@ -164,15 +160,13 @@ shipMore(tools, { storage: "local" })`}</code>
               <CardDescription>{feature.description}</CardDescription>
             </CardHeader>
             <CardContent>
-              <Button
+              <LinkButton
+                href={feature.href}
                 variant="outline"
-                asChild
                 className="w-full justify-between"
               >
-                <Link href={feature.href}>
-                  Open tool <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
-                </Link>
-              </Button>
+                Open tool <IconArrowRight data-icon="inline-end" className="ml-2 h-4 w-4" />
+              </LinkButton>
             </CardContent>
           </Card>
         ))}

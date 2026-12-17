@@ -2,9 +2,9 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { IconBraces, IconDatabase, IconFileCode, IconAdjustments } from "@tabler/icons-react"
+import { IconBraces, IconDatabase, IconFileCode, IconAdjustments } from "@/components/ui/icons"
 import { ThemeToggle } from "@/components/theme-toggle"
-import { Button } from "@/components/ui/button"
+import { LinkButton } from "@/components/ui/button"
 import { cn } from "@/lib/utils"
 
 const navigation = [
@@ -27,20 +27,15 @@ export function Navigation() {
           {navigation.map((item) => {
             const isActive = pathname === item.href
             return (
-              <Button
+              <LinkButton
                 key={item.name}
-                asChild
-                variant={isActive ? "default" : "ghost"}
-                className={cn(
-                  "flex items-center space-x-2",
-                  isActive && "bg-primary text-primary-foreground"
-                )}
+                href={item.href}
+                variant={isActive ? "primary" : "ghost"}
+                className="flex items-center space-x-2"
               >
-                <Link href={item.href}>
-                  <item.icon className="h-4 w-4" />
-                  <span>{item.name}</span>
-                </Link>
-              </Button>
+                <item.icon className="h-4 w-4" />
+                <span>{item.name}</span>
+              </LinkButton>
             )
           })}
         </div>

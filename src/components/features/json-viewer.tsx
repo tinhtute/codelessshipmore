@@ -10,16 +10,16 @@ import {
   IconFolder,
   IconSparkles,
   IconTrash,
-} from "@tabler/icons-react"
-import { toast } from "sonner"
+} from "@/components/ui/icons"
+import { toast } from "@/components/ui/toaster"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/components/ui/field"
-import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
-import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
+import { Select } from "@/components/ui/select"
+import { Tabs as KumoTabs } from "@/components/ui/tabs"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { useClipboard } from "@/hooks/use-clipboard"
 import { getJsonExampleContent, JSON_EXAMPLES } from "@/lib/tool-ui-config"
@@ -185,7 +185,7 @@ export function JsonViewer() {
                 </CardTitle>
                 <CardDescription>Paste JSON, load an example, then format or inspect it as a tree.</CardDescription>
               </div>
-              <Badge variant={isValidJson ? "default" : "destructive"}>
+              <Badge variant={isValidJson ? "success" : "destructive"}>
                 {isValidJson ? "Valid" : "Invalid"}
               </Badge>
             </div>
@@ -194,19 +194,18 @@ export function JsonViewer() {
             <FieldGroup>
               <Field>
                 <FieldLabel htmlFor="json-example">Example</FieldLabel>
-                <Select value={selectedExample} onValueChange={handleLoadExample}>
-                  <SelectTrigger id="json-example" className="w-full">
-                    <SelectValue placeholder="Load example..." />
-                  </SelectTrigger>
-                  <SelectContent>
-                    <SelectGroup>
-                      {JSON_EXAMPLES.map((example) => (
-                        <SelectItem key={example.label} value={example.label}>
-                          {example.label}
-                        </SelectItem>
-                      ))}
-                    </SelectGroup>
-                  </SelectContent>
+                <Select
+                  value={selectedExample}
+                  onValueChange={(value) => handleLoadExample(String(value ?? ""))}
+                  placeholder="Load example..."
+                  className="w-full"
+                  aria-label="Load JSON example"
+                >
+                  {JSON_EXAMPLES.map((example) => (
+                    <Select.Option key={example.label} value={example.label}>
+                      {example.label}
+                    </Select.Option>
+                  ))}
                 </Select>
               </Field>
             </FieldGroup>
@@ -223,7 +222,7 @@ export function JsonViewer() {
             <p className="text-body text-muted-foreground">Tip: Press {formatShortcut} + F to format.</p>
 
             <div className="flex flex-wrap gap-2">
-              <Button variant="default" onClick={processJson} disabled={!input.trim() || isProcessing}>
+              <Button variant="primary" onClick={processJson} disabled={!input.trim() || isProcessing}>
                 <IconSparkles data-icon="inline-start" className={isProcessing ? "animate-spin" : undefined} />
                 {isProcessing ? "Processing..." : "Process JSON"}
               </Button>
