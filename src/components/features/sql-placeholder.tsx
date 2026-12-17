@@ -78,7 +78,7 @@ export function SqlPlaceholder() {
         {/* Left column - SQL input (2/3) + SQL parameters (1/3) */}
         <div className="flex flex-col gap-4 min-h-0">
           {/* SQL input - 2/3 height */}
-          <Card className="flex-[2] flex flex-col overflow-hidden">
+          <Card className="flex-[2] min-h-72 flex flex-col overflow-hidden">
             <CardHeader>
               <CardTitle className="text-base">SQL input</CardTitle>
             </CardHeader>
@@ -94,7 +94,7 @@ export function SqlPlaceholder() {
           </Card>
 
           {/* SQL parameters - 1/3 height */}
-          <Card className="flex-1 flex flex-col overflow-hidden">
+          <Card className="flex-1 min-h-56 flex flex-col overflow-hidden">
             <CardHeader>
               <CardTitle className="text-base">SQL parameters</CardTitle>
             </CardHeader>
@@ -111,7 +111,7 @@ export function SqlPlaceholder() {
         </div>
 
         {/* Right Column - Result (100% height) */}
-        <Card className="flex flex-col overflow-hidden">
+        <Card className="min-h-96 flex flex-col overflow-hidden">
           <CardHeader>
             <CardTitle className="text-base">Result</CardTitle>
           </CardHeader>
