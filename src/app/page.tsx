@@ -116,7 +116,7 @@ export default function HomePage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-border bg-muted p-6">
+        <div className="rounded-lg bg-card p-6 shadow-xs ring ring-kumo-line">
           <div className="mb-5 flex items-center gap-2 border-b border-border pb-4">
             <span className="size-2.5 rounded-full bg-foreground/20" />
             <span className="size-2.5 rounded-full bg-foreground/40" />
@@ -136,7 +136,7 @@ export default function HomePage() {
 
 shipMore(tools, { storage: "local" })`}</code>
           </pre>
-          <div className="mt-5 rounded-md border border-border bg-card p-4">
+          <div className="mt-5 rounded-md bg-kumo-recessed p-4 ring ring-kumo-line">
             <div className="text-button text-muted-foreground">
               output
             </div>
