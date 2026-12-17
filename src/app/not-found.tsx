@@ -1,4 +1,3 @@
-import Link from "next/link"
 import { IconMapPinOff } from "@/components/ui/icons"
 import { LinkButton } from "@/components/ui/button"
 

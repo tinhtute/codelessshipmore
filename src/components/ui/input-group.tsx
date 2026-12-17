@@ -548,13 +548,10 @@ const Addon = forwardRef<HTMLDivElement, InputGroupAddonProps>(
     // Inject size into direct icon children that don't already have one set.
     // Skips buttons (which have their own size handling) and non-element nodes.
     // Also tracks whether a Button is present so we can reduce outer padding.
-    let containsButton = false;
-    const sizedChildren = Children.map(children, (child) => {
-      if (!isValidElement(child)) return child;
-      if (child.type === Button) {
-        containsButton = true;
-        return child;
-      }
+    const childArray = Children.toArray(children);
+    const containsButton = childArray.some((child) => isValidElement(child) && child.type === Button);
+    const sizedChildren = childArray.map((child) => {
+      if (!isValidElement(child) || child.type === Button) return child;
       const props = child.props as { size?: unknown };
       if (props.size !== undefined) return child;
       return cloneElement(child as ReactElement<{ size?: number }>, {

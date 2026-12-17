@@ -1,6 +1,8 @@
+type JsonValue = string | number | boolean | null | JsonValue[] | { [key: string]: JsonValue }
+
 interface JsonNode {
   key: string
-  value: any
+  value: JsonValue
   type: "object" | "array" | "string" | "number" | "boolean" | "null"
   children?: JsonNode[]
   expanded?: boolean
@@ -36,7 +38,7 @@ export function jsonToTree(jsonString: string): JsonNode[] {
   }
 }
 
-function buildTreeNode(key: string, value: any, path: string, depth: number): JsonNode {
+function buildTreeNode(key: string, value: JsonValue, path: string, depth: number): JsonNode {
   let nodeType: "object" | "array" | "string" | "number" | "boolean" | "null"
   let children: JsonNode[] | undefined = undefined
 

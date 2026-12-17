@@ -160,22 +160,22 @@ const LinkBase = forwardRef<HTMLAnchorElement, LinkProps>(function Link(
 ) {
   const LinkComponent = useLinkComponent();
 
-  if (process.env.NODE_ENV !== 'production') {
-    // Dev-only deprecation warning; conditional is stable (NODE_ENV)
-    useEffect(() => {
-      if ('to' in props && props.to !== undefined) {
-        console.warn(
-          '[kumo] Link: The `to` prop is deprecated. Use `href` instead.\n\n' +
-            'If your app uses a client-side router, configure a LinkProvider that\n' +
-            "maps `href` to your router's navigation prop. See:\n" +
-            'https://kumo.cfops.it/utilities/link-provider\n\n' +
-            'Migration example:\n' +
-            '  Before: <Link to="/page">…</Link>\n' +
-            '  After:  <Link href="/page">…</Link>',
-        );
-      }
-    }, []); // one-time warning
-  }
+  // Dev-only deprecation warning. Kept unconditional so hook order stays stable.
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'production' && 'to' in props && props.to !== undefined) {
+      console.warn(
+        '[kumo] Link: The `to` prop is deprecated. Use `href` instead.\n\n' +
+          'If your app uses a client-side router, configure a LinkProvider that\n' +
+"maps `href` to your router's navigation prop. See:\n" +
+          'https://kumo.cfops.it/utilities/link-provider\n\n' +
+          'Migration example:\n' +
+          '  Before: <Link to="/page">…</Link>\n' +
+          '  After:  <Link href="/page">…</Link>',
+      );
+    }
+    // The warning is intentionally emitted only once per mounted link.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const defaultProps = {
     'data-kumo-component': 'Link',

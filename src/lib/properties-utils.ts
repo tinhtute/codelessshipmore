@@ -2,13 +2,19 @@ import yaml from "js-yaml"
 
 type ConversionMode = "yaml-to-env" | "spring-to-env" | "yaml-to-properties" | "properties-to-yaml" | "yaml-to-k8s-env"
 
-function flattenObject(obj: any, prefix = ""): Record<string, any> {
-  const flattened: Record<string, any> = {}
+type PropertyObject = Record<string, unknown>
+
+function isPropertyObject(value: unknown): value is PropertyObject {
+  return value !== null && typeof value === "object" && !Array.isArray(value)
+}
+
+function flattenObject(obj: PropertyObject, prefix = ""): Record<string, unknown> {
+  const flattened: Record<string, unknown> = {}
 
   for (const [key, value] of Object.entries(obj)) {
     const newKey = prefix ? `${prefix}.${key}` : key
 
-    if (value !== null && typeof value === "object" && !Array.isArray(value)) {
+    if (isPropertyObject(value)) {
       Object.assign(flattened, flattenObject(value, newKey))
     } else if (Array.isArray(value)) {
       flattened[newKey] = value.join(",")
@@ -20,8 +26,8 @@ function flattenObject(obj: any, prefix = ""): Record<string, any> {
   return flattened
 }
 
-function parsePropertiesFormat(input: string): Record<string, any> {
-  const result: Record<string, any> = {}
+function parsePropertiesFormat(input: string): PropertyObject {
+  const result: PropertyObject = {}
   const lines = input.split("\n")
 
   for (const line of lines) {
@@ -40,16 +46,16 @@ function parsePropertiesFormat(input: string): Record<string, any> {
   return result
 }
 
-function setNestedProperty(obj: any, path: string, value: string) {
+function setNestedProperty(obj: PropertyObject, path: string, value: string) {
   const keys = path.split(".")
   let current = obj
 
   for (let i = 0; i < keys.length - 1; i++) {
     const key = keys[i]
-    if (!(key in current) || typeof current[key] !== "object") {
+    if (!isPropertyObject(current[key])) {
       current[key] = {}
     }
-    current = current[key]
+    current = current[key] as PropertyObject
   }
 
   current[keys[keys.length - 1]] = value
@@ -61,14 +67,14 @@ function propertyKeyToEnvVar(key: string): string {
 
 export function convertYamlToEnv(input: string): string {
   try {
-    let parsed: any
+    let parsed: unknown
     try {
       parsed = yaml.load(input)
     } catch {
       parsed = parsePropertiesFormat(input)
     }
 
-    if (!parsed || typeof parsed !== "object") {
+    if (!isPropertyObject(parsed)) {
       throw new Error("Invalid input format - expected YAML or properties format")
     }
 
@@ -156,7 +162,7 @@ export function convertYamlToProperties(input: string): string {
   try {
     const parsed = yaml.load(input)
 
-    if (!parsed || typeof parsed !== "object") {
+    if (!isPropertyObject(parsed)) {
       throw new Error("Invalid YAML format")
     }
 
@@ -199,14 +205,14 @@ export function convertPropertiesToYaml(input: string): string {
 
 export function convertYamlToK8sEnv(input: string): string {
   try {
-    let parsed: any
+    let parsed: unknown
     try {
       parsed = yaml.load(input)
     } catch {
       parsed = parsePropertiesFormat(input)
     }
 
-    if (!parsed || typeof parsed !== "object") {
+    if (!isPropertyObject(parsed)) {
       throw new Error("Invalid input format - expected YAML or properties format")
     }
 

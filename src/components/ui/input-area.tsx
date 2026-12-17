@@ -39,11 +39,8 @@ function useTextareaAutoResize({
 }) {
   const textareaRef = useRef<HTMLTextAreaElement | null>(null);
   const enabledRef = useRef(enabled);
-  enabledRef.current = enabled;
   const minRowsRef = useRef(minRows);
-  minRowsRef.current = minRows;
   const maxRowsRef = useRef(maxRows);
-  maxRowsRef.current = maxRows;
 
   const resize = useCallback(() => {
     const textarea = textareaRef.current;
@@ -104,6 +101,9 @@ function useTextareaAutoResize({
   // Two extra synchronous layouts per render is cheap for a textarea and
   // immune to stale-dependency bugs.
   useIsomorphicLayoutEffect(() => {
+    enabledRef.current = enabled;
+    minRowsRef.current = minRows;
+    maxRowsRef.current = maxRows;
     if (enabled) resize();
   });
 

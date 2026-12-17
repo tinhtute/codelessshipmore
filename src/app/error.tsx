@@ -1,7 +1,6 @@
 "use client"
 
 import { useEffect } from "react"
-import Link from "next/link"
 import { IconAlertTriangle } from "@/components/ui/icons"
 import { Button, LinkButton } from "@/components/ui/button"
 

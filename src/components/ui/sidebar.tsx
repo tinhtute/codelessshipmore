@@ -421,6 +421,9 @@ function SidebarProvider({
 
   // Leaving the compact range drops the temporary expansion.
   useEffect(() => {
+    // Media-query compaction is external state; reset the temporary expansion
+    // when leaving that range.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     if (!isCompact) setCompactOpen(false);
   }, [isCompact]);
 
@@ -550,7 +553,32 @@ function SidebarProvider({
       registerItem,
       scrollToItem,
     }),
-    [state, open, openMobile, isMobile, isCompact, width, isResizing, isPeeking],
+    [
+      state,
+      open,
+      setOpen,
+      openMobile,
+      setOpenMobile,
+      isMobile,
+      toggleSidebar,
+      variant,
+      side,
+      collapsible,
+      width,
+      resizable,
+      minWidth,
+      maxWidth,
+      isResizing,
+      setWidth,
+      isPeeking,
+      peekable,
+      startPeek,
+      stopPeek,
+      contained,
+      animationDuration,
+      registerItem,
+      scrollToItem,
+    ],
   );
 
   return (
