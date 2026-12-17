@@ -62,7 +62,7 @@ export function SqlPlaceholder() {
   }
 
   return (
-    <div className="flex flex-col h-full max-h-screen gap-4">
+    <div className="flex flex-col gap-4 md:h-full md:max-h-screen">
       {/* Action Buttons */}
       <div className="flex flex-wrap gap-2">
         <Button variant="primary" onClick={handlePasteFromClipboard}>
@@ -74,7 +74,7 @@ export function SqlPlaceholder() {
       </div>
 
       {/* 2-Column Grid Layout */}
-      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 flex-1 min-h-0">
+      <div className="flex flex-col gap-4 md:grid md:grid-cols-2 md:flex-1 md:min-h-0">
         {/* Left column - SQL input (2/3) + SQL parameters (1/3) */}
         <div className="flex flex-col gap-4 min-h-0">
           {/* SQL input - 2/3 height */}
