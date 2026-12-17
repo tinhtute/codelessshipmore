@@ -145,7 +145,7 @@ export function dialogVariants({
 }: KumoDialogVariantsProps = {}) {
   return cn(
     // Base styles
-    'shadow-md ring ring-kumo-line fixed top-8 left-1/2 sm:top-16 w-full max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-hidden rounded-xl bg-kumo-base text-kumo-default duration-base ease-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
+    'shadow-md ring ring-kumo-line fixed top-8 left-1/2 sm:top-16 max-h-[calc(100dvh-4rem)] sm:max-h-[calc(100dvh-8rem)] w-full max-w-[calc(100vw-2rem)] -translate-x-1/2 overflow-y-auto rounded-xl bg-kumo-base text-kumo-default duration-base ease-standard data-ending-style:scale-95 data-ending-style:opacity-0 data-starting-style:scale-95 data-starting-style:opacity-0',
     // Apply size from KUMO_DIALOG_VARIANTS
     resolveVariant(KUMO_DIALOG_VARIANTS.size, size, KUMO_DIALOG_DEFAULT_VARIANTS.size).classes,
   );
