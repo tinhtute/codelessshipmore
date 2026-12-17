@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 import { Button } from "@/components/ui/button"
 import { ProviderListView } from "./provider-list-view"
 import { useAISettings, type ExtendedProviderId } from "@/contexts/ai-settings-context"
@@ -18,14 +18,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  Select,
-  SelectContent,
-  SelectGroup,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select"
+import { Select } from "@/components/ui/select"
 import {
   IconPlus,
   IconArrowLeft,
@@ -33,7 +26,7 @@ import {
   IconLoader2,
   IconServer,
   IconKey,
-} from "@tabler/icons-react"
+} from "@/components/ui/icons"
 
 interface ProfileConfigurationProps {
   profileId: string
@@ -325,25 +318,22 @@ export function ProfileConfiguration({ profileId, onBack }: ProfileConfiguration
                 <div className="space-y-4 py-4">
                   <div className="space-y-2">
                     <Label htmlFor="provider-select">Select provider *</Label>
-                    <Select value={selectedProviderId} onValueChange={(value: ProviderId) => {
-                      setSelectedProviderId(value)
-                      // Pre-fill with provider's default model when selection changes
-                      if (value) {
-                        setCustomDefaultModel(PROVIDERS[value].defaultModel)
-                      }
-                    }}>
-                      <SelectTrigger id="provider-select">
-                        <SelectValue placeholder="Choose a provider to add" />
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectGroup>
-                          {PROVIDER_LIST.filter(provider => !settings.providers[provider.id]).map((provider) => (
-                            <SelectItem key={provider.id} value={provider.id}>
-                              {provider.name}
-                            </SelectItem>
-                          ))}
-                        </SelectGroup>
-                      </SelectContent>
+                    <Select
+                      value={selectedProviderId}
+                      onValueChange={(value) => {
+                        if (!value) return
+                        const providerId = String(value) as ProviderId
+                        setSelectedProviderId(providerId)
+                        setCustomDefaultModel(PROVIDERS[providerId].defaultModel)
+                      }}
+                      placeholder="Choose a provider to add"
+                      aria-label="Select provider"
+                    >
+                      {PROVIDER_LIST.filter(provider => !settings.providers[provider.id]).map((provider) => (
+                        <Select.Option key={provider.id} value={provider.id}>
+                          {provider.name}
+                        </Select.Option>
+                      ))}
                     </Select>
                   </div>
                   {selectedProviderId && (

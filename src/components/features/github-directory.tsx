@@ -8,8 +8,8 @@ import {
   IconKey,
   IconPlayerStop,
   IconTrash,
-} from "@tabler/icons-react"
-import { toast } from "sonner"
+} from "@/components/ui/icons"
+import { toast } from "@/components/ui/toaster"
 
 import { ApiKeyInput } from "@/components/settings/api-key-input"
 import { Button } from "@/components/ui/button"
@@ -20,9 +20,8 @@ import {
 } from "@/components/ui/card"
 import { Field, FieldDescription, FieldGroup, FieldLabel } from "@/components/ui/field"
 import { Input } from "@/components/ui/input"
-import { ScrollArea } from "@/components/ui/scroll-area"
-import { Tabs as KumoTabs } from "@cloudflare/kumo/components/tabs"
-import { Tabs as TabsPrimitive } from "@cloudflare/kumo/primitives/tabs"
+import { Tabs as KumoTabs } from "@/components/ui/tabs"
+import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import {
   clearGithubToken,
   downloadGitHubDirectory,
@@ -368,7 +367,7 @@ export function GithubDirectory() {
                     </div>
                   </div>
                 )}
-                <ScrollArea className="h-56 rounded-sm border">
+                <div className="h-56 overflow-y-auto rounded-sm border">
                   <div className="space-y-1 p-3 font-mono">
                     {statusLines.length === 0 ? (
                       <p className="text-muted-foreground">
@@ -382,7 +381,7 @@ export function GithubDirectory() {
                       ))
                     )}
                   </div>
-                </ScrollArea>
+                </div>
               </div>
             </TabsPrimitive.Panel>
           </TabsPrimitive.Root>

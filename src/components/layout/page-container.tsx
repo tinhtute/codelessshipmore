@@ -2,6 +2,7 @@
 
 import { ReactNode, useEffect } from "react"
 import { usePageHeader } from "@/components/layout/page-header-context"
+import { PageContainer as DesignPageContainer } from "@/components/ui/page-container"
 
 interface PageContainerProps {
   title: string
@@ -17,8 +18,8 @@ export function PageContainer({ title, description, children }: PageContainerPro
   }, [title, description, setPageHeader])
 
   return (
-    <div className="flex flex-1 flex-col gap-6">
+    <DesignPageContainer className="flex-1">
       {children}
-    </div>
+    </DesignPageContainer>
   )
 }

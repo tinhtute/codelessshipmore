@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useRef, useCallback, type KeyboardEvent } from "react"
-import { IconLoader2 } from "@tabler/icons-react"
+import { IconLoader2 } from "@/components/ui/icons"
 import { useAuth } from "@/contexts/auth-context"
 import {
   Dialog,

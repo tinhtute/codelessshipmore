@@ -2,9 +2,9 @@
 
 import { Button } from "@/components/ui/button"
 import { Textarea } from "@/components/ui/textarea"
-import { IconCopy, IconClipboard } from "@tabler/icons-react"
+import { IconCopy, IconClipboard } from "@/components/ui/icons"
 import { useClipboard } from "@/hooks/use-clipboard"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 
 interface TextareaWithActionsProps {
     value: string

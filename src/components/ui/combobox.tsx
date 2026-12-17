@@ -1,298 +1,649 @@
-"use client"
+'use client';
 
-import * as React from "react"
-import { Combobox as ComboboxPrimitive } from "@base-ui/react"
-
-import { cn } from "@/lib/utils"
-import { Button } from "@/components/ui/button"
+/**
+ * Adapted from cloudflare/kumo (MIT), commit a5800aa3c484ebc58788dce6a0d5eabfd6c00dcf.
+ */
+import { Combobox as ComboboxBase } from '@base-ui/react/combobox';
+import { HugeiconsIcon } from '@hugeicons/react';
 import {
-  InputGroup,
-  InputGroupAddon,
-  InputGroupButton,
-  InputGroupInput,
-} from "@/components/ui/input-group"
-import { IconChevronDown, IconX, IconCheck } from "@tabler/icons-react"
+  ArrowDown01Icon as CaretDownIcon,
+  Tick02Icon as CheckIcon,
+  Cancel01Icon as XIcon,
+} from '@hugeicons/core-free-icons';
+import { Fragment, createContext, useContext, type PropsWithChildren, type ReactNode } from 'react';
+import { inputVariants, KUMO_INPUT_VARIANTS, type KumoInputSize } from '@/components/ui/input';
+import { cn } from '@/lib/utils';
+import { resolveVariant } from '@/lib/resolve-variant';
+import { Field, type FieldErrorMatch } from '@/components/ui/field';
+import { usePortalContainer, type PortalContainer } from '@/lib/portal-provider';
 
-const Combobox = ComboboxPrimitive.Root
+/** Combobox variant definitions. */
+export const KUMO_COMBOBOX_VARIANTS = {
+  size: KUMO_INPUT_VARIANTS.size,
+  inputSide: {
+    right: {
+      classes: '',
+      description: 'Input positioned inline to the right of chips',
+    },
+    top: {
+      classes: '',
+      description: 'Input positioned above chips',
+    },
+  },
+} as const;
 
-function ComboboxValue({ ...props }: ComboboxPrimitive.Value.Props) {
-  return <ComboboxPrimitive.Value data-slot="combobox-value" {...props} />
+export const KUMO_COMBOBOX_DEFAULT_VARIANTS = {
+  size: 'base',
+  inputSide: 'right',
+} as const;
+
+// Context to pass size and error state down to sub-components
+const ComboboxContext = createContext<{
+  size: KumoInputSize;
+  hasError: boolean;
+}>({ size: 'base', hasError: false });
+
+// Derived types from KUMO_COMBOBOX_VARIANTS
+export type KumoComboboxSize = keyof typeof KUMO_COMBOBOX_VARIANTS.size;
+export type KumoComboboxInputSide = keyof typeof KUMO_COMBOBOX_VARIANTS.inputSide;
+
+export interface KumoComboboxVariantsProps {
+  /**
+   * Size of the combobox trigger. Matches Input component sizes.
+   * - `"xs"` — Extra small for compact UIs (h-5 / 20px)
+   * - `"sm"` — Small for secondary fields (h-6.5 / 26px)
+   * - `"base"` — Default size (h-9 / 36px)
+   * - `"lg"` — Large for prominent fields (h-10 / 40px)
+   * @default "base"
+   */
+  size?: KumoComboboxSize;
+  /**
+   * Position of the text input relative to chips in multi-select mode.
+   * - `"right"` — Input inline to the right of chips
+   * - `"top"` — Input above chips
+   * @default "right"
+   */
+  inputSide?: KumoComboboxInputSide;
 }
 
-function ComboboxTrigger({
-  className,
+export function comboboxVariants({
+  inputSide = KUMO_COMBOBOX_DEFAULT_VARIANTS.inputSide,
+}: KumoComboboxVariantsProps = {}) {
+  return cn(
+    resolveVariant(
+      KUMO_COMBOBOX_VARIANTS.inputSide,
+      inputSide,
+      KUMO_COMBOBOX_DEFAULT_VARIANTS.inputSide,
+    ).classes,
+  );
+}
+
+// Legacy type alias for backwards compatibility
+export type ComboboxInputSide = KumoComboboxInputSide;
+export type ComboboxSize = KumoComboboxSize;
+
+export type ComboboxRootProps<
+  Value = unknown,
+  Multiple extends boolean | undefined = false,
+> = ComboboxBase.Root.Props<Value, Multiple>;
+
+/**
+ * Combobox component props (simplified for documentation; the actual Root is generic).
+ *
+ * Combobox provides an autocomplete/typeahead input with a filterable dropdown.
+ * Supports single-select, multi-select with chips, grouped items, and Field wrapper integration.
+ *
+ * @example
+ * ```tsx
+ * // Single-select with search input
+ * <Combobox value={value} onValueChange={setValue} items={options}>
+ *   <Combobox.TriggerInput placeholder="Search…" />
+ *   <Combobox.Content>
+ *     <Combobox.List>
+ *       {(item) => <Combobox.Item value={item}>{item.label}</Combobox.Item>}
+ *     </Combobox.List>
+ *     <Combobox.Empty>No results</Combobox.Empty>
+ *   </Combobox.Content>
+ * </Combobox>
+ *
+ * // Multi-select with chips
+ * <Combobox multiple items={options} label="Tags">
+ *   <Combobox.TriggerMultipleWithInput
+ *     placeholder="Add tag…"
+ *     renderItem={(item) => <Combobox.Chip value={item}>{item.label}</Combobox.Chip>}
+ *   />
+ *   <Combobox.Content>
+ *     <Combobox.List>
+ *       {(item) => <Combobox.Item value={item}>{item.label}</Combobox.Item>}
+ *     </Combobox.List>
+ *   </Combobox.Content>
+ * </Combobox>
+ * ```
+ */
+export interface ComboboxProps extends KumoComboboxVariantsProps {
+  /** Array of items to display in the dropdown */
+  items: unknown[];
+  /** Currently selected value(s) */
+  value?: unknown;
+  /** Callback when selection changes */
+  onValueChange?: (value: unknown) => void;
+  /** Enable multi-select mode */
+  multiple?: boolean;
+  /** Combobox content (trigger, content, items) */
+  children: ReactNode;
+  /** Additional CSS classes */
+  className?: string;
+  /** Label content for the combobox (enables Field wrapper) - can be a string or any React node */
+  label?: ReactNode;
+  /** Whether the combobox is required */
+  required?: boolean;
+  /** Tooltip content to display next to the label via an info icon */
+  labelTooltip?: ReactNode;
+  /** Helper text displayed below the combobox */
+  description?: ReactNode;
+  /** Error message or validation error object */
+  error?: string | { message: ReactNode; match: FieldErrorMatch };
+}
+
+function Root<Value, Multiple extends boolean | undefined = false>({
+  label,
+  required,
+  labelTooltip,
+  description,
+  error,
   children,
+  size = 'base',
   ...props
-}: ComboboxPrimitive.Trigger.Props) {
-  return (
-    <ComboboxPrimitive.Trigger
-      data-slot="combobox-trigger"
-      className={cn("[&_svg:not([class*='size-'])]:size-3.5", className)}
-      {...props}
-    >
-      {children}
-      <IconChevronDown className="text-muted-foreground size-3.5 pointer-events-none" />
-    </ComboboxPrimitive.Trigger>
-  )
-}
-
-function ComboboxClear({ className, ...props }: ComboboxPrimitive.Clear.Props) {
-  return (
-    <ComboboxPrimitive.Clear
-      data-slot="combobox-clear"
-      render={<InputGroupButton variant="ghost" size="icon-xs" />}
-      className={cn(className)}
-      {...props}
-    >
-      <IconX className="pointer-events-none" />
-    </ComboboxPrimitive.Clear>
-  )
-}
-
-function ComboboxInput({
-  className,
-  children,
-  disabled = false,
-  showTrigger = true,
-  showClear = false,
-  ...props
-}: ComboboxPrimitive.Input.Props & {
-  showTrigger?: boolean
-  showClear?: boolean
+}: ComboboxBase.Root.Props<Value, Multiple> & {
+  label?: ReactNode;
+  required?: boolean;
+  labelTooltip?: ReactNode;
+  description?: ReactNode;
+  error?: string | { message: ReactNode; match: FieldErrorMatch };
+  size?: KumoComboboxSize;
 }) {
-  return (
-    <InputGroup className={cn("w-auto", className)}>
-      <ComboboxPrimitive.Input
-        render={<InputGroupInput disabled={disabled} />}
-        {...props}
-      />
-      <InputGroupAddon align="inline-end">
-        {showTrigger && (
-          <InputGroupButton
-            size="icon-xs"
-            variant="ghost"
-            asChild
-            data-slot="input-group-button"
-            className="group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
-            disabled={disabled}
-          >
-            <ComboboxTrigger />
-          </InputGroupButton>
-        )}
-        {showClear && <ComboboxClear disabled={disabled} />}
-      </InputGroupAddon>
-      {children}
-    </InputGroup>
-  )
+  const comboboxControl = (
+    <ComboboxContext.Provider value={{ size, hasError: Boolean(error) }}>
+      <ComboboxBase.Root {...props} required={required}>
+        {children}
+      </ComboboxBase.Root>
+    </ComboboxContext.Provider>
+  );
+
+  // Render with Field wrapper if label, description, or error are provided
+  if (label) {
+    return (
+      <Field
+        label={label}
+        required={required}
+        labelTooltip={labelTooltip}
+        description={description}
+        error={
+          error ? (typeof error === 'string' ? { message: error, match: true } : error) : undefined
+        }
+      >
+        {comboboxControl}
+      </Field>
+    );
+  }
+
+  // Render bare combobox without Field wrapper
+  return comboboxControl;
 }
 
-function ComboboxContent({
+function Content({
+  children,
   className,
-  side = "bottom",
-  sideOffset = 6,
-  align = "start",
-  alignOffset = 0,
+  align = 'start',
+  sideOffset = 4,
+  alignOffset,
+  side,
   anchor,
-  ...props
-}: ComboboxPrimitive.Popup.Props &
-  Pick<
-    ComboboxPrimitive.Positioner.Props,
-    "side" | "align" | "sideOffset" | "alignOffset" | "anchor"
-  >) {
+  positionMethod,
+  collisionAvoidance,
+  collisionBoundary,
+  collisionPadding,
+  sticky,
+  disableAnchorTracking,
+  container: containerProp,
+}: PropsWithChildren<{
+  className?: string;
+  align?: ComboboxBase.Positioner.Props['align'];
+  alignOffset?: ComboboxBase.Positioner.Props['alignOffset'];
+  side?: ComboboxBase.Positioner.Props['side'];
+  sideOffset?: ComboboxBase.Positioner.Props['sideOffset'];
+  anchor?: ComboboxBase.Positioner.Props['anchor'];
+  positionMethod?: ComboboxBase.Positioner.Props['positionMethod'];
+  collisionAvoidance?: ComboboxBase.Positioner.Props['collisionAvoidance'];
+  collisionBoundary?: ComboboxBase.Positioner.Props['collisionBoundary'];
+  collisionPadding?: ComboboxBase.Positioner.Props['collisionPadding'];
+  sticky?: ComboboxBase.Positioner.Props['sticky'];
+  disableAnchorTracking?: ComboboxBase.Positioner.Props['disableAnchorTracking'];
+  /**
+   * Container element for the portal. Use this to render the combobox inside
+   * a Shadow DOM or custom container. Overrides `KumoPortalProvider` context.
+   * @default document.body (or KumoPortalProvider container if set)
+   */
+  container?: PortalContainer;
+}>) {
+  const contextContainer = usePortalContainer();
+  const container = containerProp ?? contextContainer ?? undefined;
+
   return (
-    <ComboboxPrimitive.Portal>
-      <ComboboxPrimitive.Positioner
-        side={side}
-        sideOffset={sideOffset}
+    <ComboboxBase.Portal container={container}>
+      <ComboboxBase.Positioner
+        className=""
         align={align}
+        sideOffset={sideOffset}
         alignOffset={alignOffset}
+        side={side}
         anchor={anchor}
-        className="isolate z-50"
+        positionMethod={positionMethod}
+        collisionAvoidance={collisionAvoidance}
+        collisionBoundary={collisionBoundary}
+        collisionPadding={collisionPadding}
+        sticky={sticky}
+        disableAnchorTracking={disableAnchorTracking}
       >
-        <ComboboxPrimitive.Popup
-          data-slot="combobox-content"
-          data-chips={!!anchor}
+        <ComboboxBase.Popup
           className={cn(
-                                            "bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 *:data-[slot=input-group]:bg-input/20 dark:bg-input/30 max-h-72 min-w-32 overflow-hidden rounded-lg shadow-md ring-1 duration-100 *:data-[slot=input-group]:m-1 *:data-[slot=input-group]:mb-0 *:data-[slot=input-group]:h-7 *:data-[slot=input-group]:border-none *:data-[slot=input-group]:shadow-none dark group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
-                                            className
-                                          )}
-          {...props}
-        />
-      </ComboboxPrimitive.Positioner>
-    </ComboboxPrimitive.Portal>
-  )
+            'flex flex-col', // flexbox layout for sticky input + scrollable list
+            'max-h-[min(var(--available-height),24rem)] max-w-(--available-width) min-w-(--anchor-width) py-1.5',
+            'bg-kumo-base text-kumo-default', // background
+            'rounded-lg shadow-lg ring ring-kumo-line', // border part
+            className,
+          )}
+        >
+          {children}
+        </ComboboxBase.Popup>
+      </ComboboxBase.Positioner>
+    </ComboboxBase.Portal>
+  );
 }
 
-function ComboboxList({ className, ...props }: ComboboxPrimitive.List.Props) {
-  return (
-    <ComboboxPrimitive.List
-      data-slot="combobox-list"
-      className={cn(
-        "no-scrollbar max-h-[min(calc(--spacing(72)---spacing(9)),calc(var(--available-height)---spacing(9)))] scroll-py-1 overflow-y-auto p-1 data-empty:p-0 overflow-y-auto overscroll-contain",
-        className
-      )}
-      {...props}
-    />
-  )
-}
+// Size-dependent styles for TriggerValue icon
+const triggerValueIconStyles: Record<
+  KumoComboboxSize,
+  { padding: string; iconSize: number; iconRight: string }
+> = {
+  xs: { padding: 'pr-5', iconSize: 12, iconRight: 'right-1' },
+  sm: { padding: 'pr-6', iconSize: 14, iconRight: 'right-1.5' },
+  base: { padding: 'pr-8', iconSize: 16, iconRight: 'right-2' },
+  lg: { padding: 'pr-10', iconSize: 18, iconRight: 'right-3' },
+};
 
-function ComboboxItem({
+function TriggerValue({
   className,
-  children,
+  render,
   ...props
-}: ComboboxPrimitive.Item.Props) {
+}: ComboboxBase.Value.Props & {
+  className?: string;
+  /** Replaces the trigger element while preserving Combobox behavior. */
+  render?: ComboboxBase.Trigger.Props['render'];
+}) {
+  const { size, hasError } = useContext(ComboboxContext);
+  const iconStyles = triggerValueIconStyles[size];
+
   return (
-    <ComboboxPrimitive.Item
-      data-slot="combobox-item"
+    <ComboboxBase.Trigger
+      data-kumo-component="Combobox"
+      data-kumo-part="trigger"
+      render={render}
       className={cn(
-        "data-highlighted:bg-accent data-highlighted:text-accent-foreground not-data-[variant=destructive]:data-highlighted:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-body [&_svg:not([class*='size-'])]:size-3.5 relative flex w-full cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
+        inputVariants({ size, variant: hasError ? 'error' : 'default' }),
+        'relative flex items-center',
+        'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+        'data-[placeholder]:text-kumo-placeholder',
+        iconStyles.padding,
+        className,
       )}
-      {...props}
     >
-      {children}
-      <ComboboxPrimitive.ItemIndicator
-        render={<span className="pointer-events-none absolute right-2 flex items-center justify-center" />}
+      <ComboboxBase.Value {...props} />
+      <ComboboxBase.Icon
+        className={cn(
+          'absolute top-1/2 flex -translate-y-1/2 items-center text-kumo-subtle',
+          iconStyles.iconRight,
+        )}
       >
-        <IconCheck className="pointer-events-none" />
-      </ComboboxPrimitive.ItemIndicator>
-    </ComboboxPrimitive.Item>
-  )
+        <HugeiconsIcon icon={CaretDownIcon} size={iconStyles.iconSize} />
+      </ComboboxBase.Icon>
+    </ComboboxBase.Trigger>
+  );
 }
 
-function ComboboxGroup({ className, ...props }: ComboboxPrimitive.Group.Props) {
-  return (
-    <ComboboxPrimitive.Group
-      data-slot="combobox-group"
-      className={cn(className)}
-      {...props}
-    />
-  )
-}
+// Size-dependent styles for TriggerInput icons
+const triggerInputIconStyles: Record<
+  KumoComboboxSize,
+  { padding: string; iconSize: number; clearRight: string; caretRight: string }
+> = {
+  xs: {
+    padding: 'pr-7',
+    iconSize: 12,
+    clearRight: 'right-5',
+    caretRight: 'right-1',
+  },
+  sm: {
+    padding: 'pr-9',
+    iconSize: 14,
+    clearRight: 'right-6',
+    caretRight: 'right-1.5',
+  },
+  base: {
+    padding: 'pr-12',
+    iconSize: 16,
+    clearRight: 'right-8',
+    caretRight: 'right-2',
+  },
+  lg: {
+    padding: 'pr-14',
+    iconSize: 18,
+    clearRight: 'right-9',
+    caretRight: 'right-3',
+  },
+};
 
-function ComboboxLabel({
-  className,
+function TriggerInput({
+  clearLabel = 'Clear selection',
+  showOptionsLabel = 'Show options',
   ...props
-}: ComboboxPrimitive.GroupLabel.Props) {
+}: ComboboxBase.Input.Props & {
+  /** Accessible label for the clear button. Pass a translated string for i18n.
+   * @default "Clear selection"
+   */
+  clearLabel?: string;
+  /** Accessible label for the dropdown trigger. Pass a translated string for i18n.
+   * @default "Show options"
+   */
+  showOptionsLabel?: string;
+}) {
+  const { size, hasError } = useContext(ComboboxContext);
+  const iconStyles = triggerInputIconStyles[size];
+
   return (
-    <ComboboxPrimitive.GroupLabel
-      data-slot="combobox-label"
-      className={cn("text-muted-foreground px-2 py-1.5 text-body", className)}
+    <div
+      className={cn(
+        'relative inline-block w-full',
+        'has-[:disabled]:cursor-not-allowed has-[:disabled]:opacity-50',
+        props.className,
+      )}
+    >
+      <ComboboxBase.Input
+        {...props}
+        className={cn(
+          inputVariants({ size, variant: hasError ? 'error' : 'default' }),
+          'w-full',
+          iconStyles.padding,
+          'disabled:cursor-not-allowed',
+        )}
+      />
+
+      <ComboboxBase.Clear
+        data-kumo-component="Combobox"
+        data-kumo-part="clear"
+        aria-label={clearLabel}
+        className={cn(
+          'absolute top-1/2 flex -translate-y-1/2 cursor-pointer bg-transparent p-0',
+          'data-[disabled]:pointer-events-none data-[disabled]:opacity-0',
+          iconStyles.clearRight,
+        )}
+      >
+        <HugeiconsIcon icon={XIcon} size={iconStyles.iconSize} />
+      </ComboboxBase.Clear>
+
+      <ComboboxBase.Trigger
+        data-kumo-component="Combobox"
+        data-kumo-part="trigger"
+        aria-label={showOptionsLabel}
+        className={cn(
+          'absolute top-1/2 flex -translate-y-1/2 cursor-pointer items-center justify-center text-kumo-subtle',
+          'm-0 bg-transparent p-0', // Reset Stratus global button styles
+          iconStyles.caretRight,
+        )}
+      >
+        <ComboboxBase.Icon className="flex items-center">
+          <HugeiconsIcon icon={CaretDownIcon} size={iconStyles.iconSize} />
+        </ComboboxBase.Icon>
+      </ComboboxBase.Trigger>
+    </div>
+  );
+}
+
+function Item({ children, className, ...props }: ComboboxBase.Item.Props & { className?: string }) {
+  return (
+    <ComboboxBase.Item
+      data-kumo-component="Combobox"
+      data-kumo-part="item"
       {...props}
-    />
-  )
+      className={cn(
+        'group mx-1.5 grid grid-cols-[1fr_16px] gap-2 rounded px-2 py-1.5 text-sm',
+        'cursor-pointer data-highlighted:bg-kumo-tint',
+        // Disabled rows: muted text, no pointer, suppress highlight bg even
+        // when keyboard nav lands on them. Base UI sets `data-disabled` on
+        // the element when the `disabled` prop is true.
+        'data-[disabled]:cursor-not-allowed data-[disabled]:text-kumo-subtle data-[disabled]:opacity-60 data-[disabled]:data-highlighted:bg-transparent',
+        className,
+      )}
+    >
+      <div className="col-start-1">{children}</div>
+      <ComboboxBase.ItemIndicator className="col-start-2 flex items-center">
+        <HugeiconsIcon icon={CheckIcon} />
+      </ComboboxBase.ItemIndicator>
+    </ComboboxBase.Item>
+  );
 }
 
-function ComboboxCollection({ ...props }: ComboboxPrimitive.Collection.Props) {
+function Empty(props: ComboboxBase.Empty.Props) {
   return (
-    <ComboboxPrimitive.Collection data-slot="combobox-collection" {...props} />
-  )
-}
-
-function ComboboxEmpty({ className, ...props }: ComboboxPrimitive.Empty.Props) {
-  return (
-    <ComboboxPrimitive.Empty
-      data-slot="combobox-empty"
-      className={cn("text-muted-foreground hidden w-full justify-center py-2 text-center text-body group-data-empty/combobox-content:flex", className)}
+    <ComboboxBase.Empty
       {...props}
+      className={cn(
+        'mx-1.5 shrink-0 px-4 py-2 text-sm leading-4 text-kumo-subtle empty:m-0 empty:p-0',
+      )}
+      children={props.children ?? 'No labels found.'}
     />
-  )
+  );
 }
 
-function ComboboxSeparator({
-  className,
+function Input(props: ComboboxBase.Input.Props) {
+  return (
+    <ComboboxBase.Input
+      {...props}
+      className={cn(
+        inputVariants(),
+        'mx-0 -mt-1.5 w-full shrink-0 rounded-b-none first:mb-2',
+        props.className,
+      )}
+    />
+  );
+}
+
+function List({ className, ...props }: ComboboxBase.List.Props & { className?: string }) {
+  return (
+    <ComboboxBase.List
+      {...props}
+      className={cn(
+        'min-h-0 flex-1 scroll-pt-2 scroll-pb-2 overflow-y-auto overscroll-contain',
+        className,
+      )}
+    />
+  );
+}
+
+function GroupLabel(props: ComboboxBase.GroupLabel.Props) {
+  return (
+    <ComboboxBase.GroupLabel
+      {...props}
+      className={cn('mx-1.5 px-2 py-1.5 text-sm text-kumo-subtle', props.className)}
+    />
+  );
+}
+
+function Group(props: ComboboxBase.Group.Props) {
+  return (
+    <ComboboxBase.Group
+      {...props}
+      className="mt-2 border-t border-kumo-hairline pt-2 first:mt-0 first:border-t-0 first:pt-0"
+    />
+  );
+}
+
+function Chip({
+  removeLabel = 'Remove',
   ...props
-}: ComboboxPrimitive.Separator.Props) {
-  return (
-    <ComboboxPrimitive.Separator
-      data-slot="combobox-separator"
-      className={cn("bg-border/50 -mx-1 my-1 h-px", className)}
-      {...props}
-    />
-  )
-}
-
-function ComboboxChips({
-  className,
-  ...props
-}: React.ComponentPropsWithRef<typeof ComboboxPrimitive.Chips> &
-  ComboboxPrimitive.Chips.Props) {
-  return (
-    <ComboboxPrimitive.Chips
-      data-slot="combobox-chips"
-      className={cn("bg-input/20 dark:bg-input/30 border-input focus-within:border-ring focus-within:ring-ring/30 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive dark:has-aria-invalid:border-destructive/50 flex min-h-7 flex-wrap items-center gap-1 rounded-md border bg-clip-padding px-2 py-0.5 text-body focus-within:ring-[2px] has-aria-invalid:ring-[2px] has-data-[slot=combobox-chip]:px-1", className)}
-      {...props}
-    />
-  )
-}
-
-function ComboboxChip({
-  className,
-  children,
-  showRemove = true,
-  ...props
-}: ComboboxPrimitive.Chip.Props & {
-  showRemove?: boolean
+}: ComboboxBase.Chip.Props & {
+  /** Accessible label for the chip remove button. Pass a translated string for i18n.
+   * @default "Remove"
+   */
+  removeLabel?: string;
 }) {
   return (
-    <ComboboxPrimitive.Chip
-      data-slot="combobox-chip"
-      className={cn(
-        "bg-muted-foreground/10 text-foreground flex h-[calc(--spacing(4.75))] w-fit items-center justify-center gap-1 rounded-[calc(var(--radius-sm)-2px)] px-1.5 text-body font-medium whitespace-nowrap has-data-[slot=combobox-chip-remove]:pr-0 has-disabled:pointer-events-none has-disabled:cursor-not-allowed has-disabled:opacity-50",
-        className
-      )}
+    <ComboboxBase.Chip
       {...props}
+      className={cn(
+        'flex items-center gap-2.5', // Layout
+        'h-6 pr-[3px] pl-2', // Dimensions
+        'rounded-sm ring-1 ring-kumo-hairline', // Border
+        'bg-kumo-overlay', // Background
+        'text-sm', // Typography
+      )}
     >
-      {children}
-      {showRemove && (
-        <ComboboxPrimitive.ChipRemove
-          render={<Button variant="ghost" size="icon" aria-label="Remove" />}
-          className="-ml-1 opacity-50 hover:opacity-100"
-          data-slot="combobox-chip-remove"
-        >
-          <IconX className="pointer-events-none" />
-        </ComboboxPrimitive.ChipRemove>
-      )}
-    </ComboboxPrimitive.Chip>
-  )
+      {props.children}
+      <ComboboxBase.ChipRemove
+        data-kumo-component="Combobox"
+        data-kumo-part="chip-remove"
+        aria-label={removeLabel}
+        className={cn(
+          'cursor-pointer rounded-md p-1 hover:bg-kumo-fill-hover',
+          'flex bg-transparent',
+        )}
+      >
+        <HugeiconsIcon icon={XIcon} size={10} />
+      </ComboboxBase.ChipRemove>
+    </ComboboxBase.Chip>
+  );
 }
 
-function ComboboxChipsInput({
+// Map size to min-height class for TriggerMultipleWithInput
+const sizeToMinHeight: Record<KumoComboboxSize, string> = {
+  xs: 'min-h-5',
+  sm: 'min-h-6.5',
+  base: 'min-h-9',
+  lg: 'min-h-10',
+};
+
+function TriggerMultipleWithInput<ValueType>({
+  placeholder,
+  renderItem,
   className,
-  children,
-  ...props
-}: ComboboxPrimitive.Input.Props) {
+  inputSide = 'right',
+  value: controlledValue,
+}: {
+  placeholder?: string;
+  renderItem: (value: ValueType) => ReactNode;
+  className?: string;
+  inputSide?: 'right' | 'top';
+  /** Optional controlled value for rendering chips (use when pre-selecting values) */
+  value?: ValueType[];
+}) {
+  const { size, hasError } = useContext(ComboboxContext);
+  // Determine which value to use for rendering chips
+  const chipsToRender = controlledValue;
+  const renderTriggerInput = (className: string) => (
+    <ComboboxBase.Input placeholder={placeholder} className={className} />
+  );
+
   return (
-    <ComboboxPrimitive.Input
-      data-slot="combobox-chip-input"
+    <ComboboxBase.Chips
       className={cn(
-        "min-w-16 flex-1 outline-none focus-visible:ring-ring/50 focus-visible:ring-[3px] rounded-sm",
-        className
+        inputVariants({ size, variant: hasError ? 'error' : 'default' }),
+        'flex flex-col',
+        'gap-1 px-1.5 py-1',
+        sizeToMinHeight[size],
+        'h-auto',
+        'data-[disabled]:cursor-not-allowed data-[disabled]:opacity-50',
+        className,
       )}
-      {...props}
-    />
-  )
+    >
+      {inputSide === 'top' && renderTriggerInput('w-full border-0 bg-inherit px-2 py-1')}
+      {/* Chips container */}
+      <div className="flex flex-1 flex-wrap items-center gap-1.5">
+        {/* Render chips from controlled value if provided */}
+        {chipsToRender !== undefined &&
+          chipsToRender.length > 0 &&
+          chipsToRender.map((item) => renderItem(item))}
+        {/* Also render from BaseUI's internal value for user selections */}
+        <ComboboxBase.Value>
+          {(internalValue: ValueType[]) => {
+            // Skip rendering if using controlled value (to avoid duplicates)
+            if (chipsToRender !== undefined) return null;
+            return <Fragment>{internalValue.map((item) => renderItem(item))}</Fragment>;
+          }}
+        </ComboboxBase.Value>
+        {inputSide === 'right' &&
+          renderTriggerInput('min-w-[100px] flex-1 border-0 bg-inherit px-2 py-1')}
+      </div>
+    </ComboboxBase.Chips>
+  );
 }
 
-function useComboboxAnchor() {
-  return React.useRef<HTMLDivElement | null>(null)
-}
+Root.displayName = 'Combobox.Root';
+Content.displayName = 'Combobox.Content';
+TriggerValue.displayName = 'Combobox.TriggerValue';
+TriggerInput.displayName = 'Combobox.TriggerInput';
+Item.displayName = 'Combobox.Item';
+Chip.displayName = 'Combobox.Chip';
+TriggerMultipleWithInput.displayName = 'Combobox.TriggerMultipleWithInput';
 
-export {
-  Combobox,
-  ComboboxInput,
-  ComboboxContent,
-  ComboboxList,
-  ComboboxItem,
-  ComboboxGroup,
-  ComboboxLabel,
-  ComboboxCollection,
-  ComboboxEmpty,
-  ComboboxSeparator,
-  ComboboxChips,
-  ComboboxChip,
-  ComboboxChipsInput,
-  ComboboxTrigger,
-  ComboboxValue,
-  useComboboxAnchor,
-}
+/**
+ * Combobox — autocomplete input with filterable dropdown list.
+ *
+ * Compound component: `Combobox` (Root), `.TriggerInput`, `.TriggerValue`,
+ * `.TriggerMultipleWithInput`, `.Content`, `.Item`, `.Chip`, `.Input`,
+ * `.Empty`, `.GroupLabel`, `.Group`, `.List`, `.Collection`.
+ *
+ * @example
+ * ```tsx
+ * <Combobox items={fruits} label="Fruit">
+ *   <Combobox.TriggerInput placeholder="Pick a fruit…" />
+ *   <Combobox.Content>
+ *     <Combobox.List>
+ *       {(item) => <Combobox.Item value={item}>{item}</Combobox.Item>}
+ *     </Combobox.List>
+ *   </Combobox.Content>
+ * </Combobox>
+ * ```
+ *
+ * @see https://base-ui.com/react/components/combobox
+ */
+export const Combobox = Object.assign(Root, {
+  // Helper components
+  Content,
+  TriggerValue,
+  TriggerInput,
+  TriggerMultipleWithInput,
+
+  // Slightly modified BaseUI
+  Chip,
+  Item,
+
+  // Styled BaseUI
+  Input,
+  Empty,
+  GroupLabel,
+  Group,
+
+  // Styled BaseUI
+  List,
+
+  // BaseUI
+  Collection: ComboboxBase.Collection,
+
+  Trigger: ComboboxBase.Trigger,
+  Value: ComboboxBase.Value,
+  Icon: ComboboxBase.Icon,
+
+  // Filtering
+  useFilter: ComboboxBase.useFilter,
+});
+
+export type { ComboboxFilter } from '@base-ui/react/combobox';

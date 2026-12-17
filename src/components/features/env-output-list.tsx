@@ -1,6 +1,6 @@
 "use client"
 
-import { IconFileText } from "@tabler/icons-react"
+import { IconFileText } from "@/components/ui/icons"
 
 import { parseEnvOutput } from "@/lib/env-parser"
 

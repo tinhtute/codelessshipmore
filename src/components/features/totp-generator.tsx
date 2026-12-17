@@ -1,19 +1,9 @@
 "use client"
 
 import { useEffect, useMemo, useState } from "react"
-import { IconCopy, IconDeviceMobileCode, IconKey, IconRefresh, IconTrash } from "@tabler/icons-react"
-import { toast } from "sonner"
-import {
-  AlertDialog,
-  AlertDialogAction,
-  AlertDialogCancel,
-  AlertDialogContent,
-  AlertDialogDescription,
-  AlertDialogFooter,
-  AlertDialogHeader,
-  AlertDialogTitle,
-  AlertDialogTrigger,
-} from "@/components/ui/alert-dialog"
+import { IconCopy, IconDeviceMobileCode, IconKey, IconRefresh, IconTrash } from "@/components/ui/icons"
+import { toast } from "@/components/ui/toaster"
+import { Dialog } from "@/components/ui/dialog"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Input } from "@/components/ui/input"
@@ -310,28 +300,24 @@ export function TotpGenerator() {
                           <IconCopy data-icon="inline-start" className="h-4 w-4" />
                           Copy
                         </Button>
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
+                        <Dialog.Root role="alertdialog">
+                          <Dialog.Trigger asChild>
                             <Button variant="destructive">
                               <IconTrash data-icon="inline-start" className="h-4 w-4" />
                               Delete
                             </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Delete {entry.name}?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                This removes the saved secret from this device&apos;s localStorage immediately. This cannot be undone.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction variant="destructive" onClick={() => handleDelete(entry.id)}>
-                                Delete
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
+                          </Dialog.Trigger>
+                          <Dialog>
+                            <Dialog.Title>Delete {entry.name}?</Dialog.Title>
+                            <Dialog.Description>
+                              This removes the saved secret from this device&apos;s localStorage immediately. This cannot be undone.
+                            </Dialog.Description>
+                            <div className="mt-6 flex justify-end gap-2">
+                              <Dialog.Close render={(props) => <Button variant="outline" {...props}>Cancel</Button>} />
+                              <Dialog.Close render={(props) => <Button variant="destructive" {...props} onClick={() => handleDelete(entry.id)}>Delete</Button>} />
+                            </div>
+                          </Dialog>
+                        </Dialog.Root>
                       </div>
                     </div>
                   </div>

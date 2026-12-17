@@ -14,7 +14,7 @@ import {
   convertInterfaceToNewFormat,
   type ProtoType
 } from "@/lib/protobuf-utils"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 
 export function RecordProtobuf() {
   const [javaCode, setJavaCode] = useState("")
@@ -75,7 +75,7 @@ export function RecordProtobuf() {
   return (
     <div className="space-y-4">
       <div className="flex flex-wrap gap-2">
-        <Button variant="default" onClick={() => handleConvert("clean")}>
+        <Button variant="primary" onClick={() => handleConvert("clean")}>
           Clean
         </Button>
         <Button variant="outline" onClick={() => handleConvert("record")}>
@@ -121,7 +121,7 @@ export function RecordProtobuf() {
                   value={cleanedJava}
                   readOnly
                 />
-                <Button variant="default" onClick={() => handleConvert("record")}>
+                <Button variant="primary" onClick={() => handleConvert("record")}>
                   Convert to Protobuf
                 </Button>
               </CardContent>
@@ -140,7 +140,7 @@ export function RecordProtobuf() {
                   value={protoCode}
                   readOnly
                 />
-                <Button variant="default" onClick={handleDownload}>
+                <Button variant="primary" onClick={handleDownload}>
                   Download .proto
                 </Button>
               </CardContent>

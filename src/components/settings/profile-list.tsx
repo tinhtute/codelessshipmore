@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import {
@@ -33,7 +33,7 @@ import {
   IconKey,
   IconCheck,
   IconSettings,
-} from "@tabler/icons-react"
+} from "@/components/ui/icons"
 
 interface ProfileListProps {
   onConfigureProfile?: (profileId: string) => void
@@ -265,7 +265,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               {/* Active indicator */}
               {currentProfile?.id === profileWithProviders.profile.id && (
                 <div className="absolute -top-2 -right-2">
-                  <Badge variant="default" className="text-button">
+                  <Badge variant="primary" className="text-button">
                     Active
                   </Badge>
                 </div>
@@ -307,7 +307,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                       {profileWithProviders.configuredProviders.slice(0, 3).map((provider) => (
                         <Badge
                           key={provider.id}
-                          variant={provider.enabled ? "default" : "secondary"}
+                          variant={provider.enabled ? "primary" : "secondary"}
                           className="text-button"
                         >
                           <IconServer className="h-3 w-3" />
@@ -337,7 +337,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                 {/* Actions */}
                 <div className="flex gap-2 pt-2">
                   <Button
-                    variant={currentProfile?.id === profileWithProviders.profile.id ? "default" : "outline"}
+                    variant={currentProfile?.id === profileWithProviders.profile.id ? "primary" : "outline"}
                     size="sm"
                     className="flex-1"
                     onClick={() => handleSwitchProfile(profileWithProviders.profile.id, profileWithProviders.profile.name)}

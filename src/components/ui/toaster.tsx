@@ -1,31 +1,38 @@
 "use client"
 
-import { useTheme } from "next-themes"
-import { Toaster as Sonner } from "sonner"
-import { ToasterProps } from "sonner"
+import type { ReactNode } from "react"
+import { createKumoToastManager, Toasty, type KumoToastVariant } from "@/components/ui/toasty"
 
-const Toaster = ({ ...props }: ToasterProps) => {
-  const { theme = "system" } = useTheme()
+const toastManager = createKumoToastManager()
 
-  return (
-    <Sonner
-      position="top-right"
-      theme={theme as ToasterProps["theme"]}
-      className="toaster group"
-      toastOptions={{
-        classNames: {
-          toast:
-            "group toast group-[.toaster]:bg-background group-[.toaster]:text-foreground group-[.toaster]:ring-1 group-[.toaster]:ring-border group-[.toaster]:shadow-lg",
-          description: "group-[.toast]:text-muted-foreground",
-          actionButton:
-            "group-[.toast]:bg-primary group-[.toast]:text-primary-foreground",
-          cancelButton:
-            "group-[.toast]:bg-muted group-[.toast]:text-muted-foreground",
-        },
-      }}
-      {...props}
-    />
-  )
+type ToastOptions = {
+  id?: string
+  description?: ReactNode
+  duration?: number
 }
 
-export { Toaster }
+function notify(variant: KumoToastVariant, title: ReactNode, options: ToastOptions = {}) {
+  return toastManager.add({
+    id: options.id,
+    title,
+    description: options.description,
+    variant,
+    timeout: options.duration,
+  })
+}
+
+export const toast = {
+  success: (title: ReactNode, options?: ToastOptions) => notify("success", title, options),
+  error: (title: ReactNode, options?: ToastOptions) => notify("error", title, options),
+  warning: (title: ReactNode, options?: ToastOptions) => notify("warning", title, options),
+  info: (title: ReactNode, options?: ToastOptions) => notify("info", title, options),
+  message: (title: ReactNode, options?: ToastOptions) => notify("default", title, options),
+}
+
+export function Toaster() {
+  return (
+    <Toasty toastManager={toastManager}>
+      <span className="hidden" />
+    </Toasty>
+  )
+}

@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { IconLoader2, IconAlertTriangle, IconSettings } from "@tabler/icons-react"
+import { IconLoader2, IconAlertTriangle, IconSettings } from "@/components/ui/icons"
 import { Button } from "@/components/ui/button"
 import { ProfileList } from "./profile-list"
 import { ProfileConfiguration } from "./profile-configuration"

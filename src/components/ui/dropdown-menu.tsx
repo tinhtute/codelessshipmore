@@ -1,261 +1,481 @@
-"use client"
+'use client';
 
-import * as React from "react"
-import { DropdownMenu as DropdownMenuPrimitive } from "radix-ui"
+/**
+ * Adapted from cloudflare/kumo (MIT), commit a5800aa3c484ebc58788dce6a0d5eabfd6c00dcf.
+ */
+import { Menu as DropdownMenuPrimitive } from '@base-ui/react/menu';
+import * as React from 'react';
+import { cn } from '@/lib/utils';
+import { resolveVariant } from '@/lib/resolve-variant';
+import { useLinkComponent } from '@/lib/link-provider';
+import { usePortalContainer, type PortalContainer } from '@/lib/portal-provider';
+import { HugeiconsIcon, type IconSvgElement as Icon } from '@hugeicons/react';
+import {
+  ArrowRight01Icon as CaretRight,
+  Tick02Icon as CheckIcon,
+  Tick02Icon as Check,
+} from '@hugeicons/core-free-icons';
 
-import { cn } from "@/lib/utils"
-import { IconCheck, IconChevronRight } from "@tabler/icons-react"
+/** Dropdown item variant definitions (default and danger styles). */
+export const KUMO_DROPDOWN_VARIANTS = {
+  variant: {
+    default: {
+      classes: '',
+      description: 'Default dropdown item appearance',
+    },
+    danger: {
+      classes:
+        'text-kumo-danger data-highlighted:bg-kumo-danger/5 data-highlighted:text-kumo-danger',
+      description: 'Destructive action item',
+    },
+  },
+} as const;
 
-function DropdownMenu({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Root>) {
-  return <DropdownMenuPrimitive.Root data-slot="dropdown-menu" {...props} />
+export const KUMO_DROPDOWN_DEFAULT_VARIANTS = {
+  variant: 'default',
+} as const;
+
+// Derived types from KUMO_DROPDOWN_VARIANTS
+export type KumoDropdownVariant = keyof typeof KUMO_DROPDOWN_VARIANTS.variant;
+
+export interface KumoDropdownVariantsProps {
+  /**
+   * Visual style of the dropdown item.
+   * - `"default"` — Standard item appearance
+   * - `"danger"` — Destructive action with red text
+   * @default "default"
+   */
+  variant?: KumoDropdownVariant;
 }
 
-function DropdownMenuPortal({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Portal>) {
+export function dropdownVariants({
+  variant = KUMO_DROPDOWN_DEFAULT_VARIANTS.variant,
+}: KumoDropdownVariantsProps = {}) {
+  return cn(
+    resolveVariant(KUMO_DROPDOWN_VARIANTS.variant, variant, KUMO_DROPDOWN_DEFAULT_VARIANTS.variant)
+      .classes,
+  );
+}
+
+const DropdownMenuSubTrigger = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.SubmenuTrigger>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.SubmenuTrigger> & {
+    inset?: boolean;
+    icon?: Icon | React.ReactNode;
+  }
+>(({ className, inset, children, icon: IconComponent, ...props }, ref) => (
+  <DropdownMenuPrimitive.SubmenuTrigger
+    ref={ref}
+    data-kumo-component="DropdownMenu"
+    data-kumo-part="submenu-trigger"
+    className={cn(
+      'flex cursor-default items-center rounded-sm text-sm outline-hidden select-none', // base styles
+      'px-2 py-1.5', // spacing
+      'focus:bg-kumo-tint focus:ring-kumo-focus/50 focus-visible:ring-2 focus-visible:ring-kumo-brand', // focus state
+      'data-[state=open]:bg-kumo-tint', // open state
+      inset && 'pl-8', // conditional inset
+      className,
+    )}
+    {...props}
+  >
+    {IconComponent && renderIconNode(IconComponent)}
+    {children}
+    <HugeiconsIcon icon={CaretRight} className="ml-auto h-4 w-4" />
+  </DropdownMenuPrimitive.SubmenuTrigger>
+));
+
+DropdownMenuSubTrigger.displayName = DropdownMenuPrimitive.SubmenuTrigger.displayName;
+
+const DropdownMenuContent = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Positioner>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Positioner> & {
+    /**
+     * Container element for the portal. Use this to render the dropdown inside
+     * a Shadow DOM or custom container. Overrides `KumoPortalProvider` context.
+     * @default document.body (or KumoPortalProvider container if set)
+     */
+    container?: PortalContainer | undefined;
+  }
+>(({ className, sideOffset = 8, children, container: containerProp, ...props }, ref) => {
+  const contextContainer = usePortalContainer();
+  const container = containerProp ?? contextContainer ?? undefined;
+
   return (
-    <DropdownMenuPrimitive.Portal data-slot="dropdown-menu-portal" {...props} />
-  )
-}
+    <DropdownMenuPrimitive.Portal container={container}>
+      <DropdownMenuPrimitive.Positioner ref={ref} sideOffset={sideOffset} {...props}>
+        <DropdownMenuPrimitive.Popup
+          className={cn(
+            'overflow-hidden bg-kumo-control text-kumo-default', // background
+            'max-h-[var(--available-height)] overflow-y-auto', // limit height when list is too long and might go off screen
+            'rounded-lg shadow-lg ring ring-kumo-line', // border part
+            'min-w-36 p-1.5', // spacing
+            'origin-(--transform-origin) transition-[transform,scale,opacity] duration-base ease-standard motion-reduce:transition-none data-starting-style:scale-95 data-starting-style:opacity-0 data-ending-style:scale-95 data-ending-style:opacity-0',
+            className,
+          )}
+        >
+          {children}
+        </DropdownMenuPrimitive.Popup>
+      </DropdownMenuPrimitive.Positioner>
+    </DropdownMenuPrimitive.Portal>
+  );
+});
 
-function DropdownMenuTrigger({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Trigger>) {
+const renderIconNode = (IconComponent?: Icon | React.ReactNode) => {
+  if (!IconComponent) return null;
+  if (React.isValidElement(IconComponent)) return IconComponent;
+  if (Array.isArray(IconComponent))
+    return <HugeiconsIcon icon={IconComponent as Icon} className="mr-2 h-4 w-4" />;
+  const Comp = IconComponent as unknown as React.ComponentType<Record<string, unknown>>;
+  return <Comp className="mr-2 h-4 w-4" />;
+};
+
+/**
+ * DropdownMenuItem — a single actionable item within a dropdown menu.
+ *
+ * For navigation links, use `DropdownMenu.LinkItem` instead.
+ *
+ * @example
+ * ```tsx
+ * <DropdownMenu.Item>Edit</DropdownMenu.Item>
+ * <DropdownMenu.Item icon={CopyIcon}>Duplicate</DropdownMenu.Item>
+ * <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>
+ * ```
+ */
+const DropdownMenuItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Item>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Item> & {
+    inset?: boolean;
+    icon?: Icon | React.ReactNode;
+    selected?: boolean;
+    /**
+     * @deprecated Use `DropdownMenu.LinkItem` instead for navigation links.
+     * This prop will be removed in a future major version.
+     */
+    href?: string;
+    variant?: 'default' | 'danger';
+  }
+>(
+  (
+    {
+      className,
+      inset,
+      icon: IconComponent,
+      children,
+      selected,
+      render,
+      href,
+      variant = 'default',
+      ...props
+    },
+    ref,
+  ) => {
+    const LinkComponent = useLinkComponent();
+
+    // Build the inner content with icon, children, and selected indicator
+    const innerContent = React.useMemo(
+      () => (
+        <>
+          {IconComponent && renderIconNode(IconComponent)}
+          {children}
+          {selected && (
+            <span className="inline-flex">
+              <HugeiconsIcon icon={Check} />
+            </span>
+          )}
+        </>
+      ),
+      [IconComponent, children, selected],
+    );
+
+    // Legacy href support (deprecated)
+    const linkContent = React.useMemo(() => {
+      if (!href) return undefined;
+
+      // Matches http://, https://, or protocol-relative //
+      const isExternal = /^(https?:)?\/\//.test(href);
+      const styles = cn(
+        'flex items-center',
+        variant === 'danger' &&
+          'text-kumo-danger data-highlighted:bg-kumo-danger/5 data-highlighted:text-kumo-danger',
+      );
+      if (isExternal) {
+        return (
+          <a
+            className={cn(styles, 'w-full text-inherit! no-underline!')}
+            href={href}
+            target="_blank"
+            rel="noreferrer"
+            onClick={(e) => e.stopPropagation()}
+          >
+            {innerContent}
+          </a>
+        );
+      }
+      return (
+        <LinkComponent
+          className={cn(styles, 'w-full text-inherit! no-underline!')}
+          href={href}
+          to={href}
+          onClick={(e) => e.stopPropagation()}
+        >
+          {innerContent}
+        </LinkComponent>
+      );
+    }, [href, innerContent, variant, LinkComponent]);
+
+    // When href is provided, use linkContent as render prop
+    // When render prop is provided, caller controls children rendering
+    const useRenderProp = href || render;
+
+    return (
+      <DropdownMenuPrimitive.Item
+        ref={ref}
+        data-kumo-component="DropdownMenu"
+        data-kumo-part="item"
+        className={cn(
+          'relative flex cursor-default items-center rounded-md px-2 py-1.5 text-sm outline-hidden select-none focus:text-kumo-default focus:ring-kumo-focus/50 focus-visible:ring-2 focus-visible:ring-kumo-brand data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-kumo-overlay',
+          inset && 'pl-8',
+          dropdownVariants({ variant }),
+          className,
+        )}
+        render={href ? linkContent : render}
+        {...props}
+      >
+        {useRenderProp ? undefined : innerContent}
+      </DropdownMenuPrimitive.Item>
+    );
+  },
+);
+
+DropdownMenuItem.displayName = DropdownMenuPrimitive.Item.displayName;
+
+/**
+ * DropdownMenuLinkItem — a menu item that navigates to a URL.
+ *
+ * Use this instead of `DropdownMenu.Item` with `href` for navigation links.
+ * Provides full control over link attributes like `target` and `rel`.
+ *
+ * @example
+ * ```tsx
+ * // External link
+ * <DropdownMenu.LinkItem href="https://example.com" target="_blank">
+ *   Documentation
+ * </DropdownMenu.LinkItem>
+ *
+ * // Internal link
+ * <DropdownMenu.LinkItem href="/settings">
+ *   Settings
+ * </DropdownMenu.LinkItem>
+ *
+ * // With icon
+ * <DropdownMenu.LinkItem href="/profile" icon={UserIcon}>
+ *   Profile
+ * </DropdownMenu.LinkItem>
+ * ```
+ */
+const DropdownMenuLinkItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.LinkItem>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.LinkItem> & {
+    inset?: boolean;
+    icon?: Icon | React.ReactNode;
+    variant?: 'default' | 'danger';
+  }
+>(({ className, inset, icon: IconComponent, children, variant = 'default', ...props }, ref) => {
+  return (
+    <DropdownMenuPrimitive.LinkItem
+      ref={ref}
+      data-kumo-component="DropdownMenu"
+      data-kumo-part="link-item"
+      className={cn(
+        'relative flex cursor-default items-center rounded-md px-2 py-1.5 text-sm outline-hidden select-none',
+        'focus:text-kumo-default focus:ring-kumo-focus/50 focus-visible:ring-2 focus-visible:ring-kumo-brand data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-kumo-overlay',
+        'text-inherit no-underline',
+        inset && 'pl-8',
+        dropdownVariants({ variant }),
+        className,
+      )}
+      {...props}
+    >
+      {IconComponent && renderIconNode(IconComponent)}
+      {children}
+    </DropdownMenuPrimitive.LinkItem>
+  );
+});
+
+DropdownMenuLinkItem.displayName = 'DropdownMenuLinkItem';
+
+const DropdownMenuCheckboxItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.CheckboxItem>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.CheckboxItem>
+>(({ className, children, checked, ...props }, ref) => (
+  <DropdownMenuPrimitive.CheckboxItem
+    ref={ref}
+    data-kumo-component="DropdownMenu"
+    data-kumo-part="checkbox-item"
+    className={cn(
+      'relative flex cursor-default items-center rounded-sm py-1.5 pr-2 pl-8 text-sm outline-hidden select-none focus:bg-kumo-tint focus:text-kumo-default focus:ring-kumo-focus/50 focus-visible:ring-2 focus-visible:ring-kumo-brand data-disabled:pointer-events-none data-disabled:opacity-50',
+      className,
+    )}
+    checked={checked}
+    {...props}
+  >
+    <DropdownMenuPrimitive.CheckboxItemIndicator className="absolute left-2 flex h-3.5 w-3.5 items-center justify-center text-inherit">
+      <HugeiconsIcon icon={CheckIcon} strokeWidth={2} size={12} />
+    </DropdownMenuPrimitive.CheckboxItemIndicator>
+    {children}
+  </DropdownMenuPrimitive.CheckboxItem>
+));
+DropdownMenuCheckboxItem.displayName = DropdownMenuPrimitive.CheckboxItem.displayName;
+
+const DropdownMenuLabel = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.GroupLabel>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.GroupLabel> & {
+    inset?: boolean;
+  }
+>(({ className, inset, ...props }, ref) => (
+  <DropdownMenuPrimitive.GroupLabel
+    ref={ref}
+    className={cn('px-2 py-1.5 text-sm font-semibold', inset && 'pl-8', className)}
+    {...props}
+  />
+));
+DropdownMenuLabel.displayName = DropdownMenuPrimitive.GroupLabel.displayName;
+
+const DropdownMenuSeparator = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.Separator>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Separator>
+>(({ className, ...props }, ref) => (
+  <DropdownMenuPrimitive.Separator
+    ref={ref}
+    className={cn('-mx-1 my-1 h-px bg-kumo-hairline', className)}
+    {...props}
+  />
+));
+DropdownMenuSeparator.displayName = DropdownMenuPrimitive.Separator.displayName;
+
+const DropdownMenuShortcut = ({ className, ...props }: React.HTMLAttributes<HTMLSpanElement>) => {
+  return <span className={cn('ml-auto text-xs opacity-60', className)} {...props} />;
+};
+DropdownMenuShortcut.displayName = 'DropdownMenuShortcut';
+
+const DropdownMenuRadioItem = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.RadioItem>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItem> & {
+    inset?: boolean;
+    icon?: Icon | React.ReactNode;
+  }
+>(({ className, children, inset, icon: IconComponent, ...props }, ref) => (
+  <DropdownMenuPrimitive.RadioItem
+    ref={ref}
+    data-kumo-component="DropdownMenu"
+    data-kumo-part="radio-item"
+    className={cn(
+      'relative flex cursor-default items-center rounded-md px-2 py-1.5 text-sm outline-hidden select-none',
+      'data-disabled:pointer-events-none data-disabled:opacity-50 data-highlighted:bg-kumo-tint',
+      inset && 'pl-8',
+      className,
+    )}
+    {...props}
+  >
+    {IconComponent && renderIconNode(IconComponent)}
+    {children}
+  </DropdownMenuPrimitive.RadioItem>
+));
+DropdownMenuRadioItem.displayName = 'DropdownMenuRadioItem';
+
+const DropdownMenuRadioItemIndicator = React.forwardRef<
+  React.ElementRef<typeof DropdownMenuPrimitive.RadioItemIndicator>,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.RadioItemIndicator>
+>(({ className, children, ...props }, ref) => (
+  <DropdownMenuPrimitive.RadioItemIndicator
+    ref={ref}
+    className={cn('ml-auto', className)}
+    {...props}
+  >
+    {children ?? <HugeiconsIcon icon={Check} className="h-4 w-4" />}
+  </DropdownMenuPrimitive.RadioItemIndicator>
+));
+DropdownMenuRadioItemIndicator.displayName = 'DropdownMenuRadioItemIndicator';
+
+/**
+ * Custom Trigger that converts a single child element to the `render` prop
+ * to avoid nested button issues with base-ui's Menu.Trigger.
+ *
+ * When an explicit `render` prop is provided, children are passed through
+ * to the rendered element.
+ */
+const DropdownMenuTrigger = React.forwardRef<
+  HTMLButtonElement,
+  React.ComponentPropsWithoutRef<typeof DropdownMenuPrimitive.Trigger>
+>(({ children, render, ...props }, ref) => {
+  // If render prop is explicitly provided, use it and pass children through
+  if (render) {
+    return (
+      <DropdownMenuPrimitive.Trigger ref={ref} {...props} render={render}>
+        {children}
+      </DropdownMenuPrimitive.Trigger>
+    );
+  }
+
+  // Otherwise, auto-promote single child element to render prop
+  const childElement = React.isValidElement(children) ? children : null;
+
   return (
     <DropdownMenuPrimitive.Trigger
-      data-slot="dropdown-menu-trigger"
+      ref={ref}
       {...props}
-    />
-  )
-}
-
-function DropdownMenuContent({
-  className,
-  align = "start",
-  sideOffset = 4,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Content>) {
-  return (
-    <DropdownMenuPrimitive.Portal>
-      <DropdownMenuPrimitive.Content
-        data-slot="dropdown-menu-content"
-        sideOffset={sideOffset}
-        align={align}
-        className={cn(
-                                  "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-32 rounded-lg p-1 shadow-md ring-1 duration-100 dark z-50 max-h-(--radix-dropdown-menu-content-available-height) w-(--radix-dropdown-menu-trigger-width) origin-(--radix-dropdown-menu-content-transform-origin) overflow-x-hidden overflow-y-auto data-[state=closed]:overflow-hidden",
-                                  className
-                                )}
-        {...props}
-      />
-    </DropdownMenuPrimitive.Portal>
-  )
-}
-
-function DropdownMenuGroup({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Group>) {
-  return (
-    <DropdownMenuPrimitive.Group data-slot="dropdown-menu-group" {...props} />
-  )
-}
-
-function DropdownMenuItem({
-  className,
-  inset,
-  variant = "default",
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Item> & {
-  inset?: boolean
-  variant?: "default" | "destructive"
-}) {
-  return (
-    <DropdownMenuPrimitive.Item
-      data-slot="dropdown-menu-item"
-      data-inset={inset}
-      data-variant={variant}
-      className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-[variant=destructive]:text-destructive data-[variant=destructive]:focus:bg-destructive/10 dark:data-[variant=destructive]:focus:bg-destructive/20 data-[variant=destructive]:focus:text-destructive data-[variant=destructive]:*:[svg]:text-destructive not-data-[variant=destructive]:focus:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-body [&_svg:not([class*='size-'])]:size-3.5 group/dropdown-menu-item relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
-      )}
-      {...props}
-    />
-  )
-}
-
-function DropdownMenuCheckboxItem({
-  className,
-  children,
-  checked,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.CheckboxItem>) {
-  return (
-    <DropdownMenuPrimitive.CheckboxItem
-      data-slot="dropdown-menu-checkbox-item"
-      className={cn(
-        "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground min-h-7 gap-2 rounded-md py-1.5 pr-8 pl-2 text-body [&_svg:not([class*='size-'])]:size-3.5 relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
-      )}
-      checked={checked}
-      {...props}
+      {...(childElement && {
+        render: childElement as React.ReactElement<Record<string, unknown>>,
+      })}
     >
-      <span
-        className="pointer-events-none absolute right-2 flex items-center justify-center pointer-events-none"
-        data-slot="dropdown-menu-checkbox-item-indicator"
-      >
-        <DropdownMenuPrimitive.ItemIndicator>
-          <IconCheck
-          />
-        </DropdownMenuPrimitive.ItemIndicator>
-      </span>
-      {children}
-    </DropdownMenuPrimitive.CheckboxItem>
-  )
-}
+      {childElement ? undefined : children}
+    </DropdownMenuPrimitive.Trigger>
+  );
+});
+DropdownMenuTrigger.displayName = 'DropdownMenuTrigger';
 
-function DropdownMenuRadioGroup({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioGroup>) {
-  return (
-    <DropdownMenuPrimitive.RadioGroup
-      data-slot="dropdown-menu-radio-group"
-      {...props}
-    />
-  )
-}
-
-function DropdownMenuRadioItem({
-  className,
-  children,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.RadioItem>) {
-  return (
-    <DropdownMenuPrimitive.RadioItem
-      data-slot="dropdown-menu-radio-item"
-      className={cn(
-        "focus:bg-accent focus:text-accent-foreground focus:**:text-accent-foreground min-h-7 gap-2 rounded-md py-1.5 pr-8 pl-2 text-body [&_svg:not([class*='size-'])]:size-3.5 relative flex cursor-default items-center outline-hidden select-none data-[disabled]:pointer-events-none data-[disabled]:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
-      )}
-      {...props}
-    >
-      <span
-        className="pointer-events-none absolute right-2 flex items-center justify-center pointer-events-none"
-        data-slot="dropdown-menu-radio-item-indicator"
-      >
-        <DropdownMenuPrimitive.ItemIndicator>
-          <IconCheck
-          />
-        </DropdownMenuPrimitive.ItemIndicator>
-      </span>
-      {children}
-    </DropdownMenuPrimitive.RadioItem>
-  )
-}
-
-function DropdownMenuLabel({
-  className,
-  inset,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Label> & {
-  inset?: boolean
-}) {
-  return (
-    <DropdownMenuPrimitive.Label
-      data-slot="dropdown-menu-label"
-      data-inset={inset}
-      className={cn("text-muted-foreground px-2 py-1.5 text-body data-[inset]:pl-8", className)}
-      {...props}
-    />
-  )
-}
-
-function DropdownMenuSeparator({
-  className,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Separator>) {
-  return (
-    <DropdownMenuPrimitive.Separator
-      data-slot="dropdown-menu-separator"
-      className={cn("bg-border/50 -mx-1 my-1 h-px", className)}
-      {...props}
-    />
-  )
-}
-
-function DropdownMenuShortcut({
-  className,
-  ...props
-}: React.ComponentProps<"span">) {
-  return (
-    <span
-      data-slot="dropdown-menu-shortcut"
-      className={cn("text-muted-foreground group-focus/dropdown-menu-item:text-accent-foreground ml-auto text-body", className)}
-      {...props}
-    />
-  )
-}
-
-function DropdownMenuSub({
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.Sub>) {
-  return <DropdownMenuPrimitive.Sub data-slot="dropdown-menu-sub" {...props} />
-}
-
-function DropdownMenuSubTrigger({
-  className,
-  inset,
-  children,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.SubTrigger> & {
-  inset?: boolean
-}) {
-  return (
-    <DropdownMenuPrimitive.SubTrigger
-      data-slot="dropdown-menu-sub-trigger"
-      data-inset={inset}
-      className={cn(
-        "focus:bg-accent focus:text-accent-foreground data-open:bg-accent data-open:text-accent-foreground not-data-[variant=destructive]:focus:**:text-accent-foreground min-h-7 gap-2 rounded-md px-2 py-1 text-body [&_svg:not([class*='size-'])]:size-3.5 flex cursor-default items-center outline-hidden select-none data-[inset]:pl-8 [&_svg]:pointer-events-none [&_svg]:shrink-0",
-        className
-      )}
-      {...props}
-    >
-      {children}
-      <IconChevronRight className="ml-auto" />
-    </DropdownMenuPrimitive.SubTrigger>
-  )
-}
-
-function DropdownMenuSubContent({
-  className,
-  ...props
-}: React.ComponentProps<typeof DropdownMenuPrimitive.SubContent>) {
-  return (
-    <DropdownMenuPrimitive.SubContent
-      data-slot="dropdown-menu-sub-content"
-      className={cn(
-                        "data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-foreground/10 bg-popover text-popover-foreground min-w-32 rounded-lg p-1 shadow-md ring-1 duration-100 dark z-50 origin-(--radix-dropdown-menu-content-transform-origin) overflow-hidden",
-                        className
-                      )}
-      {...props}
-    />
-  )
-}
-
-export {
-  DropdownMenu,
-  DropdownMenuPortal,
-  DropdownMenuTrigger,
-  DropdownMenuContent,
-  DropdownMenuGroup,
-  DropdownMenuLabel,
-  DropdownMenuItem,
-  DropdownMenuCheckboxItem,
-  DropdownMenuRadioGroup,
-  DropdownMenuRadioItem,
-  DropdownMenuSeparator,
-  DropdownMenuShortcut,
-  DropdownMenuSub,
-  DropdownMenuSubTrigger,
-  DropdownMenuSubContent,
-}
+/**
+ * DropdownMenu — accessible dropdown menu anchored to a trigger.
+ *
+ * Compound component: `DropdownMenu` (Root), `.Trigger`, `.Content`, `.Item`,
+ * `.LinkItem`, `.CheckboxItem`, `.RadioGroup`, `.RadioItem`, `.RadioItemIndicator`,
+ * `.Sub`, `.SubTrigger`, `.SubContent`, `.Label`, `.Separator`, `.Shortcut`, `.Group`.
+ *
+ * Built on `@base-ui/react/menu`.
+ *
+ * @example
+ * ```tsx
+ * <DropdownMenu>
+ *   <DropdownMenu.Trigger>
+ *     <Button>Actions</Button>
+ *   </DropdownMenu.Trigger>
+ *   <DropdownMenu.Content>
+ *     <DropdownMenu.Item>Edit</DropdownMenu.Item>
+ *     <DropdownMenu.Item icon={CopyIcon}>Duplicate</DropdownMenu.Item>
+ *     <DropdownMenu.LinkItem href="/settings" icon={GearIcon}>Settings</DropdownMenu.LinkItem>
+ *     <DropdownMenu.Separator />
+ *     <DropdownMenu.Item variant="danger">Delete</DropdownMenu.Item>
+ *   </DropdownMenu.Content>
+ * </DropdownMenu>
+ * ```
+ *
+ * @see https://base-ui.com/react/components/menu
+ */
+export const DropdownMenu = Object.assign(DropdownMenuPrimitive.Root, {
+  Trigger: DropdownMenuTrigger,
+  Portal: DropdownMenuPrimitive.Portal,
+  Sub: DropdownMenuPrimitive.SubmenuRoot,
+  SubTrigger: DropdownMenuSubTrigger,
+  SubContent: DropdownMenuContent,
+  Content: DropdownMenuContent,
+  Item: DropdownMenuItem,
+  LinkItem: DropdownMenuLinkItem,
+  CheckboxItem: DropdownMenuCheckboxItem,
+  RadioGroup: DropdownMenuPrimitive.RadioGroup,
+  RadioItem: DropdownMenuRadioItem,
+  RadioItemIndicator: DropdownMenuRadioItemIndicator,
+  Label: DropdownMenuLabel,
+  Separator: DropdownMenuSeparator,
+  Shortcut: DropdownMenuShortcut,
+  Group: DropdownMenuPrimitive.Group,
+});

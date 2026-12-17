@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 import { Button } from "@/components/ui/button"
 import {
   Dialog,
@@ -14,13 +14,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+import { DropdownMenu } from "@/components/ui/dropdown-menu"
 import { useAISettings } from "@/contexts/ai-settings-context"
 import {
   IconPlus,
@@ -28,7 +22,7 @@ import {
   IconTrash,
   IconChevronDown,
   IconUser,
-} from "@tabler/icons-react"
+} from "@/components/ui/icons"
 import type { ProfileRecord } from "@/lib/storage/types"
 
 export function ProfileSelector() {
@@ -151,22 +145,22 @@ export function ProfileSelector() {
 
         {/* Profile Dropdown */}
         <DropdownMenu open={isDropdownOpen} onOpenChange={setIsDropdownOpen}>
-          <DropdownMenuTrigger asChild>
+          <DropdownMenu.Trigger>
             <Button variant="outline" className="gap-2">
               <IconChevronDown data-icon="inline-start" className="h-4 w-4" />
               Switch Profile
             </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end" className="w-56">
+          </DropdownMenu.Trigger>
+          <DropdownMenu.Content align="end" className="w-56">
             <div className="px-2 py-1.5 text-sm font-medium text-muted-foreground">
               Profiles ({profiles.length})
             </div>
-            <DropdownMenuSeparator />
+            <DropdownMenu.Separator />
 
             {/* Profile List */}
             {profiles.map((profile) => (
               <div key={profile.id}>
-                <DropdownMenuItem
+                <DropdownMenu.Item
                   className="flex-col items-start"
                   onClick={() => {
                     if (profile.id !== currentProfile?.id) {
@@ -195,7 +189,7 @@ export function ProfileSelector() {
                       {profile.description}
                     </p>
                   )}
-                </DropdownMenuItem>
+                </DropdownMenu.Item>
 
                 {/* Profile Actions */}
                 {profile.id !== currentProfile?.id && (
@@ -231,17 +225,17 @@ export function ProfileSelector() {
               </div>
             ))}
 
-            <DropdownMenuSeparator />
+            <DropdownMenu.Separator />
 
             {/* Create New Profile */}
-            <DropdownMenuItem
+            <DropdownMenu.Item
               onClick={() => setIsCreateDialogOpen(true)}
               className="text-primary"
             >
               <IconPlus className="h-4 w-4 mr-2" />
               Create New Profile
-            </DropdownMenuItem>
-          </DropdownMenuContent>
+            </DropdownMenu.Item>
+          </DropdownMenu.Content>
         </DropdownMenu>
       </div>
 

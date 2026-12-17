@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { copyToClipboard, pasteFromClipboard } from "@/lib/clipboard"
-import { toast } from "sonner"
+import { toast } from "@/components/ui/toaster"
 
 export function useClipboard() {
   const [isCopying, setIsCopying] = useState(false)
