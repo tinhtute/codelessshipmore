@@ -47,16 +47,8 @@ export function TextareaWithActions({
     }
 
     return (
-        <div className="relative h-full">
-            <Textarea
-                value={value}
-                onChange={(e) => onChange?.(e.target.value)}
-                readOnly={readOnly}
-                placeholder={placeholder}
-                className={`${readOnly ? "code-pane" : "code-pane-editable"} h-full resize-none pr-28 overflow-y-auto ${className}`}
-                aria-label={ariaLabel}
-            />
-            <div className="absolute top-2 right-2 flex gap-2 z-10">
+        <div className="flex h-full min-h-0 flex-col gap-2">
+            <div className="flex shrink-0 justify-end gap-2">
                 {showPaste && !readOnly && (
                     <Button
                         variant="outline"
@@ -78,6 +70,14 @@ export function TextareaWithActions({
                     Copy
                 </Button>
             </div>
+            <Textarea
+                value={value}
+                onChange={(e) => onChange?.(e.target.value)}
+                readOnly={readOnly}
+                placeholder={placeholder}
+                className={`${readOnly ? "code-pane" : "code-pane-editable"} min-h-24 flex-1 resize-none overflow-y-auto ${className}`}
+                aria-label={ariaLabel}
+            />
         </div>
     )
 }
