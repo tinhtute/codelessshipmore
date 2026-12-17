@@ -12,7 +12,7 @@ export const KUMO_BADGE_VARIANTS = {
   variant: {
     /** Semantic token badges */
     primary: {
-      classes: 'bg-kumo-badge-inverted text-kumo-badge-inverted',
+      classes: 'bg-kumo-badge-inverted text-kumo-inverse',
       description: 'Primary badge',
     },
     secondary: {
