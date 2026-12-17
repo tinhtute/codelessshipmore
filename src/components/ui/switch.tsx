@@ -303,7 +303,7 @@ const SwitchBase = forwardRef<HTMLButtonElement, SwitchProps>(
           );
 
           const thumbClassName = cn(
-            'absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-kumo-shadow-edge),0_1px_2px_var(--color-kumo-shadow-drop)]',
+            'absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--kumo-shadow-edge),0_1px_2px_var(--kumo-shadow-drop)]',
             s.thumb,
             squircleRadius,
             thumbColors,
@@ -454,7 +454,7 @@ const SwitchItem = forwardRef<HTMLButtonElement, SwitchItemProps>(
             );
 
             const thumbClassName = cn(
-              'absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--color-kumo-shadow-edge),0_1px_2px_var(--color-kumo-shadow-drop)]',
+              'absolute top-0 bottom-0 shadow-[0_0_1px_0.5px_var(--kumo-shadow-edge),0_1px_2px_var(--kumo-shadow-drop)]',
               s.thumb,
               squircleRadius,
               thumbColors,

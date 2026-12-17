@@ -163,8 +163,8 @@ const renderIconNode = (IconComponent?: Icon | React.ReactNode) => {
 };
 
 const getEmphasisToken = (variant: KumoButtonVariant) => {
-  if (variant === 'primary') return 'var(--color-kumo-brand)';
-  if (variant === 'destructive') return 'var(--color-kumo-danger)';
+  if (variant === 'primary') return 'var(--kumo-brand)';
+  if (variant === 'destructive') return 'var(--kumo-danger)';
   return undefined;
 };
 
