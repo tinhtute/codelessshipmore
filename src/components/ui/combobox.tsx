@@ -439,8 +439,9 @@ function Empty(props: ComboboxBase.Empty.Props) {
       className={cn(
         'mx-1.5 shrink-0 px-4 py-2 text-sm leading-4 text-kumo-subtle empty:m-0 empty:p-0',
       )}
-      children={props.children ?? 'No labels found.'}
-    />
+    >
+      {props.children ?? 'No labels found.'}
+    </ComboboxBase.Empty>
   );
 }
 

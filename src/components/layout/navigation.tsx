@@ -5,7 +5,6 @@ import { usePathname } from "next/navigation"
 import { IconBraces, IconDatabase, IconFileCode, IconAdjustments } from "@/components/ui/icons"
 import { ThemeToggle } from "@/components/theme-toggle"
 import { LinkButton } from "@/components/ui/button"
-import { cn } from "@/lib/utils"
 
 const navigation = [
   { name: "JSON Viewer", href: "/json-viewer", icon: IconBraces },

@@ -44,7 +44,7 @@ export async function testLocalStorage() {
     // Test provider config
     await storage.saveProviderConfig({
       profileId: profile.id,
-      providerId: "openai" as any,
+      providerId: "openai",
       providerType: "builtin",
       apiKey: null,
       model: "gpt-4",

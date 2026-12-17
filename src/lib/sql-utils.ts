@@ -65,8 +65,8 @@ export function replaceQueryParams(
 
 export function splitSQLAndLog(input: string): { sqlQuery: string; logHibernate: string } {
   const lines = input.split("\n")
-  let sqlQuery: string[] = []
-  let logHibernate: string[] = []
+  const sqlQuery: string[] = []
+  const logHibernate: string[] = []
   let foundLog = false
 
   for (const line of lines) {

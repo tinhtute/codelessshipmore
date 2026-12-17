@@ -3,14 +3,14 @@
 import { useState, useCallback } from "react"
 import { toast } from "@/components/ui/toaster"
 
-interface UseAsyncOperationOptions {
+interface UseAsyncOperationOptions<T> {
   successMessage?: string
   errorMessage?: string
-  onSuccess?: (result: any) => void
+  onSuccess?: (result: T) => void
   onError?: (error: Error) => void
 }
 
-export function useAsyncOperation<T = any>(options: UseAsyncOperationOptions = {}) {
+export function useAsyncOperation<T = unknown>(options: UseAsyncOperationOptions<T> = {}) {
   const [isLoading, setIsLoading] = useState(false)
   const [error, setError] = useState<Error | null>(null)
   const [data, setData] = useState<T | null>(null)

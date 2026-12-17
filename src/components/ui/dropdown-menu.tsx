@@ -119,6 +119,7 @@ const DropdownMenuContent = React.forwardRef<
     </DropdownMenuPrimitive.Portal>
   );
 });
+DropdownMenuContent.displayName = 'DropdownMenuContent';
 
 const renderIconNode = (IconComponent?: Icon | React.ReactNode) => {
   if (!IconComponent) return null;

@@ -170,10 +170,6 @@ export function Tabs({
 }: TabsProps) {
   const items: TabsItem[] = tabs ?? [];
 
-  if (items.length === 0) {
-    return null;
-  }
-
   const fallbackValue = items[0]?.value;
   const isControlled = value !== undefined;
   const rootProps = {
@@ -193,6 +189,10 @@ export function Tabs({
     canScrollEnd,
   } = useOverflowDetect(true, overflowWatchKey);
   const bindDrag = useHorizontalDragScroll(listRef, isOverflowing);
+
+  if (items.length === 0) {
+    return null;
+  }
 
   return (
     <TabsPrimitive.Root
