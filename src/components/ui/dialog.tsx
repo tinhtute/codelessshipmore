@@ -22,19 +22,19 @@ import { usePortalContainer, type PortalContainer } from '@/lib/portal-provider'
 export const KUMO_DIALOG_VARIANTS = {
   size: {
     base: {
-      classes: 'sm:w-96',
+      classes: 'sm:w-96 p-6',
       description: 'Default dialog width (384px)',
     },
     sm: {
-      classes: 'sm:w-72',
+      classes: 'sm:w-72 p-4',
       description: 'Small dialog for simple confirmations (288px)',
     },
     lg: {
-      classes: 'sm:w-[32rem]',
+      classes: 'sm:w-[32rem] p-6',
       description: 'Large dialog for complex content (512px)',
     },
     xl: {
-      classes: 'sm:w-[48rem]',
+      classes: 'sm:w-[48rem] p-6',
       description: 'Extra large dialog for detailed views (768px)',
     },
   },
