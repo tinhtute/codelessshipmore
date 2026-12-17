@@ -265,7 +265,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
               {/* Active indicator */}
               {currentProfile?.id === profileWithProviders.profile.id && (
                 <div className="absolute -top-2 -right-2">
-                  <Badge variant="primary" className="text-button">
+                  <Badge variant="primary">
                     Active
                   </Badge>
                 </div>
@@ -278,7 +278,7 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                       <IconUser className="h-4 w-4 text-primary shrink-0" />
                       {profileWithProviders.profile.name}
                       {profileWithProviders.profile.isDefault && (
-                        <Badge variant="secondary" className="text-button">
+                        <Badge variant="secondary">
                           Default
                         </Badge>
                       )}
@@ -308,14 +308,13 @@ export function ProfileList({ onConfigureProfile }: ProfileListProps = {}) {
                         <Badge
                           key={provider.id}
                           variant={provider.enabled ? "primary" : "secondary"}
-                          className="text-button"
                         >
                           <IconServer className="h-3 w-3" />
                           {provider.name}
                         </Badge>
                       ))}
                       {profileWithProviders.configuredProviders.length > 3 && (
-                        <Badge variant="outline" className="text-button">
+                        <Badge variant="outline">
                           +{profileWithProviders.configuredProviders.length - 3} more
                         </Badge>
                       )}
