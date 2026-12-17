@@ -3,8 +3,7 @@
 import {
   createContext,
   useContext,
-  useState,
-  useEffect,
+  useSyncExternalStore,
   useCallback,
   type ReactNode
 } from "react"
@@ -24,6 +23,33 @@ function getAuthFromStorage(): boolean {
   return sessionStorage.getItem(AUTH_STORAGE_KEY) === "true"
 }
 
+const authListeners = new Set<() => void>()
+
+function emitAuthChange() {
+  authListeners.forEach((listener) => listener())
+}
+
+function subscribeToAuth(callback: () => void): () => void {
+  authListeners.add(callback)
+  window.addEventListener("storage", callback)
+  return () => {
+    authListeners.delete(callback)
+    window.removeEventListener("storage", callback)
+  }
+}
+
+function subscribeToHydration(): () => void {
+  return () => {}
+}
+
+function getServerSnapshot(): boolean {
+  return false
+}
+
+function getClientHydrationSnapshot(): boolean {
+  return true
+}
+
 interface LoginResult {
   success: boolean
   error?: string
@@ -40,17 +66,17 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [isAuthenticated, setIsAuthenticated] = useState(false)
-  const [isLoading, setIsLoading] = useState(true)
-
-  useEffect(() => {
-    const syncAuthState = () => setIsAuthenticated(getAuthFromStorage())
-
-    syncAuthState()
-    setIsLoading(false)
-    window.addEventListener("storage", syncAuthState)
-    return () => window.removeEventListener("storage", syncAuthState)
-  }, [])
+  const isAuthenticated = useSyncExternalStore(
+    subscribeToAuth,
+    getAuthFromStorage,
+    getServerSnapshot
+  )
+  const isHydrated = useSyncExternalStore(
+    subscribeToHydration,
+    getClientHydrationSnapshot,
+    getServerSnapshot
+  )
+  const isLoading = !isHydrated
 
   const login = useCallback(async (passcode: string): Promise<LoginResult> => {
     if (!canAttempt()) {
@@ -71,7 +97,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (isValid) {
       sessionStorage.setItem(AUTH_STORAGE_KEY, "true")
       clearRateLimit()
-      setIsAuthenticated(true)
+      emitAuthChange()
       return { success: true }
     }
 
@@ -94,7 +120,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     sessionStorage.removeItem(AUTH_STORAGE_KEY)
-    setIsAuthenticated(false)
+    emitAuthChange()
   }, [])
 
   const getRateLimitInfo = useCallback(() => {
