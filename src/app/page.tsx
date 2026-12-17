@@ -104,9 +104,9 @@ export default function HomePage() {
           </Badge>
           <h1 className="max-w-3xl text-display-hero">CodelessShipMore</h1>
           <p className="mt-6 max-w-2xl text-body">
-            A warm, focused workspace for JSON inspection, SQL parameter
-            filling, properties conversion, Protobuf generation, TOTP codes, and
-            prompt work.
+            Paste. Transform. Ship more. A browser-native workbench for JSON
+            inspection, SQL parameter filling, properties conversion, Protobuf
+            generation, TOTP codes, and prompt work.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-3">
             <LinkButton href="/json-viewer" variant="primary">
@@ -122,7 +122,7 @@ export default function HomePage() {
             <span className="size-2.5 rounded-full bg-foreground/40" />
             <span className="size-2.5 rounded-full bg-foreground/60" />
             <span className="ml-auto font-mono text-[0.9em] text-muted-foreground">
-              transform.ts
+              shipmore.config.ts
             </span>
           </div>
           <pre className="code-pane overflow-hidden">
