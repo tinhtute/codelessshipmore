@@ -83,7 +83,7 @@ export function AppSidebar({ children }: { children: React.ReactNode }) {
 
   return (
     <PageHeaderProvider>
-      <SidebarProvider variant="inset" collapsible="icon" peekable>
+      <SidebarProvider collapsible="icon" peekable className="h-dvh">
         <SidebarContentInner
           pathname={pathname}
           isAuthenticated={isAuthenticated}
@@ -200,7 +200,7 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
   const { title, description } = usePageHeader();
 
   return (
-    <div className="flex min-w-0 flex-1 flex-col">
+    <div className="flex min-h-dvh min-w-0 flex-1 flex-col bg-kumo-canvas text-kumo-default">
       <header className="flex min-h-20 shrink-0 items-center gap-4 border-b border-kumo-line bg-kumo-base px-6">
         <Sidebar.Trigger className="-ml-1" />
         {title && (
@@ -212,7 +212,7 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </header>
-      <main className="flex flex-1 flex-col">{children}</main>
+      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
     </div>
   );
 }
