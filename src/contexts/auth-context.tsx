@@ -4,7 +4,7 @@ import {
   createContext,
   useContext,
   useState,
-  useSyncExternalStore,
+  useEffect,
   useCallback,
   type ReactNode
 } from "react"
@@ -24,15 +24,6 @@ function getAuthFromStorage(): boolean {
   return sessionStorage.getItem(AUTH_STORAGE_KEY) === "true"
 }
 
-function subscribeToStorage(callback: () => void): () => void {
-  window.addEventListener("storage", callback)
-  return () => window.removeEventListener("storage", callback)
-}
-
-function getServerSnapshot(): boolean {
-  return false
-}
-
 interface LoginResult {
   success: boolean
   error?: string
@@ -49,13 +40,17 @@ interface AuthContextType {
 const AuthContext = createContext<AuthContextType | undefined>(undefined)
 
 export function AuthProvider({ children }: { children: ReactNode }) {
-  const [authState, setAuthState] = useState(() => getAuthFromStorage())
-  const isAuthenticated = useSyncExternalStore(
-    subscribeToStorage,
-    () => authState,
-    getServerSnapshot
-  )
-  const isLoading = false
+  const [isAuthenticated, setIsAuthenticated] = useState(false)
+  const [isLoading, setIsLoading] = useState(true)
+
+  useEffect(() => {
+    const syncAuthState = () => setIsAuthenticated(getAuthFromStorage())
+
+    syncAuthState()
+    setIsLoading(false)
+    window.addEventListener("storage", syncAuthState)
+    return () => window.removeEventListener("storage", syncAuthState)
+  }, [])
 
   const login = useCallback(async (passcode: string): Promise<LoginResult> => {
     if (!canAttempt()) {
@@ -76,7 +71,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     if (isValid) {
       sessionStorage.setItem(AUTH_STORAGE_KEY, "true")
       clearRateLimit()
-      setAuthState(true)
+      setIsAuthenticated(true)
       return { success: true }
     }
 
@@ -99,7 +94,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = useCallback(() => {
     sessionStorage.removeItem(AUTH_STORAGE_KEY)
-    setAuthState(false)
+    setIsAuthenticated(false)
   }, [])
 
   const getRateLimitInfo = useCallback(() => {

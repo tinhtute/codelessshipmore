@@ -197,7 +197,14 @@ function SidebarContentInner({
 }
 
 function SidebarInsetContent({ children }: { children: React.ReactNode }) {
-  const { title, description } = usePageHeader();
+  const { title, description, setPageHeader } = usePageHeader();
+  const pathname = usePathname();
+
+  useEffect(() => {
+    if (pathname === "/") {
+      setPageHeader({ title: "" });
+    }
+  }, [pathname, setPageHeader]);
 
   return (
     <div className="flex min-h-dvh min-w-0 flex-1 flex-col bg-kumo-canvas text-kumo-default">
