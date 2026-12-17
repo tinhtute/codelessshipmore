@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
@@ -199,8 +199,10 @@ function SidebarContentInner({
 function SidebarInsetContent({ children }: { children: React.ReactNode }) {
   const { title, description, setPageHeader } = usePageHeader();
   const pathname = usePathname();
+  const mainRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
+    mainRef.current?.scrollTo(0, 0);
     if (pathname === "/") {
       setPageHeader({ title: "" });
     }
@@ -219,7 +221,7 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </header>
-      <main className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
+      <main ref={mainRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
     </div>
   );
 }
