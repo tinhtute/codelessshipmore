@@ -114,7 +114,7 @@ function SidebarContentInner({
   setLoginOpen: (open: boolean) => void;
   children: React.ReactNode;
 }) {
-  const { state } = useSidebar();
+  const { state, setOpenMobile } = useSidebar();
   const isCollapsed = state === "collapsed";
 
   return (
@@ -178,7 +178,10 @@ function SidebarContentInner({
               </button>
             ) : (
               <button
-                onClick={() => setLoginOpen(true)}
+                onClick={() => {
+                  setOpenMobile(false);
+                  setLoginOpen(true);
+                }}
                 className="flex min-h-7 cursor-pointer items-center gap-2 rounded-md px-2 text-sm font-medium text-kumo-default hover:bg-kumo-tint focus-visible:outline-2 focus-visible:outline-kumo-focus"
               >
                 <HugeiconsIcon icon={LoginIcon} className="size-4" />
