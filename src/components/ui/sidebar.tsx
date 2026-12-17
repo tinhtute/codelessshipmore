@@ -690,6 +690,35 @@ const SidebarRoot = forwardRef<HTMLElement, SidebarRootProps>(
         if (e.key === 'Escape') {
           shouldRestoreFocusRef.current = true;
           setOpenMobile(false);
+          return;
+        }
+
+        if (e.key !== 'Tab') return;
+
+        const sidebarNode = mobileNodeRef.current;
+        if (!sidebarNode) return;
+
+        const focusableElements = Array.from(
+          sidebarNode.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR),
+        ).filter((element) => element.offsetParent !== null || element === document.activeElement);
+
+        if (focusableElements.length === 0) {
+          e.preventDefault();
+          sidebarNode.focus();
+          return;
+        }
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const activeElement = document.activeElement;
+        const focusIsInside = activeElement instanceof Node && sidebarNode.contains(activeElement);
+
+        if (e.shiftKey && (!focusIsInside || activeElement === firstElement)) {
+          e.preventDefault();
+          lastElement.focus();
+        } else if (!e.shiftKey && (!focusIsInside || activeElement === lastElement)) {
+          e.preventDefault();
+          firstElement.focus();
         }
       };
       document.addEventListener('keydown', handleKeyDown);
