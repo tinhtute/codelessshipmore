@@ -121,10 +121,10 @@ function SidebarContentInner({
     <>
       <Sidebar>
         <Sidebar.Header className={cn(isCollapsed && "justify-center")}>
-          <Link href="/" className="flex min-w-0 flex-col items-start gap-1 no-underline">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 no-underline">
             <SidebarLogo collapsed={isCollapsed} />
             {!isCollapsed && (
-              <span className="font-serif text-xl italic text-kumo-default">
+              <span className="truncate font-sans text-lg font-semibold text-kumo-default">
                 CodelessShipMore
               </span>
             )}

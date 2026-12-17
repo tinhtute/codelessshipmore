@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils";
 export const metadata: Metadata = {
   title: "CodelessShipMore - Developer Tools",
   description:
-    "A collection of developer utilities for JSON, SQL, Protobuf, and Properties conversion",
+    "Browser-native developer utilities for JSON, SQL, Protobuf, TOTP, and prompt work",
 };
 
 const fontSans = Familjen_Grotesk({
