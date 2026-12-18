@@ -1,3 +1,6 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
+
 import { ImageResponse } from "next/og"
 
 import { LOGO_MARK_PATH, LOGO_VIEW_BOX } from "@/lib/logo-mark"
@@ -7,6 +10,9 @@ export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
 
 export default async function OpengraphImage() {
+  const literataItalic = await readFile(
+    join(process.cwd(), "src/app/fonts/Literata-Italic.ttf")
+  )
   return new ImageResponse(
     (
       <div
@@ -53,7 +59,15 @@ export default async function OpengraphImage() {
               </defs>
               <path d={LOGO_MARK_PATH} fill="url(#logoGradient)" />
             </svg>
-            <div style={{ fontSize: 76, fontWeight: 650, letterSpacing: 0 }}>
+            <div
+              style={{
+                fontFamily: "Literata",
+                fontStyle: "italic",
+                fontSize: 76,
+                fontWeight: 600,
+                letterSpacing: 0,
+              }}
+            >
               CodelessShipMore
             </div>
           </div>
@@ -66,6 +80,16 @@ export default async function OpengraphImage() {
         </div>
       </div>
     ),
-    { ...size }
+    {
+      ...size,
+      fonts: [
+        {
+          name: "Literata",
+          data: literataItalic,
+          style: "italic",
+          weight: 600,
+        },
+      ],
+    }
   )
 }

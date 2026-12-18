@@ -102,7 +102,7 @@ export default function HomePage() {
           <Badge variant="primary" className="mb-6">
             Developer utilities
           </Badge>
-          <h1 className="max-w-3xl text-display-hero">CodelessShipMore</h1>
+          <h1 className="max-w-3xl text-display-hero italic">CodelessShipMore</h1>
           <p className="mt-6 max-w-2xl text-body">
             Paste. Transform. Ship more. A browser-native workbench for JSON
             inspection, SQL parameter filling, properties conversion, Protobuf
