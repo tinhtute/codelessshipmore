@@ -34,6 +34,7 @@ const fontSerif = Literata({
   subsets: ["latin", "vietnamese"],
   variable: "--font-serif",
   display: "swap",
+  style: ["normal", "italic"],
 });
 
 export default function RootLayout({
