@@ -1,5 +1,7 @@
 import { ImageResponse } from "next/og"
 
+import { LOGO_MARK_PATH, LOGO_VIEW_BOX } from "@/lib/logo-mark"
+
 export const alt = "CodelessShipMore"
 export const size = { width: 1200, height: 630 }
 export const contentType = "image/png"
@@ -41,22 +43,15 @@ export default async function OpengraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 28 }}>
-            <svg
-              width="120"
-              height="96"
-              viewBox="0 0 40 32"
-              fill="none"
-              stroke="white"
-              strokeWidth="2.5"
-              strokeLinecap="round"
-              strokeLinejoin="round"
-            >
-              <path d="M11 7.5 4.5 16l6.5 8.5" />
-              <path d="M14 9v14" strokeLinecap="butt" />
-              <path d="M18 9v14" strokeLinecap="butt" />
-              <path d="M22 9v14" strokeLinecap="butt" />
-              <path d="M26 9v14" strokeLinecap="butt" />
-              <path d="M29 7.5 35.5 16 29 24.5" />
+            <svg width="104" height="104" viewBox={LOGO_VIEW_BOX}>
+              <defs>
+                <linearGradient id="logoGradient" x1="18%" y1="15%" x2="88%" y2="82%">
+                  <stop offset="0%" stopColor="#0789B2" />
+                  <stop offset="55%" stopColor="#0BA8C8" />
+                  <stop offset="100%" stopColor="#18C6E1" />
+                </linearGradient>
+              </defs>
+              <path d={LOGO_MARK_PATH} fill="url(#logoGradient)" />
             </svg>
             <div style={{ fontSize: 76, fontWeight: 650, letterSpacing: 0 }}>
               CodelessShipMore
