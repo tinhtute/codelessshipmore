@@ -159,6 +159,7 @@ function paint(
   if (variant === 'dither-depth') {
     // Ordered quantization over a fixed lattice: tone and coverage may move, the pixels do not.
     const cell = 4;
+    const paths: [Path2D, Path2D, Path2D] = [new Path2D(), new Path2D(), new Path2D()];
     for (let y = cell / 2; y < h; y += cell) {
       const ny = y / h;
       for (let x = cell / 2; x < w; x += cell) {
@@ -183,10 +184,14 @@ function paint(
           Math.floor(level) + (threshold < coverage * (level % 1) ? 1 : 0),
         );
         const size = cell * (shade === 0 ? 0.28 : shade === 1 ? 0.45 : 0.6);
-        ctx.globalAlpha = shade === 0 ? 0.14 : shade === 1 ? 0.3 : 0.52;
-        ctx.fillRect(x - size / 2, y - size / 2, size, size);
+        paths[shade].rect(x - size / 2, y - size / 2, size, size);
       }
     }
+    const alphas = [0.14, 0.3, 0.52] as const;
+    paths.forEach((path, shade) => {
+      ctx.globalAlpha = alphas[shade];
+      ctx.fill(path);
+    });
     return;
   }
 
@@ -324,6 +329,7 @@ export function Background({
     let base = '';
     let elapsed = 0;
     let previous = 0;
+    let resizeTimer: number | undefined;
     const draw = () => {
       if (width && height) paint(ctx, width, height, elapsed, variant, ink, base);
     };
@@ -343,7 +349,8 @@ export function Background({
       if (animated && !media.matches && visible && !document.hidden)
         frame = requestAnimationFrame(tick);
     };
-    const resize = () => {
+    const applyResize = () => {
+      resizeTimer = undefined;
       width = host.clientWidth;
       height = host.clientHeight;
       const ratio = Math.min(window.devicePixelRatio || 1, 1.5);
@@ -356,6 +363,15 @@ export function Background({
       // The host has an opaque token background unless explicitly overridden.
       if (base === 'rgba(0, 0, 0, 0)') base = '#ffffff';
       sync();
+    };
+    const resize = () => {
+      window.clearTimeout(resizeTimer);
+      if (!width && !height) {
+        applyResize();
+        return;
+      }
+      // Static frames stay stretched during resize animations; repaint once they settle.
+      resizeTimer = window.setTimeout(applyResize, 150);
     };
     const size = new ResizeObserver(resize);
     const intersection = new IntersectionObserver(([entry]) => {
@@ -375,6 +391,7 @@ export function Background({
     resize();
     return () => {
       cancelAnimationFrame(frame);
+      window.clearTimeout(resizeTimer);
       size.disconnect();
       intersection.disconnect();
       theme.disconnect();
