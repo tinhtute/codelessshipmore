@@ -25,6 +25,7 @@ import {
 import { useAuth } from "@/contexts/auth-context";
 import { LoginDialog } from "@/components/auth/login-dialog";
 import { SidebarLogo } from "@/components/layout/sidebar-logo";
+import { Background } from "@/components/ui/background";
 import { cn } from "@/lib/utils";
 import {
   Sidebar,
@@ -209,8 +210,14 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
   }, [pathname, setPageHeader]);
 
   return (
-    <div className="flex min-h-dvh min-w-0 flex-1 flex-col bg-kumo-canvas text-kumo-default">
-      <header className="flex min-h-20 shrink-0 items-center gap-4 border-b border-kumo-line bg-kumo-base px-6">
+    <div className="relative isolate flex min-h-dvh min-w-0 flex-1 flex-col overflow-hidden bg-kumo-canvas text-kumo-default">
+      <Background
+        variant="dither-depth"
+        animated={false}
+        aria-hidden="true"
+        className="absolute inset-0 z-0 min-h-0 rounded-none opacity-30"
+      />
+      <header className="relative z-10 flex min-h-20 shrink-0 items-center gap-4 border-b border-kumo-line bg-kumo-base px-6">
         <Sidebar.Trigger className="-ml-1" />
         {title && (
           <div className="min-w-0 flex-1">
@@ -221,7 +228,7 @@ function SidebarInsetContent({ children }: { children: React.ReactNode }) {
           </div>
         )}
       </header>
-      <main ref={mainRef} className="flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
+      <main ref={mainRef} className="relative z-10 flex min-h-0 flex-1 flex-col overflow-y-auto">{children}</main>
     </div>
   );
 }
